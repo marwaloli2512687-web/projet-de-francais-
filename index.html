@@ -74,7 +74,6 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Orbes vivants flottants en arrière-plan */
     .ambient-orb {
       position: fixed;
       border-radius: 50%;
@@ -100,7 +99,6 @@
       padding: 20px 18px 64px;
     }
 
-    /* En-tête organique */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -195,7 +193,6 @@
       border: 1px solid var(--line);
     }
 
-    /* Navigation par capsules */
     .flow-nav {
       display: flex;
       flex-wrap: wrap;
@@ -234,7 +231,6 @@
       color: var(--c-mint);
     }
 
-    /* Scènes principales avec formes innovantes */
     .scene {
       display: none;
       background: var(--glass);
@@ -291,7 +287,6 @@
     p { margin-bottom: 14px; color: var(--ink-soft); }
     p strong { color: var(--ink); }
 
-    /* Bouton audio propre sans texte de nom de fichier */
     .voice-trigger {
       display: inline-flex;
       align-items: center;
@@ -322,7 +317,6 @@
       color: #0b1020;
     }
 
-    /* Cartes organiques */
     .cards-flex {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
@@ -344,7 +338,6 @@
       box-shadow: 0 14px 30px rgba(34, 211, 238, 0.14);
     }
 
-    /* Hypothèses */
     .guess-card {
       cursor: pointer;
       background: var(--glass-strong);
@@ -391,7 +384,6 @@
       resize: vertical;
     }
 
-    /* Scène 3D vivante et innovante */
     .stage-3d-shell {
       position: relative;
       width: 100%;
@@ -474,7 +466,6 @@
       padding: 8px;
     }
 
-    /* Axes détaillés colorés */
     .pillar {
       background: var(--glass-strong);
       border: 1px solid var(--line);
@@ -518,7 +509,6 @@
       color: var(--c-cyan);
     }
 
-    /* Barre de navigation basse */
     .pager {
       display: flex;
       justify-content: space-between;
@@ -550,7 +540,6 @@
 
     .pill-btn:hover { transform: translateY(-2px); }
 
-    /* Simulateur vivant */
     .lab-arena {
       background: var(--glass-strong);
       border: 1px solid var(--line);
@@ -646,6 +635,7 @@
       background: radial-gradient(circle at 50% 50%, #3b0d26 0%, #190716 72%, #0a0309 100%);
       display: block;
       touch-action: none;
+      cursor: crosshair;
     }
 
     .arena-footer {
@@ -963,7 +953,7 @@
 
         <div id="phaseNavigate" style="display:none;">
           <p style="font-size:0.9rem; margin-bottom:12px;">
-            Déplacez le nanorobot avec la <strong>souris, le doigt ou les flèches</strong>, esquivez les globules rouges en mouvement, rejoignez la zone cible à droite et libérez le traitement.
+            Déplacez le nanorobot en <strong>cliquant/glissant avec la souris ou le doigt ou les flèches</strong>, esquivez les globules rouges, rejoignez la zone cible à droite et libérez le traitement.
           </p>
           <canvas id="arteryCanvas" width="900" height="345"></canvas>
           <div class="arena-footer">
@@ -1077,7 +1067,6 @@
       banner.innerHTML = '<strong>Réaction :</strong> ' + reply;
     }
 
-    /* ============ MODÈLE 3D INNOVANT & VIVANT ============ */
     let threeReady = false;
     let scene3, cam3, ren3, nanoAssembly;
     let spreadMode = false;
@@ -1108,7 +1097,6 @@
       pinkLight.position.set(-4, -2, 4);
       scene3.add(pinkLight);
 
-      // Anneaux orbitaux vivants autour du modèle
       const orbit1 = new THREE.Mesh(
         new THREE.TorusGeometry(2.55, 0.022, 16, 100),
         new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.45 })
@@ -1134,7 +1122,6 @@
         animTargets.push({ mesh, rest: restPos.clone(), spread: spreadPos.clone() });
       }
 
-      // Noyau fuselé organique (capsule + sphère)
       const capsule = new THREE.Mesh(
         new THREE.SphereGeometry(0.95, 32, 24),
         new THREE.MeshStandardMaterial({ color: 0x06b6d4, metalness: 0.45, roughness: 0.22 })
@@ -1148,7 +1135,6 @@
         new THREE.Vector3(-0.2, 0, 0)
       );
 
-      // Couronne de capteurs (pression, chimique, température)
       const sColors = [0x34d399, 0xa78bfa, 0xf472b6];
       const sNames = [
         "Capteur de Pression (Pressure Sensor)",
@@ -1178,7 +1164,6 @@
         );
       });
 
-      // Anneaux magnétiques de guidage
       const magRing = new THREE.Mesh(
         new THREE.TorusGeometry(0.88, 0.13, 16, 48),
         new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.75, roughness: 0.2 })
@@ -1192,7 +1177,6 @@
         new THREE.Vector3(1.55, 0, 0)
       );
 
-      // Nageoire caudale articulée
       tailFin = new THREE.Mesh(
         new THREE.ConeGeometry(0.82, 1.45, 5),
         new THREE.MeshStandardMaterial({ color: 0xe879f9, metalness: 0.35, roughness: 0.28 })
@@ -1206,7 +1190,6 @@
         new THREE.Vector3(2.75, 0, 0)
       );
 
-      // Module inférieur stockage & communication sans fil
       const comPod = new THREE.Mesh(
         new THREE.DodecahedronGeometry(0.42, 0),
         new THREE.MeshStandardMaterial({ color: 0x34d399, metalness: 0.4, roughness: 0.3 })
@@ -1292,7 +1275,6 @@
     function flipExplode3D() { spreadMode = !spreadMode; }
     function centerAngle3D() { if (nanoAssembly) nanoAssembly.rotation.set(0.12, -0.35, 0); }
 
-    /* ============ SIMULATION ASSEMBLAGE + NAVIGATION ============ */
     const partsSpec = [
       { id: 'sensors', name: 'Capteurs (Pression / Chimique / Température)', bay: 'Station de détection', desc: 'Analyse les paramètres locaux' },
       { id: 'power', name: 'Power Source (Source d’énergie)', bay: 'Cœur énergétique', desc: 'Alimente le dispositif' },
@@ -1350,7 +1332,7 @@
             if (fittedTotal === 5) {
               document.getElementById('gSensors').textContent = 'ACTIFS';
               document.getElementById('gState').textContent = 'PRÊT';
-              setTimeout(enterNavigation, 850);
+              setTimeout(enterNavigation, 750);
             }
           } else {
             document.getElementById('assembleFeedback').innerHTML = `<span style="color:var(--c-pink);">Cet emplacement ne correspond pas à ce module.</span>`;
@@ -1361,10 +1343,11 @@
     }
 
     let navFrame = null;
-    let swimmer = { x: 75, y: 172, r: 16 };
+    let swimmer = { x: 75, y: 172, targetX: 75, targetY: 172, r: 16 };
     let hullHealth = 100;
     let doneGoal = false;
     let corpuscles = [];
+    let pointerActive = false;
     const goalSpot = { x: 815, y: 172, r: 44 };
 
     function enterNavigation() {
@@ -1377,21 +1360,22 @@
 
     function resetNavigation() {
       if (navFrame) cancelAnimationFrame(navFrame);
-      swimmer = { x: 75, y: 172, r: 16 };
+      swimmer = { x: 75, y: 172, targetX: 75, targetY: 172, r: 16 };
       hullHealth = 100;
       doneGoal = false;
+      pointerActive = false;
       document.getElementById('gIntegrity').textContent = '100%';
       document.getElementById('btnRelease').disabled = true;
       document.getElementById('finalBanner').style.display = 'none';
 
       corpuscles = [];
-      for (let i = 0; i < 11; i++) {
+      for (let i = 0; i < 10; i++) {
         corpuscles.push({
-          x: 210 + Math.random() * 520,
-          y: 48 + Math.random() * 248,
-          r: 14 + Math.random() * 8,
-          vx: -(1.25 + Math.random() * 1.5),
-          vy: (Math.random() - 0.5) * 1.4
+          x: 220 + Math.random() * 500,
+          y: 52 + Math.random() * 240,
+          r: 13 + Math.random() * 7,
+          vx: -(1.1 + Math.random() * 1.3),
+          vy: (Math.random() - 0.5) * 1.2
         });
       }
       drawArtery();
@@ -1400,34 +1384,35 @@
     const artCanvas = document.getElementById('arteryCanvas');
     const aCtx = artCanvas.getContext('2d');
 
-    function steerSwimmer(cx, cy) {
+    function setPointerGoal(cx, cy) {
       if (doneGoal || hullHealth <= 0) return;
       const r = artCanvas.getBoundingClientRect();
       const tx = (cx - r.left) * (artCanvas.width / r.width);
       const ty = (cy - r.top) * (artCanvas.height / r.height);
-      swimmer.x += (tx - swimmer.x) * 0.18;
-      swimmer.y += (ty - swimmer.y) * 0.18;
-      keepInside();
+      swimmer.targetX = Math.max(32, Math.min(artCanvas.width - 32, tx));
+      swimmer.targetY = Math.max(36, Math.min(artCanvas.height - 36, ty));
     }
 
-    function keepInside() {
-      swimmer.x = Math.max(32, Math.min(artCanvas.width - 32, swimmer.x));
-      swimmer.y = Math.max(36, Math.min(artCanvas.height - 36, swimmer.y));
-    }
-
-    artCanvas.addEventListener('mousemove', e => { if (activeScene === 5) steerSwimmer(e.clientX, e.clientY); });
-    artCanvas.addEventListener('touchmove', e => {
-      if (e.touches.length === 1) steerSwimmer(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
+    artCanvas.addEventListener('pointerdown', e => {
+      pointerActive = true;
+      setPointerGoal(e.clientX, e.clientY);
+    });
+    artCanvas.addEventListener('pointermove', e => {
+      if (pointerActive || e.buttons === 1) {
+        setPointerGoal(e.clientX, e.clientY);
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      pointerActive = false;
+    });
 
     window.addEventListener('keydown', e => {
       if (activeScene !== 5 || doneGoal || hullHealth <= 0) return;
-      const step = 16;
-      if (e.key === 'ArrowRight') swimmer.x += step;
-      if (e.key === 'ArrowLeft') swimmer.x -= step;
-      if (e.key === 'ArrowUp') swimmer.y -= step;
-      if (e.key === 'ArrowDown') swimmer.y += step;
-      keepInside();
+      const step = 22;
+      if (e.key === 'ArrowRight') swimmer.targetX = Math.min(artCanvas.width - 32, swimmer.x + step);
+      if (e.key === 'ArrowLeft') swimmer.targetX = Math.max(32, swimmer.x - step);
+      if (e.key === 'ArrowUp') swimmer.targetY = Math.max(36, swimmer.y - step);
+      if (e.key === 'ArrowDown') swimmer.targetY = Math.min(artCanvas.height - 36, swimmer.y + step);
     });
 
     function drawArtery() {
@@ -1436,6 +1421,9 @@
       aCtx.fillStyle = 'rgba(244, 114, 182, 0.22)';
       aCtx.fillRect(0, 0, artCanvas.width, 20);
       aCtx.fillRect(0, artCanvas.height - 20, artCanvas.width, 20);
+
+      swimmer.x += (swimmer.targetX - swimmer.x) * 0.22;
+      swimmer.y += (swimmer.targetY - swimmer.y) * 0.22;
 
       const halo = aCtx.createRadialGradient(goalSpot.x, goalSpot.y, 6, goalSpot.x, goalSpot.y, goalSpot.r);
       halo.addColorStop(0, 'rgba(251, 191, 36, 0.95)');
@@ -1467,7 +1455,8 @@
 
         const d = Math.hypot(swimmer.x - c.x, swimmer.y - c.y);
         if (d < swimmer.r + c.r && !doneGoal) {
-          swimmer.x = Math.max(42, swimmer.x - 18);
+          swimmer.x = Math.max(42, swimmer.x - 16);
+          swimmer.targetX = swimmer.x;
           hullHealth = Math.max(0, hullHealth - 4);
           document.getElementById('gIntegrity').textContent = hullHealth + '%';
         }
@@ -1510,7 +1499,7 @@
         return;
       }
 
-      if (gap <= goalSpot.r + 12) {
+      if (gap <= goalSpot.r + 14) {
         btnRel.disabled = false;
         tel.innerHTML = `Signal : <strong style="color:var(--c-mint);">CIBLE ATTEINTE !</strong> • Cliquez sur <em>Libérer le traitement</em>`;
       } else {
