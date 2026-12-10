@@ -1,969 +1,237 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nanorobots Médicaux — Projet Interactif | Marwa Bekkaoui</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <style>
-    :root {
-      --bg-base: #070b19;
-      --aura-1: rgba(236, 72, 153, 0.24);
-      --aura-2: rgba(6, 182, 212, 0.24);
-      --aura-3: rgba(139, 92, 246, 0.22);
-      --glass: rgba(15, 23, 48, 0.72);
-      --glass-strong: rgba(20, 31, 63, 0.88);
-      --line: rgba(255, 255, 255, 0.14);
-      --c-cyan: #22d3ee;
-      --c-pink: #f472b6;
-      --c-violet: #a78bfa;
-      --c-mint: #34d399;
-      --c-gold: #fbbf24;
-      --ink: #f8fafc;
-      --ink-soft: #cbd5e1;
-      --r-blob: 34px 12px 38px 16px;
-      --r-pod: 28px;
-    }
-
-    body.palette-sunset {
-      --bg-base: #12091d;
-      --aura-1: rgba(251, 113, 133, 0.28);
-      --aura-2: rgba(251, 191, 36, 0.22);
-      --aura-3: rgba(168, 85, 247, 0.26);
-      --glass: rgba(31, 15, 48, 0.75);
-      --glass-strong: rgba(41, 20, 62, 0.9);
-      --c-cyan: #38bdf8;
-      --c-pink: #fb7185;
-      --c-violet: #e879f9;
-      --c-mint: #4ade80;
-      --c-gold: #facc15;
-    }
-
-    body.palette-luminous {
-      --bg-base: #eef6ff;
-      --aura-1: rgba(236, 72, 153, 0.18);
-      --aura-2: rgba(14, 165, 233, 0.22);
-      --aura-3: rgba(16, 185, 129, 0.18);
-      --glass: rgba(255, 255, 255, 0.78);
-      --glass-strong: rgba(255, 255, 255, 0.94);
-      --line: rgba(15, 23, 42, 0.12);
-      --c-cyan: #0284c7;
-      --c-pink: #db2777;
-      --c-violet: #7c3aed;
-      --c-mint: #059669;
-      --c-gold: #d97706;
-      --ink: #0f172a;
-      --ink-soft: #334155;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Outfit', sans-serif;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% 18%, var(--aura-1), transparent 42%),
-        radial-gradient(circle at 88% 20%, var(--aura-2), transparent 44%),
-        radial-gradient(circle at 50% 88%, var(--aura-3), transparent 48%);
-      color: var(--ink);
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.72;
-      transition: background-color 0.35s ease, color 0.35s ease;
-    }
-
-    .ambient-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(55px);
-      pointer-events: none;
-      z-index: 0;
-      animation: floatOrb 11s ease-in-out infinite alternate;
-    }
-
-    .orb-1 { width: 260px; height: 260px; top: 8%; left: -60px; background: var(--aura-1); }
-    .orb-2 { width: 320px; height: 320px; bottom: 6%; right: -80px; background: var(--aura-2); animation-delay: -4s; }
-
-    @keyframes floatOrb {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(26px, -24px) scale(1.12); }
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 18px 64px;
-    }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 16px 24px;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      backdrop-filter: blur(18px);
-      margin-bottom: 22px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
-    }
-
-    @media (max-width: 720px) {
-      .topbar { border-radius: 26px; padding: 16px 18px; }
-    }
-
-    .identity {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .living-ring {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--c-cyan), var(--c-pink), var(--c-violet), var(--c-cyan));
-      box-shadow: 0 0 16px var(--c-cyan);
-      animation: spinRing 4s linear infinite;
-    }
-
-    @keyframes spinRing {
-      to { transform: rotate(360deg); }
-    }
-
-    .identity-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .identity-sub {
-      font-size: 0.84rem;
-      color: var(--ink-soft);
-    }
-
-    .controls-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .swatch-group {
-      display: flex;
-      gap: 7px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(125, 125, 125, 0.12);
-      border: 1px solid var(--line);
-    }
-
-    .swatch-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .swatch-dot.active, .swatch-dot:hover {
-      transform: scale(1.15);
-      border-color: var(--ink);
-    }
-
-    .s-aqua { background: linear-gradient(135deg, #22d3ee, #f472b6); }
-    .s-sunset { background: linear-gradient(135deg, #fb7185, #facc15); }
-    .s-luminous { background: linear-gradient(135deg, #0284c7, #34d399); }
-
-    .topic-pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink);
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(244, 114, 182, 0.2));
-      border: 1px solid var(--line);
-    }
-
-    .flow-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .flow-chip {
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      color: var(--ink-soft);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .flow-chip:hover {
-      transform: translateY(-2px);
-      color: var(--ink);
-      border-color: var(--c-cyan);
-    }
-
-    .flow-chip.active {
-      color: #fff;
-      background: linear-gradient(135deg, var(--c-cyan), var(--c-pink));
-      border-color: transparent;
-      box-shadow: 0 8px 24px rgba(244, 114, 182, 0.35);
-    }
-
-    .flow-chip.done {
-      border-color: var(--c-mint);
-      color: var(--c-mint);
-    }
-
-    .scene {
-      display: none;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      border-radius: var(--r-blob);
-      padding: 32px 28px;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-      animation: emergeScene 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .scene.active { display: block; }
-
-    @keyframes emergeScene {
-      from { opacity: 0; transform: translateY(14px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, rgba(34, 211, 238, 0.18), rgba(167, 139, 250, 0.22));
-      color: var(--c-cyan);
-      margin-bottom: 12px;
-    }
-
-    h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.65rem;
-      line-height: 1.25;
-      margin-bottom: 16px;
-      background: linear-gradient(90deg, var(--ink), var(--c-cyan), var(--c-pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    body.palette-luminous h2 {
-      background: linear-gradient(90deg, #0f172a, #0284c7, #db2777);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-    }
-
-    p { margin-bottom: 14px; color: var(--ink-soft); }
-    p strong { color: var(--ink); }
-
-    .voice-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, var(--c-pink), var(--c-violet), var(--c-cyan));
-      background-size: 200% 200%;
-      color: #fff;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin: 6px 0 22px;
-      box-shadow: 0 8px 24px rgba(167, 139, 250, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
-    }
-
-    .voice-trigger:hover {
-      transform: translateY(-2px);
-      background-position: 100% 50%;
-      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.4);
-    }
-
-    .voice-trigger.playing {
-      background: linear-gradient(135deg, var(--c-gold), var(--c-pink));
-      color: #0b1020;
-    }
-
-    .cards-flex {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 18px;
-      margin-top: 16px;
-    }
-
-    .pod {
-      background: var(--glass-strong);
-      border: 1px solid var(--line);
-      border-radius: var(--r-pod);
-      padding: 22px;
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-    }
-
-    .pod:hover {
-      transform: translateY(-4px);
-      border-color: var(--c-cyan);
-      box-shadow: 0 14px 30px rgba(34, 211, 238, 0.14);
-    }
-
-    .guess-card {
-      cursor: pointer;
-      background: var(--glass-strong);
-      border: 1.5px solid var(--line);
-      border-radius: 14px 30px 14px 30px;
-      padding: 20px;
-      transition: all 0.25s ease;
-    }
-
-    .guess-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--c-violet);
-    }
-
-    .guess-card.picked {
-      border-color: var(--c-pink);
-      background: linear-gradient(135deg, rgba(244, 114, 182, 0.18), rgba(34, 211, 238, 0.14));
-    }
-
-    .insight-banner {
-      display: none;
-      margin-top: 18px;
-      padding: 16px 22px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(52, 211, 153, 0.2), rgba(34, 211, 238, 0.2));
-      border: 1px solid var(--c-mint);
-      color: var(--ink);
-    }
-
-    @media (max-width: 640px) {
-      .insight-banner { border-radius: 22px; }
-    }
-
-    .note-box {
-      width: 100%;
-      margin-top: 10px;
-      padding: 14px 18px;
-      border-radius: 22px;
-      border: 1px solid var(--line);
-      background: var(--glass-strong);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.94rem;
-      resize: vertical;
-    }
-
-    .stage-3d-shell {
-      position: relative;
-      width: 100%;
-      height: 410px;
-      border-radius: 36px 14px 36px 14px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: radial-gradient(circle at 30% 25%, #24194a 0%, #0d1633 58%, #060914 100%);
-      touch-action: none;
-      cursor: grab;
-      box-shadow: inset 0 0 60px rgba(34, 211, 238, 0.12);
-    }
-
-    .stage-3d-shell:active { cursor: grabbing; }
-
-    .floating-toolbar {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .floating-toolbar button {
-      pointer-events: auto;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(10, 16, 34, 0.78);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .floating-toolbar button:hover {
-      transform: translateY(-1px);
-      background: rgba(244, 114, 182, 0.35);
-    }
-
-    .inspector-bubble {
-      position: absolute;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      padding: 12px 20px;
-      border-radius: 999px;
-      background: rgba(9, 14, 30, 0.86);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      color: #f8fafc;
-      font-size: 0.88rem;
-    }
-
-    @media (max-width: 640px) {
-      .inspector-bubble { border-radius: 20px; }
-    }
-
-    .media-player {
-      width: 100%;
-      max-height: 310px;
-      border-radius: 22px;
-      border: 1px solid var(--line);
-      background: #040711;
-      display: block;
-    }
-
-    .poster-frame {
-      width: 100%;
-      border-radius: 24px;
-      border: 1px solid var(--line);
-      background: #fff;
-      padding: 8px;
-    }
-
-    .pillar {
-      background: var(--glass-strong);
-      border: 1px solid var(--line);
-      border-radius: 16px 34px 16px 34px;
-      padding: 24px;
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pillar::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--c-cyan), var(--c-pink), var(--c-violet));
-    }
-
-    .pillar-b::before { background: linear-gradient(90deg, var(--c-violet), var(--c-gold)); }
-    .pillar-c::before { background: linear-gradient(90deg, var(--c-mint), var(--c-cyan)); }
-    .pillar-d::before { background: linear-gradient(90deg, var(--c-gold), var(--c-pink)); }
-
-    .points-stack {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .points-stack li {
-      padding: 12px 18px;
-      border-radius: 18px;
-      background: rgba(125, 125, 125, 0.08);
-      border: 1px solid var(--line);
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-    }
-
-    .points-stack li strong {
-      color: var(--c-cyan);
-    }
-
-    .pager {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-    }
-
-    .pill-btn {
-      padding: 11px 24px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--glass-strong);
-      color: var(--ink);
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .pill-btn.go {
-      background: linear-gradient(135deg, var(--c-cyan), var(--c-violet));
-      color: #fff;
-      border: none;
-      box-shadow: 0 8px 22px rgba(34, 211, 238, 0.28);
-    }
-
-    .pill-btn:hover { transform: translateY(-2px); }
-
-    .lab-arena {
-      background: var(--glass-strong);
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      padding: 22px;
-    }
-
-    .lab-hud {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .gauges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.78rem;
-    }
-
-    .gauge-pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(34, 211, 238, 0.14);
-      border: 1px solid var(--line);
-      color: var(--c-cyan);
-    }
-
-    .dock-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 780px) {
-      .dock-grid { grid-template-columns: 1fr; }
-    }
-
-    .part-token {
-      padding: 13px 18px;
-      border-radius: 999px;
-      background: rgba(125, 125, 125, 0.09);
-      border: 1px solid var(--line);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      transition: all 0.2s;
-    }
-
-    .part-token.picked {
-      border-color: var(--c-gold);
-      background: rgba(251, 191, 36, 0.18);
-      transform: translateX(4px);
-    }
-
-    .part-token.fitted {
-      opacity: 0.45;
-      pointer-events: none;
-      border-color: var(--c-mint);
-    }
-
-    .bay-ring {
-      padding: 14px 20px;
-      border-radius: 22px;
-      border: 1.5px dashed rgba(167, 139, 250, 0.5);
-      background: rgba(125, 125, 125, 0.05);
-      cursor: pointer;
-      margin-bottom: 10px;
-      transition: all 0.2s;
-    }
-
-    .bay-ring:hover { border-color: var(--c-pink); }
-
-    .bay-ring.ready {
-      border-style: solid;
-      border-color: var(--c-mint);
-      background: rgba(52, 211, 153, 0.14);
-    }
-
-    #arteryCanvas {
-      width: 100%;
-      height: 345px;
-      border-radius: 26px;
-      border: 1.5px solid var(--c-pink);
-      background: radial-gradient(circle at 50% 50%, #3b0d26 0%, #190716 72%, #0a0309 100%);
-      display: block;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: grab;
-    }
-
-    #arteryCanvas:active { cursor: grabbing; }
-
-    .touch-dpad {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .dpad-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: rgba(34, 211, 238, 0.16);
-      color: var(--ink);
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.15s, background 0.2s;
-    }
-
-    .dpad-btn:active {
-      transform: scale(0.92);
-      background: rgba(244, 114, 182, 0.35);
-    }
-
-    .arena-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 36px;
-      font-size: 0.86rem;
-      color: var(--ink-soft);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les nanorobots médicaux</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#160f45;--card:#241a66;--txt:#f6f4ff;--pink:#ff4f9a;--cyan:#2ee6d6;--yellow:#ffd23f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:1.05rem/1.7 Nunito,sans-serif}
+canvas#cells{position:fixed;inset:0;z-index:-1}
+nav{position:sticky;top:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:#160f45ee;z-index:5}
+nav a{color:var(--txt);text-decoration:none;padding:4px 14px;border-radius:30px;border:2px solid var(--cyan)}
+nav a:hover{background:var(--cyan);color:var(--bg)}
+section{max-width:960px;margin:auto;padding:70px 20px}
+h1,h2{font-family:'Baloo 2',sans-serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);color:var(--yellow);margin-bottom:20px}
+h2{font-size:2rem;color:var(--cyan);margin-bottom:14px}
+button{font:700 1rem Nunito,sans-serif;border:0;border-radius:30px;padding:11px 22px;background:var(--pink);color:#160f45;cursor:pointer;transition:transform .2s}
+button:hover{transform:scale(1.06)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow)}
+.box{background:var(--card);border-radius:22px;padding:22px;margin:18px 0}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 20px}
+.opts button{background:transparent;color:var(--txt);border:2px solid var(--cyan)}
+.opts button.on{background:var(--yellow);border-color:var(--yellow);color:var(--bg)}
+#answer{display:none}
+#answer.show{display:block;animation:pop .6s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+#model{height:360px;touch-action:none;cursor:grab}
+#model canvas{display:block}
+#info{min-height:56px;color:var(--yellow);font-weight:700}
+h3{font:800 1.4rem 'Baloo 2',sans-serif;color:var(--yellow)}
+img{display:block;max-width:100%;border-radius:14px;margin:10px auto}
+.hud{font-size:1.4rem;color:var(--yellow)}
+#arena{position:relative;height:420px;border:3px solid var(--cyan);border-radius:22px;background:radial-gradient(#7a1f55,#2a0f3d);overflow:hidden}
+#start{position:absolute;left:50%;top:50%;translate:-50% -50%}
+#arena .cell{position:absolute;width:64px;height:64px;padding:0;font-size:2rem;border-radius:50%;animation:pop .3s}
+.cell.good{background:#4aa8ff}
+#result{font-size:1.3rem;font-weight:700;margin-top:12px}
+video{width:100%;border-radius:14px;background:#000}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 </head>
 <body>
-  <div class="ambient-orb orb-1"></div>
-  <div class="ambient-orb orb-2"></div>
+<canvas id="cells"></canvas>
+<nav><a href="#accueil">Accueil</a><a href="#hypo">Hypothèses</a><a href="#reponse">Réponse</a><a href="#visite">3D et vidéo</a><a href="#bases">Les bases</a><a href="#jeu">🎮 Jeu</a></nav>
 
-  <div class="wrap">
-    <header class="topbar">
-      <div class="identity">
-        <div class="living-ring"></div>
-        <div>
-          <div class="identity-title">NANOROBOTS MÉDICAUX</div>
-          <div class="identity-sub">Par <strong>Marwa Bekkaoui</strong> • Pour <strong>Madame BENSAID</strong></div>
-        </div>
-      </div>
-      <div class="controls-top">
-        <div class="swatch-group" title="Ambiances colorées">
-          <button class="swatch-dot s-aqua active" onclick="changePalette('', this)"></button>
-          <button class="swatch-dot s-sunset" onclick="changePalette('palette-sunset', this)"></button>
-          <button class="swatch-dot s-luminous" onclick="changePalette('palette-luminous', this)"></button>
-        </div>
-        <div class="topic-pill">Santé & Nanotechnologie</div>
-      </div>
-    </header>
+<section id="accueil">
+  <h1>Voyage dans l’infiniment petit</h1>
+  <div class="box">
+    <p class="say">Bonjour Madame BENSAID, et bienvenue dans mon projet interactif réalisé par Marwa Bekkaoui. Aujourd’hui, je vous invite à plonger dans l’univers de l’infiniment petit. Je vous promets qu’à la fin de cette visite, vous aurez découvert une avancée scientifique fascinante qui pourrait transformer la médecine de demain !</p>
+    <br><button data-audio="audio_1_accueil.mp3.m4a">▶ Écouter l’accueil</button>
+  </div>
+</section>
 
-    <nav class="flow-nav" id="flowNav">
-      <div class="flow-chip active" onclick="jumpScene(0)">01 • Accueil</div>
-      <div class="flow-chip" onclick="jumpScene(1)">02 • Hypothèses</div>
-      <div class="flow-chip" onclick="jumpScene(2)">03 • Découverte</div>
-      <div class="flow-chip" onclick="jumpScene(3)">04 • 3D & Vidéos</div>
-      <div class="flow-chip" onclick="jumpScene(4)">05 • Analyse</div>
-      <div class="flow-chip" onclick="jumpScene(5)">06 • Simulation</div>
-    </nav>
+<section id="hypo">
+  <h2>Quelles sont vos hypothèses ?</h2>
+  <div class="box">
+    <p class="say">Avant de lever le voile sur cette innovation, faisons appel à votre intuition scientifique, Madame. Imaginez un dispositif invisible à l’œil nu, capable de voyager à l’intérieur du corps humain sans fil ni chirurgie lourde. À votre avis, de quoi s’agit-il ? Comment peut-il se déplacer dans le sang et accomplir une mission médicale ? Choisissez vos hypothèses avant de découvrir la réponse !</p>
+    <br><button data-audio="audio_2_hypotheses.mp3.m4a">▶ Écouter la question</button>
+  </div>
+  <p>De quoi s’agit-il ?</p>
+  <div class="opts"><button>Un virus modifié</button><button>Un nanorobot</button><button>Une mini-caméra à avaler</button></div>
+  <p>Comment se déplace-t-il ?</p>
+  <div class="opts"><button>Porté par le courant sanguin</button><button>Guidé par un champ magnétique</button><button>Grâce à des réactions chimiques</button></div>
+  <button id="reveal">Découvrir la réponse</button>
+</section>
 
-    <!-- 01 : ACCUEIL -->
-    <section class="scene active" id="scene-0">
-      <span class="eyebrow">Bienvenue</span>
-      <h2>Bonjour Madame BENSAID, cap sur l'infiniment petit</h2>
-      <p>
-        Bienvenue dans mon espace interactif, <strong>Madame BENSAID</strong>. Aujourd'hui, je vous invite à explorer une innovation scientifique aussi minuscule qu'audacieuse : des robots capables d'agir au cœur même de l'organisme.
-      </p>
-      <p>
-        Je vous promets qu'à travers ces étapes vivantes, vous découvrirez une technologie fascinante qui réunit ingénierie, capteurs de précision et médecine ciblée.
-      </p>
+<section id="reponse">
+  <div id="answer">
+    <h2>Les nanorobots médicaux !</h2>
+    <div class="box">
+      <p class="say">La réponse est : les nanorobots médicaux ! Il s’agit de machines robotiques d’une taille nanométrique, conçues pour intervenir directement au niveau des cellules et des vaisseaux sanguins. Contrairement aux traitements classiques qui agissent sur l’ensemble du corps, cette technologie vise une action ultra-précise. Avant d’explorer son modèle 3D interactif, découvrons les bases de cette révolution.</p>
+      <br><button data-audio="audio_3_intro.mp3.m4a">▶ Écouter la réponse</button>
+    </div>
+    <p>Pour avancer, il peut suivre le sang, être guidé par un champ magnétique ou utiliser des réactions chimiques. Cette technologie est encore surtout au stade de la recherche.</p>
+  </div>
+</section>
 
-      <button class="voice-trigger" onclick="playVoice('audio_1_accueil', this)">▶ Écouter le message de bienvenue</button>
+<section id="visite">
+  <h2>Explorez le nanorobot</h2>
+  <div class="box">
+    <p class="say">Voici maintenant le cœur visuel du projet. Vous pouvez manipuler ce modèle 3D avec la souris ou avec le doigt pour observer sa structure sous tous les angles, et cliquer sur ses pièces. À côté, cette vidéo de démonstration illustre l’utilisation des nanorobots dans le traitement ciblé des tumeurs cancéreuses.</p>
+    <br><button data-audio="audio_4_3d_video.mp3.m4a">▶ Écouter la présentation</button>
+  </div>
+  <div class="grid">
+    <div class="box"><div id="model"></div><p id="info" aria-live="polite">Faites tourner le modèle et cliquez sur une pièce.</p></div>
+    <div class="box"><video controls src="video_fonctionnement.mp4"></video><p id="vmsg">Traitement ciblé des tumeurs</p></div>
+  </div>
+</section>
 
-      <div class="cards-flex">
-        <div class="pod">
-          <h3>✨ Une exploration vivante</h3>
-          <p style="margin-bottom:0;">
-            Observez, devinez, manipulez un modèle 3D animé, regardez les vidéos intégrées et testez le simulateur clinique.
-          </p>
-        </div>
-        <div class="pod">
-          <h3>🔬 Précision cellulaire</h3>
-          <p style="margin-bottom:0;">
-            Découvrez comment un dispositif nanométrique peut se repérer, se déplacer dans le sang et intervenir sans abîmer les tissus sains.
-          </p>
-        </div>
-      </div>
+<section id="bases">
+<h2>Les bases de cette révolution</h2>
+<div class="box"><h3>🧩 Les composants</h3><img src="composants.jpg" alt="Les composants d’un nanorobot"><p class="say">Un nanorobot peut réunir une structure, un capteur pour reconnaître sa cible, un réservoir de médicament et un système de déplacement.</p><br><button data-audio="audio_5a_composants.mp3.m4a">▶ Écouter</button></div>
+<div class="box"><h3>🚀 La propulsion</h3><p class="say">Il peut être porté par le sang, guidé par un champ magnétique ou propulsé par des réactions chimiques.</p><br><button data-audio="audio_5b_propulsion.mp3.m4a">▶ Écouter</button></div>
+<div class="box"><h3>🎯 Les missions</h3><p class="say">Les chercheurs veulent l’utiliser pour livrer des médicaments, cibler des tumeurs et aider au diagnostic.</p><br><button data-audio="audio_5c_missions.mp3.m4a">▶ Écouter</button></div>
+<div class="box"><h3>⚠️ Les défis</h3><p class="say">Il reste à garantir sa sécurité, à le contrôler dans le corps, à l’éliminer sans danger et à réduire son coût.</p><br><button data-audio="audio_5d_defis.mp3.m4a">▶ Écouter</button></div>
+</section>
+<section id="jeu">
+<h2>🎮 Mission nanorobot</h2>
+<div class="box">
+<p class="say">À vous de jouer ! Touchez les cellules tumorales pour les traiter, mais ne touchez pas les cellules saines.</p>
+<br><button data-audio="audio_6_jeu.mp3.m4a">▶ Écouter la règle</button>
+</div>
+<p class="legend">👾 cellule tumorale : +10 &nbsp; 🔵 cellule saine : −5</p>
+<p class="hud">Score : <b id="score">0</b> &nbsp; Temps : <b id="time">30</b> s</p>
+<div id="arena"><button id="start">Lancer la mission</button></div>
+<p id="result" aria-live="polite"></p>
+</section>
 
-      <div class="pager">
-        <span style="font-size:0.85rem; color:var(--ink-soft);">Étape 1 / 6</span>
-        <button class="pill-btn go" onclick="jumpScene(1)">Suivant ➔</button>
-      </div>
-    </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 
-    <!-- 02 : HYPOTHÈSES -->
-    <section class="scene" id="scene-1">
-      <span class="eyebrow">Hypothèses & Prédictions</span>
-      <h2>À votre avis, Madame, de quoi s'agit-il ?</h2>
-      <p>
-        Avant de dévoiler le sujet, laissez parler votre intuition : imaginez un système invisible à l'œil nu qui circule dans le sang sans fil ni ouverture chirurgicale, repère une zone précise et agit sur place.
-      </p>
+// Audio : uniquement les enregistrements de Marwa
+let player=null, active=null;
+function stop(){
+  if(player){player.pause();player=null}
+  if(active){active.textContent=active.dataset.label;active=null}
+}
+$$('[data-audio]').forEach(btn=>{
+  btn.dataset.label=btn.textContent;
+  btn.onclick=()=>{
+    const same=active===btn; stop(); if(same)return;
+    active=btn; btn.textContent='⏸ Arrêter';
+    const name=btn.dataset.audio;
+    function play(file,other){
+      const a=player=new Audio(file);
+      a.onended=()=>{if(player===a)stop()};
+      a.play().catch(()=>{
+        if(player!==a)return;
+        if(other)return play(other);
+        stop(); btn.textContent='⚠️ Fichier introuvable : '+name;
+      });
+    }
+    play(name,name.replace('.m4a',''));
+  };
+});
 
-      <button class="voice-trigger" onclick="playVoice('audio_2_hypotheses', this)">▶ Écouter les questions d'hypothèses</button>
+// Hypothèses
+$$('.opts button').forEach(b=>b.onclick=()=>{
+  b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+});
+$('#reveal').onclick=()=>{$('#answer').classList.add('show');$('#reponse').scrollIntoView()};
 
-      <h3>Choisissez une hypothèse</h3>
-      <div class="cards-flex">
-        <div class="guess-card" onclick="pickHypothesis(this, 'Bien vu ! L’idée d’un nanorobot médical guidé correspond au cœur de cette innovation : miniaturisation, capteurs et action ciblée.')">
-          <strong>Un nanorobot médical guidé</strong>
-          <p style="font-size:0.88rem; margin-top:6px; margin-bottom:0;">Une micro-machine dotée de capteurs, d'un système de déplacement et d'une fonction médicale.</p>
-        </div>
-        <div class="guess-card" onclick="pickHypothesis(this, 'Intéressant ! Une capsule caméra observe passivement, mais notre sujet va plus loin en se dirigeant activement pour intervenir.')">
-          <strong>Une capsule optique passive</strong>
-          <p style="font-size:0.88rem; margin-top:6px; margin-bottom:0;">Un petit capteur passif qui suit le transit sans pilotage ciblé dans les vaisseaux.</p>
-        </div>
-        <div class="guess-card" onclick="pickHypothesis(this, 'Bonne piste biologique ! Les traitements géniques agissent sur l’ADN, alors qu’ici il s’agit d’un dispositif robotique miniature.')">
-          <strong>Un traitement génétique moléculaire</strong>
-          <p style="font-size:0.88rem; margin-top:6px; margin-bottom:0;">Une approche moléculaire ciblant l'information génétique des cellules.</p>
-        </div>
-      </div>
+$('video').onerror=()=>$('#vmsg').textContent='Ajoutez le fichier video_fonctionnement.mp4 dans le même dossier.';
 
-      <div class="insight-banner" id="insightBanner"></div>
+// Jeu
+let score=0,left=30,clock,spawner;
+const arena=$('#arena');
+function spawn(){
+  const bad=Math.random()<.65, b=document.createElement('button');
+  b.className='cell'+(bad?'':' good'); b.textContent=bad?'👾':'🔵';
+  b.setAttribute('aria-label',bad?'Cellule tumorale':'Cellule saine');
+  b.style.left=Math.random()*(arena.clientWidth-70)+'px';
+  b.style.top=Math.random()*(arena.clientHeight-70)+'px';
+  b.onclick=()=>{score+=bad?10:-5;$('#score').textContent=score;b.remove()};
+  arena.appendChild(b); setTimeout(()=>b.remove(),1800);
+}
+$('#start').onclick=()=>{
+  score=0;left=30;$('#score').textContent=0;$('#time').textContent=30;$('#result').textContent='';
+  $('#start').hidden=true; spawner=setInterval(spawn,600);
+  clock=setInterval(()=>{
+    $('#time').textContent=--left;
+    if(left>0)return;
+    clearInterval(clock);clearInterval(spawner);
+    arena.querySelectorAll('.cell').forEach(x=>x.remove());
+    $('#result').textContent=(score>=150?'🏆 Mission réussie ! ':'💪 Bel essai, rejouez ! ')+'Votre score : '+score;
+    $('#start').textContent='Rejouer';$('#start').hidden=false;
+  },1000);
+};
 
-      <div style="margin-top:22px;">
-        <h3>Vos prédictions : comment se déplace-t-il et quel est son rôle ?</h3>
-        <textarea class="note-box" rows="2" placeholder="Écrivez ici vos attentes ou prédictions avant de découvrir l'introduction..."></textarea>
-      </div>
+// Fond animé : cellules qui flottent
+const c=$('#cells'),g=c.getContext('2d');
+const dots=Array.from({length:35},()=>({x:Math.random(),y:Math.random(),r:4+Math.random()*18,v:.0003+Math.random()*.001}));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function draw(){
+  c.width=innerWidth;c.height=innerHeight;
+  dots.forEach((d,i)=>{
+    d.y=(d.y-d.v+1)%1;
+    g.fillStyle=['#ff4f9a33','#2ee6d633','#ffd23f26'][i%3];
+    g.beginPath();g.arc(d.x*c.width,d.y*c.height,d.r,0,7);g.fill();
+  });
+  if(!still)requestAnimationFrame(draw);
+})();
 
-      <div class="pager">
-        <button class="pill-btn" onclick="jumpScene(0)">← Précédent</button>
-        <button class="pill-btn go" onclick="jumpScene(2)">Suivant ➔</button>
-      </div>
-    </section>
-
-    <!-- 03 : INTRODUCTION -->
-    <section class="scene" id="scene-2">
-      <span class="eyebrow">Découverte</span>
-      <h2>Les Nanorobots Médicaux : agir à l'échelle cellulaire</h2>
-
-      <button class="voice-trigger" onclick="playVoice('audio_3_intro', this)">▶ Écouter l'introduction</button>
-
-      <div class="pod" style="border-color: var(--c-cyan);">
-        <p>
-          <strong>Il s'agit des nanorobots médicaux !</strong> Ce sont des dispositifs robotiques de taille nanométrique (environ mille fois plus fins qu'un cheveu humain), conçus pour évoluer à l'échelle cellulaire et vasculaire au cœur du corps humain.
-        </p>
-        <p>
-          Là où certains traitements classiques se diffusent largement dans l'organisme, la nanorobotique médicale cherche à concentrer l'action thérapeutique ou diagnostique exactement là où elle est nécessaire, en limitant l'impact sur les cellules saines.
-        </p>
-        <p style="margin-bottom:0;">
-          Grâce à des capteurs miniatures (pression, chimie, température), à une liaison sans fil et à des mécanismes de propulsion et d'orientation (comme une nageoire biomimétique et des plaques magnétiques), ces systèmes ouvrent des perspectives remarquables en diagnostic, délivrance ciblée de médicaments et interventions de précision.
-        </p>
-      </div>
-
-      <div class="cards-flex">
-        <div class="pod">
-          <h3>🧬 Échelle du nanomètre</h3>
-          <p style="margin-bottom:0;">
-            Un nanomètre équivaut à un milliardième de mètre ($10^{-9}\text{ m}$), une échelle minuscule adaptée à l'exploration fine des micro-environnements biologiques.
-          </p>
-        </div>
-        <div class="pod">
-          <h3>🎯 Action localisée</h3>
-          <p style="margin-bottom:0;">
-            Cibler précisément la zone concernée permet d'optimiser l'efficacité de l'intervention tout en ménageant les tissus voisins.
-          </p>
-        </div>
-      </div>
-
-      <div class="pager">
-        <button class="pill-btn" onclick="jumpScene(1)">← Précédent</button>
-        <button class="pill-btn go" onclick="jumpScene(3)">Suivant ➔</button>
-      </div>
-    </section>
-
-    <!-- 04 : 3D VIVANT + VIDÉOS INTÉGRÉES + SCHÉMA -->
-    <section class="scene" id="scene-3">
-      <span class="eyebrow">Modèle 3D & Vidéos</span>
-      <h2>Sculpture 3D Interactive, Fonctionnement & Composants</h2>
-      <p>
-        Faites pivoter le modèle 3D avec la <strong>souris ou le doigt</strong>, touchez ses éléments lumineux ou déployez ses parties. Les vidéos se lisent directement ici sans quitter la page.
-      </p>
-
-      <button class="voice-trigger" onclick="playVoice('audio_4_3d_video', this)">▶ Écouter la présentation visuelle</button>
-
-      <div class="stage-3d-shell" id="shell3d">
-        <div class="floating-toolbar">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button onclick="flipExplode3D()">✦ Déployer / Assembler</button>
-            <button onclick="centerAngle3D()">◎ Recentrer</button>
-          </div>
-          <span style="padding:7px 14px; border-radius:999px; background:rgba(10,16,34,0.78); color:#e2e8f0; font-size:0.78rem;">
-            Glisser pour tourner • Cliquer sur une partie
-          </span>
-        </div>
-        <div class="inspector-bubble" id="inspectorBubble">
-          <strong style="color:var(--c-cyan);">Exploration 3D :</strong> Cliquez sur un module du nanorobot pour découvrir sa fonction.
-        </div>
-      </div>
-
-      <div class="cards-flex" style="margin-top:24px;">
-        <div class="pod">
-          <h3>🎬 Fonctionnement de la technologie</h3>
-          <video class="media-player" controls preload="metadata">
-            <source src="video_fonctionnement.mp4" type="video/mp4">
-            Lecture vidéo non prise en charge.
-          </video>
-        </div>
-
-        <div class="pod">
-          <h3>⚙️ Composants du nanorobot</h3>
-          <video class="media-player" controls preload="metadata">
-            <source src="video_composants.mp4" type="video/mp4">
-            Lecture vidéo non prise en charge.
-          </video>
-        </div>
-      </div>
-
-      <div class="pod" style="margin-top:20px;">
-        <h3>🗺️ Schéma des composants & applications</h3>
-        <img src="composants.jpg" alt="Composants et applications des nanorobots médicaux" class="poster-frame" />
-      </div>
-
-      <div class="pager">
-        <button class="pill-btn" onclick="jumpScene(2)">← Précédent</button>
-        <button class="pill-btn go" onclick="jumpScene(4)">Suivant ➔</button>
-      </div>
-    </section>
-
-    <!-- 05 : ANALYSE DÉTAILLÉE -->
-    <section class="scene" id="scene-4">
-      <span class="eyebrow">Analyse Détaillée</span>
-      <h2>Les 4 Axes Essentiels : Définition, Rôle, Fabrication & Origine</h2>
-      <p>
-        Chaque axe rassemble les informations clés à lire et à commenter à l'oral avec son bouton dédié.
-      </p>
-
-      <article class="pillar">
-        <h3>1. Architecture et Capteurs</h3>
-        <button class="voice-trigger" style="margin-bottom:14px;" onclick="playVoice('audio_5a_composants', this)">▶ Écouter l'axe 1</button>
-        <ul class="points-stack">
-          <li><strong>Définition :</strong> L'architecture d'un nanorobot médical désigne l'intégration miniaturisée de plusieurs fonctions (capteurs, énergie, mémoire, communication) au sein d'un dispositif de très petite taille.</li>
-          <li><strong>Rôle :</strong> Capte les signaux locaux (pression, chimie, température), conserve des données et échange des informations sans fil.</li>
-          <li><strong>Comment il est fabriqué :</strong> Il réunit trois capteurs (pression, chimique et température), une source d'énergie (<em>Power Source</em>), un stockage de données (<em>Data Storage</em>) et un module de communication sans fil (<em>Wireless Communication</em>).</li>
-          <li><strong>Qui l'a conçu :</strong> Des équipes internationales de recherche en nanorobotique biomédicale et des laboratoires spécialisés en micro-ingénierie médicale.</li>
-        </ul>
-      </article>
-
-      <article class="pillar pillar-b">
-        <h3>2. Propulsion et Guidage</h3>
-        <button class="voice-trigger" style="margin-bottom:14px;" onclick="playVoice('audio_5b_propulsion', this)">▶ Écouter l'axe 2</button>
-        <ul class="points-stack">
-          <li><strong>Définition :</strong> Ensemble des éléments qui permettent au nanorobot d'avancer et de s'orienter dans un milieu fluide comme le sang.</li>
-          <li><strong>Rôle :</strong> Guider le dispositif avec précision vers la zone cible malgré le mouvement et la résistance du flux sanguin.</li>
-          <li><strong>Comment il est fabriqué :</strong> Il associe une propulsion inspirée d'une nageoire de poisson (<em>Fish Tail Propulsion</em>) et des plaques magnétiques (<em>Magnetic Plates</em>) sensibles à un champ magnétique externe.</li>
-          <li><strong>Qui l'a conçu :</strong> Des ingénieurs en biomimétisme et en robotique magnétique s'inspirant des mouvements naturels dans les fluides.</li>
-        </ul>
-      </article>
-
-      <article class="pillar pillar-c">
-        <h3>3. Missions et Applications Médicales</h3>
-        <button class="voice-trigger" style="margin-bottom:14px;" onclick="playVoice('audio_5c_missions', this)">▶ Écouter l'axe 3</button>
-        <ul class="points-stack">
-          <li><strong>Définition :</strong> Les actions diagnostiques ou thérapeutiques accomplies une fois le nanorobot arrivé sur sa cible.</li>
-          <li><strong>Rôle :</strong> Agir au plus près de la zone concernée tout en préservant les tissus sains alentour.</li>
-          <li><strong>Comment il est conçu :</strong> Adapté selon l'usage visé : délivrance ciblée de médicaments (<em>Drug Delivery</em>), détection et diagnostic du cancer (<em>Cancer Detection and Diagnosis</em>), thérapie génique (<em>Gene Therapy</em>), chirurgie de précision (<em>Precision Surgery</em>) ou blocage de vaisseaux tumoraux.</li>
-          <li><strong>Qui l'a développé :</strong> Par exemple, la démonstration liée à la thérapie nanorobotique contre les tumeurs cancéreuses à un stade avancé illustre le concept d'<strong>Elbe Valley Medical</strong> (présenté par <strong>Alex Petrovsky</strong>).</li>
-        </ul>
-      </article>
-
-      <article class="pillar pillar-d">
-        <h3>4. Défis et Avenir</h3>
-        <button class="voice-trigger" style="margin-bottom:14px;" onclick="playVoice('audio_5d_defis', this)">▶ Écouter l'axe 4</button>
-        <ul class="points-stack">
-          <li><strong>Définition :</strong> Les enjeux scientifiques, biologiques et cliniques restant à maîtriser pour un usage médical large et sûr.</li>
-          <li><strong>Rôle :</strong> Assurer la sécurité du patient, la compatibilité biologique et une maîtrise fiable de l'intervention.</li>
-          <li><strong>Comment on y répond :</strong> Travaux sur des matériaux biocompatibles et biodégradables qui s'éliminent sans danger après la mission, ainsi que sur le suivi précis du déplacement.</li>
-          <li><strong>Qui mène ces recherches :</strong> Des laboratoires universitaires, centres de recherche biomédicale et équipes d'ingénierie dans le monde entier.</li>
-        </ul>
-      </article>
-
-      <div class="pager">
-        <button class="pill-btn" onclick="jumpScene(3)">← Précédent</button>
-        <button class="pill-btn go" onclick="jumpScene(5)">Suivant ➔</button>
-      </div>
-    </section>
-
-    <!-- 06 : SIMULATION CLINIQUE -->
-    <section class="scene" id="scene-5">
-      <span class="eyebrow">Simulation Interactive</span>
-      <h2>Assemblage & Navigation dans l'Artère</h2>
-      <p>
-        Assemblez d'abord les 5 modules du nanorobot, puis guidez-le à travers le flux sanguin jusqu'à la zone cible pour déclencher le traitement.
-      </p>
-
-      <button class="voice-trigger" onclick="playVoice('audio_6_jeu', this)">▶ Écouter les consignes de simulation</button>
-
-      <div class="lab-arena">
-        <div class="lab-hud">
-          <strong id="simHeading" style="font-family:'Space Grotesk', sans-serif; color:var(--c-cyan);">
-            PHASE 1 • ASSEMBLAGE (0/5)
-          </strong>
-          <div class="gauges">
-            <div class="gauge-pill">INTÉGRITÉ : <span id="gIntegrity">100%</span></div>
-            <div class="gauge-pill">CAPTEURS : <span id="gSensors">VEILLE</span></div>
-            <div class="gauge-pill">ÉTAT : <span id="gState">EN PRÉPARATION</span></div>
-          </div>
-        </div>
-
-        <div
+// Modèle 3D
+try{
+  const box=$('#model'), scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(45,1,.1,100);
+  const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  cam.position.z=8; box.appendChild(ren.domElement);
+  const robot=new THREE.Group(); scene.add(robot);
+  scene.add(new THREE.AmbientLight(0xffffff,.6));
+  const light=new THREE.DirectionalLight(0xffffff,.8);light.position.set(3,4,5);scene.add(light);
+  const parts=[];
+  function add(geo,color,text,x=0,y=0,z=0){
+    const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.35,metalness:.3}));
+    m.position.set(x,y,z);m.userData.text=text;robot.add(m);parts.push(m);return m;
+  }
+  add(new THREE.CylinderGeometry(.8,.8,2,32),0x2ee6d6,'Le corps : il peut transporter le médicament.').rotation.z=Math.PI/2;
+  add(new THREE.SphereGeometry(.8,32,32),0xff4f9a,'Le capteur : il reconnaît la cellule ciblée.',1);
+  add(new THREE.SphereGeometry(.8,32,32),0xffd23f,'Le réservoir : il libère le traitement au bon endroit.',-1);
+  for(let i=0;i<4;i++){
+    const a=i*Math.PI/2;
+    const arm=add(new THREE.CylinderGeometry(.09,.09,1.1,12),0xffffff,'Les bras : ils permettent de s’accrocher à la cellule.',.5,Math.cos(a)*1.15,Math.sin(a)*1.15);
+    arm.rotation.x=a;
+  }
+  const pts=[];for(let i=0;i<=50;i++)pts.push(new THREE.Vector3(-1.7-i*.035,Math.sin(i*.35)*.35,0));
+  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,.1,8),0xb18cff,'Le flagelle : une hélice qui aide à se déplacer.');
+  robot.rotation.set(.3,-.5,0);
+  function size(){const w=box.clientWidth;ren.setPixelRatio(devicePixelRatio);ren.setSize(w,360);cam.aspect=w/360;cam.position.z=w<400?10:8;cam.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+  let down=false,moved=0,px=0,py=0;
+  const el=ren.domElement, ray=new THREE.Raycaster();
+  el.onpointerdown=e=>{down=true;moved=0;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId)};
+  el.onpointermove=e=>{
+    if(!down)return;
+    const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
+    moved+=Math.abs(dx)+Math.abs(dy);robot.rotation.y+=dx*.01;robot.rotation.x+=dy*.01;
+  };
+  el.onpointercancel=()=>down=false;
+  el.onpointerup=e=>{
+    down=false;if(moved>8)return;
+    const r=el.getBoundingClientRect();
+    ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam);
+    const hit=ray.intersectObjects(parts)[0];
+    if(hit)$('#info').textContent=hit.object.userData.text;
+  };
+  (function loop(){if(!down&&!still)robot.rotation.y+=.004;ren.render(scene,cam);requestAnimationFrame(loop)})();
+}catch(e){$('#info').textContent='Le modèle 3D nécessite une connexion Internet et un navigateur récent.'}
+</script>
+</body>
+</html>
