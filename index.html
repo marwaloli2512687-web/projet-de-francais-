@@ -1,68 +1,106 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محكمة الطاقة 3D — مروة بكاوي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>Nanorobots Médicaux — Projet Interactif | Marwa Bekkaoui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg1: #eff6ff;
-      --bg2: #ecfdf5;
-      --bg3: #fefce8;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --blue: #2563eb;
-      --cyan: #06b6d4;
+      --bg-grad-1: #132042;
+      --bg-grad-2: #070d1b;
+      --bg-grad-3: #040711;
+      --grid-line: rgba(56, 189, 248, 0.06);
+      --bg-panel: rgba(14, 26, 50, 0.86);
+      --bg-card: rgba(9, 17, 35, 0.9);
+      --border-glow: rgba(0, 229, 255, 0.35);
+      --cyan: #00e5ff;
+      --violet: #a855f7;
+      --coral: #fb7185;
       --emerald: #10b981;
-      --amber: #f59e0b;
-      --violet: #7c3aed;
-      --rose: #f43f5e;
-      --border: #e2e8f0;
-      --shadow: 0 16px 38px rgba(15, 23, 42, 0.09);
+      --amber: #fbbf24;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    body.theme-prism {
+      --bg-grad-1: #231444;
+      --bg-grad-2: #0d1329;
+      --bg-grad-3: #060914;
+      --grid-line: rgba(236, 72, 153, 0.07);
+      --bg-panel: rgba(22, 19, 48, 0.88);
+      --bg-card: rgba(13, 15, 36, 0.92);
+      --border-glow: rgba(236, 72, 153, 0.38);
+      --cyan: #38bdf8;
+      --violet: #c084fc;
+      --coral: #f472b6;
+      --emerald: #4ade80;
+      --amber: #facc15;
     }
+
+    body.theme-daylight {
+      --bg-grad-1: #e0f2fe;
+      --bg-grad-2: #f8fafc;
+      --bg-grad-3: #ede9fe;
+      --grid-line: rgba(2, 132, 199, 0.08);
+      --bg-panel: rgba(255, 255, 255, 0.92);
+      --bg-card: rgba(248, 250, 252, 0.97);
+      --border-glow: rgba(2, 132, 199, 0.3);
+      --cyan: #0284c7;
+      --violet: #7c3aed;
+      --coral: #e11d48;
+      --emerald: #059669;
+      --amber: #d97706;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Cairo', sans-serif;
-      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 15%, var(--bg-grad-1) 0%, var(--bg-grad-2) 58%, var(--bg-grad-3) 100%);
+      color: var(--text-main);
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.18), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.18), transparent 38%),
-        radial-gradient(circle at 50% 94%, rgba(245, 158, 11, 0.18), transparent 45%),
-        linear-gradient(155deg, var(--bg1), var(--bg2) 52%, var(--bg3));
-      padding-bottom: 56px;
       overflow-x: hidden;
+      line-height: 1.7;
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .topbar-inner {
-      max-width: 1200px;
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    header {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glow);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 16px;
     }
 
     .brand {
@@ -71,1437 +109,1365 @@
       gap: 12px;
     }
 
-    .brand-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, var(--blue), var(--cyan), var(--emerald));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .brand h1 {
+      font-family: 'Orbitron', sans-serif;
       font-size: 1.05rem;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+      letter-spacing: 1px;
+      color: var(--text-main);
     }
 
-    .brand-title {
-      font-size: 1.14rem;
-      font-weight: 900;
-      background: linear-gradient(90deg, #0f172a, #2563eb, #059669);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .brand-author {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #1d4ed8;
-    }
-
-    .nav-pills {
+    .theme-switcher {
       display: flex;
       align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(125, 125, 125, 0.12);
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-glow);
     }
 
-    .pill-btn {
+    .theme-btn {
       border: none;
-      background: #f1f5f9;
-      color: #334155;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 7px 13px;
-      border-radius: 999px;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .pill-btn:hover {
-      transform: translateY(-2px);
-      background: #e2e8f0;
-    }
-
-    .pill-btn.active {
       color: #fff;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
-      transform: translateY(-2px);
+      opacity: 0.78;
+      transition: all 0.2s;
     }
 
-    .pill-btn.intro-pill.active {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.3);
+    .theme-btn.active, .theme-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
     }
 
-    .pill-btn.sum-pill.active {
-      background: linear-gradient(135deg, var(--violet), var(--rose));
-      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.3);
+    .t-vibrant { background: linear-gradient(135deg, #0284c7, #a855f7); }
+    .t-prism { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+    .t-day { background: linear-gradient(135deg, #0ea5e9, #10b981); }
+
+    .meta-badge {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid var(--border-glow);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 500;
     }
 
-    .container {
-      max-width: 1200px;
-      margin: 22px auto 0;
-      padding: 0 18px;
+    .stepper {
       display: grid;
-      gap: 20px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
-    .card {
-      background: var(--card);
-      border-radius: 24px;
-      padding: 22px 24px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 16px;
-      animation: fadeSlide 0.38s ease;
+    .step-pill {
+      background: var(--bg-panel);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
     }
 
-    @keyframes fadeSlide {
+    .step-pill.active {
+      border-color: var(--cyan);
+      color: var(--text-main);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(168, 85, 247, 0.16));
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+      font-weight: 700;
+    }
+
+    .step-pill.done {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .stage {
+      display: none;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: fadeIn 0.45s ease;
+    }
+
+    .stage.active { display: block; }
+
+    @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .intro-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 52%, #fefce8 100%);
-      border: 2px solid rgba(37, 99, 235, 0.18);
-      border-radius: 22px;
-      padding: 20px;
-      display: grid;
-      gap: 10px;
+    .stage-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--violet);
+      margin-bottom: 8px;
+      display: block;
+      font-weight: 700;
     }
 
-    .intro-heading {
-      font-size: 1.32rem;
-      font-weight: 900;
-      color: #0f172a;
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.52rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
     }
 
-    .intro-credit {
+    h3 {
+      font-size: 1.12rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    p { margin-bottom: 14px; color: var(--text-main); }
+
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.1), rgba(168, 85, 247, 0.1));
+      border: 1px solid var(--border-glow);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .btn-audio {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      width: fit-content;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #1d4ed8, #059669);
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
       color: #fff;
-      font-weight: 800;
-      font-size: 0.86rem;
-    }
-
-    .row-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge-main {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), rgba(16, 185, 129, 0.16));
-      color: #1e3a8a;
-    }
-
-    .badge-sub {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      background: #f1f5f9;
-      color: #334155;
-    }
-
-    .claim-box {
-      background: linear-gradient(135deg, #f8fafc, #eff6ff);
-      border-right: 5px solid var(--blue);
-      border-radius: 16px;
-      padding: 16px 18px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.75;
-    }
-
-    .sound-panel {
-      background: linear-gradient(125deg, #0f172a, #1e293b, #1d4ed8);
-      color: #fff;
-      border-radius: 20px;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.24);
-    }
-
-    .sound-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1 1 280px;
-    }
-
-    .bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 24px;
-    }
-
-    .bars span {
-      width: 4px;
-      height: 7px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #34d399, #38bdf8);
-      transition: height 0.2s ease;
-    }
-
-    .sound-panel.playing .bars span {
-      animation: barAnim 0.7s ease-in-out infinite;
-    }
-
-    .bars span:nth-child(2) { animation-delay: 0.1s; }
-    .bars span:nth-child(3) { animation-delay: 0.2s; }
-    .bars span:nth-child(4) { animation-delay: 0.3s; }
-    .bars span:nth-child(5) { animation-delay: 0.15s; }
-
-    @keyframes barAnim {
-      0%, 100% { height: 7px; }
-      50% { height: 24px; }
-    }
-
-    .sound-btns {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
+      font-weight: 700;
       border: none;
-      border-radius: 14px;
-      padding: 10px 18px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: 9px;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+      font-size: 0.88rem;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
+    .btn-audio:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .btn-audio.playing {
+      background: linear-gradient(135deg, var(--amber), var(--coral));
+      color: #090d16;
     }
 
-    .btn-intro-voice {
-      background: linear-gradient(135deg, #f59e0b, #f97316);
-      color: #271102;
-      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.32);
-    }
-
-    .btn-case-voice {
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      color: #052e16;
-      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.34);
-    }
-
-    .btn-stop-voice {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+    .audio-status {
+      font-size: 0.83rem;
+      color: var(--text-muted);
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
     }
 
-    @media (max-width: 900px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 18px;
+      transition: border-color 0.25s, transform 0.25s;
     }
 
-    .stage-3d {
+    .card:hover {
+      border-color: var(--cyan);
+    }
+
+    .hypo-option {
+      cursor: pointer;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      transition: all 0.25s;
+    }
+
+    .hypo-option:hover, .hypo-option.selected {
+      border-color: var(--coral);
+      background: rgba(251, 113, 133, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--emerald);
+      color: var(--text-main);
+      display: none;
+    }
+
+    .predict-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 10px;
+      color: var(--text-main);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    .viewer-3d-wrap {
       position: relative;
       width: 100%;
-      height: 350px;
-      border-radius: 20px;
+      height: 390px;
+      background: radial-gradient(circle at center, #1b2848 0%, #091020 75%, #040710 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: 14px;
       overflow: hidden;
-      background: linear-gradient(180deg, #dbeafe 0%, #f3e8ff 54%, #dcfce7 100%);
-      border: 2px solid rgba(37, 99, 235, 0.24);
       touch-action: none;
       cursor: grab;
     }
 
-    .stage-3d:active {
-      cursor: grabbing;
-    }
+    .viewer-3d-wrap:active { cursor: grabbing; }
 
-    .stage-toolbar {
+    .hud-3d-controls {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .mini-btn {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 5px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .mini-btn:hover {
-      background: #e2e8f0;
-    }
-
-    .stage-caption {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
       pointer-events: none;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      padding: 9px 14px;
-      border-radius: 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
     }
 
-    .scale-card {
-      background: linear-gradient(145deg, #f8fafc, #eff6ff 55%, #fefce8);
-      border-radius: 20px;
-      padding: 18px;
-      border: 1px solid #dbeafe;
-      display: grid;
-      gap: 14px;
-      align-content: center;
-      flex: 1;
-    }
-
-    .scale-beam {
-      transform-origin: 170px 88px;
-      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .meter-track {
-      width: 100%;
-      height: 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #f43f5e 0%, #f59e0b 50%, #10b981 100%);
-      position: relative;
-    }
-
-    .meter-dot {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #fff;
-      border: 4px solid #0f172a;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
-      transition: left 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .score-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .score-val {
-      font-size: 1.65rem;
-      font-weight: 900;
-    }
-
-    .score-chip {
+    .hud-3d-controls button {
+      pointer-events: auto;
+      background: rgba(6, 11, 20, 0.85);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
       padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    .story-box {
-      background: linear-gradient(120deg, #fffbeb, #f0fdf4, #eff6ff);
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 18px;
-      line-height: 1.85;
-      font-size: 0.98rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: #1e293b;
-    }
-
-    .laws-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .law-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .law-box:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
-    }
-
-    .law-tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 10px;
-      font-weight: 900;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-    }
-
-    .t-blue { background: #dbeafe; color: #1d4ed8; }
-    .t-emerald { background: #d1fae5; color: #047857; }
-    .t-amber { background: #fef3c7; color: #b45309; }
-    .t-violet { background: #ede9fe; color: #6d28d9; }
-
-    .quiz-box {
-      background: linear-gradient(135deg, #fdf4ff, #eff6ff);
-      border: 1px solid #e9d5ff;
-      border-radius: 20px;
-      padding: 18px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .opts {
-      display: grid;
-      gap: 10px;
-    }
-
-    .opt-btn {
-      text-align: right;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.93rem;
-      font-weight: 700;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      background: #fff;
-      color: var(--ink);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .opt-btn:hover {
-      border-color: var(--blue);
-      background: #f8fafc;
+    .hud-3d-controls button:hover {
+      background: rgba(0, 229, 255, 0.22);
     }
 
-    .opt-btn.ok {
-      border-color: var(--emerald);
-      background: #ecfdf5;
-      color: #065f46;
+    .part-inspector {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(6, 11, 20, 0.9);
+      color: #f8fafc;
+      border: 1px solid var(--violet);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
     }
 
-    .opt-btn.no {
-      border-color: var(--rose);
-      background: #fff1f2;
-      color: #9f1239;
-    }
-
-    .quiz-fb {
-      display: none;
-      padding: 12px 14px;
+    .local-video {
+      width: 100%;
+      max-height: 320px;
       border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      line-height: 1.65;
-    }
-
-    .quiz-fb.show {
+      border: 1px solid var(--border-glow);
+      background: #030712;
       display: block;
     }
 
-    .pager {
+    .schema-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-glow);
+      background: #fff;
+      padding: 6px;
+    }
+
+    .axis-block {
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-left: 5px solid var(--cyan);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .axis-violet { border-left-color: var(--violet); }
+    .axis-emerald { border-left-color: var(--emerald); }
+    .axis-amber { border-left-color: var(--amber); }
+
+    .detail-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .detail-list li {
+      background: rgba(125, 125, 125, 0.08);
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.94rem;
+    }
+
+    .detail-list strong {
+      color: var(--cyan);
+    }
+
+    .nav-footer {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-top: 6px;
+      align-items: center;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
     }
 
-    .btn-prev {
-      background: #e2e8f0;
-      color: #0f172a;
+    .btn-nav {
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--cyan);
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.2s;
     }
 
-    .btn-next {
-      background: linear-gradient(135deg, var(--blue), var(--violet));
+    .btn-nav.primary {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
       color: #fff;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
-      padding: 12px 24px;
-      font-size: 0.96rem;
+      border: none;
     }
 
-    .footer-credit {
+    .btn-nav:hover { transform: translateY(-1px); }
+
+    .sim-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .sim-phase-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.76rem;
+    }
+
+    .tele-box {
+      background: rgba(125, 125, 125, 0.12);
+      border: 1px solid var(--border-glow);
+      padding: 6px 10px;
+      border-radius: 7px;
+      color: var(--cyan);
+    }
+
+    .assembly-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .assembly-grid { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .module-bank, .chassis-slots {
+      display: grid;
+      gap: 10px;
+    }
+
+    .module-chip {
+      background: rgba(125, 125, 125, 0.08);
+      border: 1px solid var(--border-glow);
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .module-chip.selected {
+      border-color: var(--amber);
+      background: rgba(251, 191, 36, 0.18);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.28);
+    }
+
+    .module-chip.installed {
+      opacity: 0.48;
+      pointer-events: none;
+      border-color: var(--emerald);
+    }
+
+    .slot-zone {
+      background: rgba(125, 125, 125, 0.05);
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .slot-zone:hover { border-color: var(--violet); }
+
+    .slot-zone.filled {
+      border-style: solid;
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    #vesselCanvas {
+      width: 100%;
+      height: 340px;
+      background: radial-gradient(circle at 50% 50%, #38091c 0%, #170510 75%, #090207 100%);
+      border: 1px solid var(--coral);
+      border-radius: 12px;
+      display: block;
+      touch-action: none;
+    }
+
+    .sim-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    footer {
       text-align: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--muted);
-      padding-top: 4px;
+      margin-top: 34px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
-  <audio id="hiddenSoundEngine" preload="metadata" style="display:none;"></audio>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-logo">3D</div>
-        <div>
-          <div class="brand-title">محكمة الطاقة — الطاقة والمواطنة</div>
-          <div class="brand-author">إعداد الطالبة: مروة بكاوي</div>
-        </div>
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="pulse-dot"></div>
+      <div>
+        <h1>BIO-NANO LAB // PROJET SCIENTIFIQUE</h1>
+        <span style="font-size:0.8rem; color:var(--text-muted);">Présenté par <strong style="color:var(--text-main);">Marwa Bekkaoui</strong> à <strong style="color:var(--cyan);">Mme BENSAID</strong></span>
       </div>
-      <nav class="nav-pills" id="navPills" aria-label="تنقل الصفحات"></nav>
+    </div>
+    <div class="header-right">
+      <div class="theme-switcher" title="Palette de couleurs">
+        <button class="theme-btn t-vibrant active" onclick="setTheme('', this)">Vibrant</button>
+        <button class="theme-btn t-prism" onclick="setTheme('theme-prism', this)">Prism</button>
+        <button class="theme-btn t-day" onclick="setTheme('theme-daylight', this)">Clair</button>
+      </div>
+      <div class="meta-badge">Innovation Biomédicale & Nanorobotique</div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card" id="introSection">
-      <div class="intro-banner">
-        <div class="intro-credit">✨ مشروع محكمة الطاقة 3D — إعداد: مروة بكاوي</div>
-        <div class="intro-heading">مرحباً بكم في محكمة الطاقة والمواطنة</div>
-        <p style="color: #334155; font-weight: 700; line-height: 1.75;">
-          منصة تفاعلية باللغة العربية تناقش قضايا الطاقة والمواطنة عبر سرد صوتي مخصص لكل قسم، مجسمات ثلاثية الأبعاد أقرب لواقع كل قضية وقابلة للتحريك باليد أو الماوس، ميزان للمواطنة الطاقية، وأسئلة تفاعلية.
+  <nav class="stepper" id="stepper">
+    <div class="step-pill active" onclick="goToStage(0)">1. Accueil</div>
+    <div class="step-pill" onclick="goToStage(1)">2. Hypothèses</div>
+    <div class="step-pill" onclick="goToStage(2)">3. Introduction</div>
+    <div class="step-pill" onclick="goToStage(3)">4. 3D & Vidéos</div>
+    <div class="step-pill" onclick="goToStage(4)">5. Analyse Détaillée</div>
+    <div class="step-pill" onclick="goToStage(5)">6. Simulateur Clinique</div>
+  </nav>
+
+  <!-- ==================== ÉTAPE 1 : ACCUEIL ==================== -->
+  <section class="stage active" id="stage-0">
+    <span class="stage-tag">Phase 01 // Bienvenue</span>
+    <h2>Bienvenue dans mon laboratoire virtuel, Madame BENSAID</h2>
+    <p>
+      Bonjour <strong>Madame BENSAID</strong>, et bienvenue dans ce projet interactif conçu spécialement pour explorer une avancée scientifique et technologique hors du commun.
+    </p>
+    <p>
+      Je vous fais une promesse : au fil de cette visite interactive, vous allez découvrir une technologie d’une précision microscopique qui redéfinit les limites de la médecine moderne, alliant ingénierie robotique, capteurs intelligents et intervention cellulaire ciblée.
+    </p>
+
+    <div class="audio-bar">
+      <button class="btn-audio" onclick="toggleAudio('audio_1_accueil', this)">▶ Écouter l'accueil de Marwa</button>
+      <span class="audio-status">Fichier audio : <code>audio_1_accueil.mp3.m4a</code></span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🎯 Objectif de la présentation</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:0;">
+          Comprendre comment une machine plus fine qu'un cheveu humain peut naviguer dans le corps humain, analyser son environnement biologique et soigner avec une précision chirurgicale.
         </p>
       </div>
+      <div class="card">
+        <h3>🧭 Parcours interactif</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:0;">
+          Hypothèses → Découverte scientifique → Modèle 3D & vidéos intégrées → Analyse détaillée → Simulation clinique d'assemblage et de pilotage.
+        </p>
+      </div>
+    </div>
 
-      <div class="row-top">
-        <span class="badge-main" id="stepBadge">المقدمة</span>
-        <span class="badge-sub" id="domainBadge">إعداد: مروة بكاوي</span>
+    <div class="nav-footer">
+      <span style="font-size:0.85rem; color:var(--text-muted);">Étape 1 sur 6</span>
+      <button class="btn-nav primary" onclick="goToStage(1)">Commencer l'exploration ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 2 : HYPOTHÈSES ==================== -->
+  <section class="stage" id="stage-1">
+    <span class="stage-tag">Phase 02 // Démarche Scientifique</span>
+    <h2>Vos Hypothèses et Prédictions, Madame</h2>
+    <p>
+      Avant de révéler l'identité de cette invention, observons l'énigme scientifique suivante :
+      <em>« Un dispositif invisible à l'œil nu pénètre dans la circulation sanguine sans câble ni chirurgie lourde, détecte une anomalie biologique et agit localement. »</em>
+    </p>
+
+    <div class="audio-bar">
+      <button class="btn-audio" onclick="toggleAudio('audio_2_hypotheses', this)">▶ Écouter la question des hypothèses</button>
+      <span class="audio-status">Fichier audio : <code>audio_2_hypotheses.mp3.m4a</code></span>
+    </div>
+
+    <h3>1. Selon vous, de quelle technologie s'agit-il ?</h3>
+    <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+      <div class="hypo-option" onclick="selectHypo(this, 'Une hypothèse très pertinente ! La miniaturisation permet d’intégrer des capteurs et un système de propulsion autonome à l’échelle nanométrique.')">
+        <strong>Hypothèse A : Un nanorobot médical guidé</strong>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px; margin-bottom:0;">Une micro-machine équipée de capteurs, d'une propulsion et d'un module thérapeutique.</p>
+      </div>
+      <div class="hypo-option" onclick="selectHypo(this, 'C’est une piste proche utilisée pour les analyses passives, mais notre invention va plus loin : elle se déplace activement et intervient sur la cible !')">
+        <strong>Hypothèse B : Une simple capsule caméra passive</strong>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px; margin-bottom:0;">Un dispositif qui filme le système digestif sans pouvoir se diriger dans le sang.</p>
+      </div>
+      <div class="hypo-option" onclick="selectHypo(this, 'Intéressant ! Les thérapies géniques agissent au niveau moléculaire, tandis que notre innovation est un véritable système électromécanique miniature.')">
+        <strong>Hypothèse C : Un vaccin génétique classique</strong>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px; margin-bottom:0;">Une molécule biologique qui stimule uniquement le système immunitaire.</p>
+      </div>
+    </div>
+
+    <div class="feedback-box" id="hypo-feedback"></div>
+
+    <div style="margin-top:20px;">
+      <h3>2. Vos prédictions : comment peut-il se déplacer et à quoi sert-il ?</h3>
+      <textarea class="predict-input" rows="2" placeholder="Notez ici votre prédiction ou réflexion avant de découvrir la réponse officielle..."></textarea>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn-nav" onclick="goToStage(0)">← Précédent</button>
+      <button class="btn-nav primary" onclick="goToStage(2)">Révéler le sujet ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 3 : INTRODUCTION RICHE ==================== -->
+  <section class="stage" id="stage-2">
+    <span class="stage-tag">Phase 03 // Révélation & Fondements Scientifiques</span>
+    <h2>Les Nanorobots Médicaux : L'infiniment petit au service de la vie</h2>
+
+    <div class="audio-bar">
+      <button class="btn-audio" onclick="toggleAudio('audio_3_intro', this)">▶ Écouter l'introduction de Marwa</button>
+      <span class="audio-status">Fichier audio : <code>audio_3_intro.mp3.m4a</code></span>
+    </div>
+
+    <div class="card" style="border-color: var(--border-glow);">
+      <p>
+        <strong>La réponse est : les nanorobots médicaux !</strong> Un nanorobot médical est un dispositif robotique d'une taille nanométrique (environ mille fois plus fin qu'un cheveu humain), conçu pour opérer directement à l'échelle cellulaire et vasculaire à l'intérieur du corps humain.
+      </p>
+      <p>
+        Contrairement aux traitements médicaux conventionnels (comme la chimiothérapie classique) qui se diffusent dans tout l'organisme et affectent aussi bien les cellules saines que les cellules malades, la nanorobotique médicale repose sur le principe du <strong>ciblage de haute précision</strong>.
+      </p>
+      <p style="margin-bottom:0;">
+        Grâce à l'intégration de micro-capteurs (pression, température, composition chimique), d'un système de communication sans fil et d'une propulsion contrôlée par champ magnétique ou nageoire biomimétique, ces dispositifs peuvent diagnostiquer une pathologie, délivrer un médicament directement sur une tumeur ou réaliser une micro-chirurgie vasculaire.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>📏 Échelle Nanométrique</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">
+          1 nanomètre (nm) = $10^{-9}$ mètre. Cette taille permet au nanorobot de circuler dans les vaisseaux sanguins et d'approcher les cellules cibles avec une finesse inédite.
+        </p>
+      </div>
+      <div class="card">
+        <h3>🎯 Précision Thérapeutique</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">
+          Réduction majeure des effets secondaires grâce à la libération localisée des principes actifs uniquement sur la zone pathologique identifiée.
+        </p>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn-nav" onclick="goToStage(1)">← Précédent</button>
+      <button class="btn-nav primary" onclick="goToStage(3)">Explorer en 3D & Vidéos ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 4 : MODÈLE 3D + VIDÉOS INTÉGRÉES + SCHÉMA ==================== -->
+  <section class="stage" id="stage-3">
+    <span class="stage-tag">Phase 04 // Exploration Interactive 3D & Vidéos Intégrées</span>
+    <h2>Architecture 3D Interactive, Fonctionnement & Composants</h2>
+    <p>
+      Faites pivoter le modèle 3D avec la <strong>souris ou le doigt</strong>, cliquez sur ses composants ou activez la vue éclatée. Les vidéos ci-dessous sont lues directement dans la page sans quitter le site.
+    </p>
+
+    <div class="audio-bar">
+      <button class="btn-audio" onclick="toggleAudio('audio_4_3d_video', this)">▶ Écouter l'explication visuelle</button>
+      <span class="audio-status">Fichier audio : <code>audio_4_3d_video.mp3.m4a</code></span>
+    </div>
+
+    <div class="viewer-3d-wrap" id="viewer3d">
+      <div class="hud-3d-controls">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button onclick="toggleExplode3D()">🧩 Vue Éclatée / Assemblée</button>
+          <button onclick="resetCamera3D()">🔄 Réinitialiser la vue</button>
+        </div>
+        <span style="background:rgba(6,11,20,0.82); padding:5px 10px; border-radius:8px; font-size:0.78rem; color:#94a3b8;">
+          Glisser pour pivoter • Cliquer sur une pièce
+        </span>
+      </div>
+      <div class="part-inspector" id="partInspector">
+        <strong style="color:var(--cyan);">Inspecteur de composants :</strong> Touchez ou cliquez sur une pièce du modèle 3D (capteurs, source d'énergie, stockage, plaques magnétiques ou nageoire de propulsion).
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:22px;">
+      <div class="card">
+        <h3>🎬 Vidéo 1 : Fonctionnement de la Technologie</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted);">
+          Fichier local intégré : <code>video_fonctionnement.mp4</code>
+        </p>
+        <video class="local-video" controls preload="metadata">
+          <source src="video_fonctionnement.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la lecture vidéo HTML5.
+        </video>
       </div>
 
-      <div class="claim-box" id="claimBox"></div>
+      <div class="card">
+        <h3>🔧 Vidéo 2 : Composants & Architecture</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted);">
+          Fichier local intégré : <code>video_composants.mp4</code>
+        </p>
+        <video class="local-video" controls preload="metadata">
+          <source src="video_composants.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la lecture vidéo HTML5.
+        </video>
+      </div>
+    </div>
 
-      <div class="sound-panel" id="soundPanel">
-        <div class="sound-left">
-          <div class="bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span>
+    <div class="card" style="margin-top:18px;">
+      <h3>📐 Schéma Technique des Composants & Applications</h3>
+      <p style="font-size:0.86rem; color:var(--text-muted);">
+        Vue détaillée des capteurs (pression, chimique, température), de l'alimentation, du stockage, de la propulsion et des applications médicales (<code>composants.jpg</code>).
+      </p>
+      <img src="composants.jpg" alt="Composants et applications des nanorobots médicaux" class="schema-img" />
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn-nav" onclick="goToStage(2)">← Précédent</button>
+      <button class="btn-nav primary" onclick="goToStage(4)">Passer à l'analyse détaillée ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 5 : AXES DÉTAILLÉS ==================== -->
+  <section class="stage" id="stage-4">
+    <span class="stage-tag">Phase 05 // Analyse Scientifique Approfondie</span>
+    <h2>Les 4 Axes Fondamentaux du Nanorobot Médical</h2>
+    <p>
+      Chaque axe ci-dessous détaille la <strong>définition</strong>, le <strong>rôle</strong>, le <strong>mode de fabrication</strong> et l'<strong>origine scientifique</strong>, avec son bouton audio dédié.
+    </p>
+
+    <article class="axis-block">
+      <h3>1. Architecture Interne et Capteurs Embarqués</h3>
+      <div class="audio-bar" style="margin:10px 0 14px;">
+        <button class="btn-audio" onclick="toggleAudio('audio_5a_composants', this)">▶ Écouter l'axe 1</button>
+        <span class="audio-status"><code>audio_5a_composants.mp3.m4a</code></span>
+      </div>
+      <ul class="detail-list">
+        <li><strong>Définition :</strong> Le nanorobot médical est un assemblage miniaturisé de plusieurs sous-systèmes électroniques, chimiques et mécaniques intégrés à l'échelle microscopique.</li>
+        <li><strong>Rôle :</strong> Détecter en temps réel les variations physiologiques dans l'organisme, enregistrer les paramètres biologiques et transmettre les informations vers l'extérieur sans fil.</li>
+        <li><strong>Comment il est fabriqué :</strong> Il associe trois capteurs spécialisés — un capteur de pression (<em>Pressure Sensor</em>), un capteur chimique (<em>Chemical Sensor</em>) et un capteur de température (<em>Temperature Sensor</em>) — à une source d'énergie (<em>Power Source</em>), une mémoire de stockage (<em>Data Storage</em>) et un module de communication sans fil (<em>Wireless Communication</em>).</li>
+        <li><strong>Qui l'a conçu :</strong> Ce type d'architecture est développé par des équipes internationales de recherche en nanorobotique biomédicale et des laboratoires spécialisés en micro-ingénierie médicale.</li>
+      </ul>
+    </article>
+
+    <article class="axis-block axis-violet">
+      <h3>2. Système de Propulsion et Guidage Magnétique</h3>
+      <div class="audio-bar" style="margin:10px 0 14px;">
+        <button class="btn-audio" onclick="toggleAudio('audio_5b_propulsion', this)">▶ Écouter l'axe 2</button>
+        <span class="audio-status"><code>audio_5b_propulsion.mp3.m4a</code></span>
+      </div>
+      <ul class="detail-list">
+        <li><strong>Définition :</strong> C'est le dispositif mécanique et magnétique qui permet au nanorobot de se déplacer et de s'orienter dans les fluides corporels malgré la résistance du flux sanguin.</li>
+        <li><strong>Rôle :</strong> Assurer une navigation stable, contrôlée et précise à travers les artères et les capillaires jusqu'à l'organe ou la cellule malade.</li>
+        <li><strong>Comment il est fabriqué :</strong> Il combine une propulsion biomimétique en forme de nageoire de poisson (<em>Fish Tail Propulsion</em>) et des plaques magnétiques (<em>Magnetic Plates</em>) qui réagissent à des champs magnétiques externes pilotés par les médecins.</li>
+        <li><strong>Qui l'a conçu :</strong> Des ingénieurs en biomimétisme et en robotique magnétique ont conçu ces mécanismes en s'inspirant de la nage des micro-organismes et des poissons.</li>
+      </ul>
+    </article>
+
+    <article class="axis-block axis-emerald">
+      <h3>3. Missions Cliniques et Applications Thérapeutiques</h3>
+      <div class="audio-bar" style="margin:10px 0 14px;">
+        <button class="btn-audio" onclick="toggleAudio('audio_5c_missions', this)">▶ Écouter l'axe 3</button>
+        <span class="audio-status"><code>audio_5c_missions.mp3.m4a</code></span>
+      </div>
+      <ul class="detail-list">
+        <li><strong>Définition :</strong> Ce sont l'ensemble des interventions diagnostiques et curatives réalisées par le nanorobot une fois parvenu sur la zone cible.</li>
+        <li><strong>Rôle :</strong> Traiter localement la maladie avec une précision maximale tout en protégeant les tissus sains environnants.</li>
+        <li><strong>Comment il est conçu :</strong> Selon le protocole médical, le robot est configuré pour la livraison ciblée de médicaments (<em>Drug Delivery</em>), la détection et le diagnostic du cancer (<em>Cancer Detection and Diagnosis</em>), la thérapie génique (<em>Gene Therapy</em>), la chirurgie de précision (<em>Precision Surgery</em>) ou encore le blocage ciblé des vaisseaux alimentant une tumeur (<em>Infarction of Tumor Blood Vessels</em>).</li>
+        <li><strong>Qui l'a développé :</strong> Par exemple, la démonstration associée à la thérapie nanorobotique contre les tumeurs cancéreuses à un stade avancé illustre le concept développé par <strong>Elbe Valley Medical</strong> (présenté par <strong>Alex Petrovsky</strong>).</li>
+      </ul>
+    </article>
+
+    <article class="axis-block axis-amber">
+      <h3>4. Défis Scientifiques, Sécurité et Perspectives d'Avenir</h3>
+      <div class="audio-bar" style="margin:10px 0 14px;">
+        <button class="btn-audio" onclick="toggleAudio('audio_5d_defis', this)">▶ Écouter l'axe 4</button>
+        <span class="audio-status"><code>audio_5d_defis.mp3.m4a</code></span>
+      </div>
+      <ul class="detail-list">
+        <li><strong>Définition :</strong> Ce sont les contraintes techniques, biologiques et réglementaires qui doivent être maîtrisées avant une généralisation clinique.</li>
+        <li><strong>Rôle :</strong> Garantir une biocompatibilité totale, éviter toute réaction immunitaire indésirable et assurer l'élimination sûre du dispositif après la mission.</li>
+        <li><strong>Comment on y répond :</strong> Les scientifiques conçoivent des matériaux biocompatibles et biodégradables capables de se dissoudre naturellement dans l'organisme une fois le traitement achevé, tout en améliorant le suivi par imagerie médicale en temps réel.</li>
+        <li><strong>Qui mène ces recherches :</strong> Des centres de recherche biomédicale, des hôpitaux universitaires et des laboratoires de nanotechnologie à travers le monde conduisent actuellement les essais précliniques et cliniques.</li>
+      </ul>
+    </article>
+
+    <div class="nav-footer">
+      <button class="btn-nav" onclick="goToStage(3)">← Précédent</button>
+      <button class="btn-nav primary" onclick="goToStage(5)">Lancer le Simulateur Clinique ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 6 : SIMULATEUR CLINIQUE ==================== -->
+  <section class="stage" id="stage-5">
+    <span class="stage-tag">Phase 06 // Simulation Interactive de Laboratoire</span>
+    <h2>Simulateur Clinique : Assemblage & Navigation Vasculaire</h2>
+    <p>
+      Passez de la théorie à la pratique : <strong>1) Assemblez les sous-systèmes du nanorobot</strong> sur son châssis technique, puis <strong>2) Pilotez-le dans le flux sanguin</strong> jusqu'à la tumeur cible tout en surveillant ses capteurs.
+    </p>
+
+    <div class="audio-bar">
+      <button class="btn-audio" onclick="toggleAudio('audio_6_jeu', this)">▶ Écouter les instructions de simulation</button>
+      <span class="audio-status">Fichier audio : <code>audio_6_jeu.mp3.m4a</code></span>
+    </div>
+
+    <div class="sim-shell">
+      <div class="sim-phase-header">
+        <strong id="simPhaseTitle" style="font-family:'Orbitron', sans-serif; color:var(--cyan);">
+          ÉTAPE A : ASSEMBLAGE DES SOUS-SYSTÈMES (0/5)
+        </strong>
+        <div class="telemetry-strip">
+          <div class="tele-box">INTÉGRITÉ : <span id="teleIntegrity">100%</span></div>
+          <div class="tele-box">CAPTEURS : <span id="teleSensors">EN ATTENTE</span></div>
+          <div class="tele-box">STATUT : <span id="teleStatus">HORS LIGNE</span></div>
+        </div>
+      </div>
+
+      <div id="simAssemblyView">
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+          Sélectionnez un composant dans la banque technique à gauche, puis cliquez sur son emplacement correspondant sur le châssis à droite.
+        </p>
+        <div class="assembly-grid">
+          <div>
+            <h3 style="font-size:0.95rem; color:var(--cyan);">Banque de composants</h3>
+            <div class="module-bank" id="moduleBank"></div>
           </div>
           <div>
-            <div style="font-weight: 800; font-size: 0.98rem;" id="soundTitle">السرد الصوتي — المقدمة</div>
-            <div style="font-size: 0.82rem; color: #cbd5e1;" id="soundStatus">جاهز لتشغيل الصوت الخاص بكل قسم (بدون فيديو)</div>
+            <h3 style="font-size:0.95rem; color:var(--violet);">Châssis du Nanorobot</h3>
+            <div class="chassis-slots" id="chassisSlots"></div>
           </div>
         </div>
-        <div class="sound-btns">
-          <button type="button" class="btn btn-intro-voice" id="btnIntroVoice">🎙️ صوت المقدمة</button>
-          <button type="button" class="btn btn-case-voice" id="btnSectionVoice">🔊 صوت القسم</button>
-          <button type="button" class="btn btn-stop-voice" id="btnStopVoice">⏹️ إيقاف</button>
-        </div>
+        <div id="assemblyMsg" style="margin-top:14px; font-size:0.9rem; color:var(--amber);"></div>
       </div>
-    </section>
 
-    <section class="grid-2">
-      <div class="card" style="padding: 20px;">
-        <div class="row-top">
-          <div style="font-weight: 900; font-size: 1.02rem;">🧊 مجسم ثلاثي الأبعاد للقضية</div>
-          <span class="badge-sub" id="modelName">ميزان المحكمة</span>
-        </div>
-
-        <div class="stage-toolbar">
-          <span>اسحبي بالإصبع أو الماوس لتدوير المجسم • عجلة الماوس للتكبير والتصغير</span>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="mini-btn" id="toggleSpinBtn">🔄 تدوير تلقائي: يعمل</button>
-            <button type="button" class="mini-btn" id="resetViewBtn">↺ إعادة ضبط</button>
+      <div id="simPilotView" style="display:none;">
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">
+          <strong>Mission :</strong> Déplacez le nanorobot avec la <strong>souris, le doigt ou les flèches (↑ ↓ ← →)</strong> à travers le vaisseau sanguin. Évitez les globules rouges en mouvement, atteignez la <strong>zone tumorale ciblée</strong> à droite et déclenchez la libération du traitement !
+        </p>
+        <canvas id="vesselCanvas" width="900" height="340"></canvas>
+        <div class="sim-controls-bar">
+          <div style="font-size:0.86rem;" id="pilotReadout">
+            Capteur Chimique : <strong style="color:var(--cyan);">Analyse en cours...</strong> | Distance cible : <strong id="distVal">100%</strong>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-nav" onclick="resetPilotMission()">↻ Relancer la navigation</button>
+            <button class="btn-nav primary" id="btnDeliverDrug" onclick="triggerTherapy()" disabled>💉 Libérer le traitement ciblé</button>
           </div>
         </div>
-
-        <div class="stage-3d" id="stage3d">
-          <div class="stage-caption" id="stageCaption">حرّكي المجسم بحرية لمشاهدة تفاصيله من كل الزوايا</div>
-        </div>
+        <div id="missionResultBox" class="feedback-box" style="margin-top:14px;"></div>
       </div>
+    </div>
 
-      <div class="card" style="padding: 20px;">
-        <div class="row-top">
-          <div style="font-weight: 900; font-size: 1.02rem;">⚖️ ميزان المواطنة الطاقية</div>
-          <span class="badge-sub">مروة بكاوي</span>
-        </div>
-        <div class="scale-card">
-          <svg viewBox="0 0 340 185" width="100%" height="175" aria-label="ميزان المواطنة الطاقية">
-            <rect x="132" y="164" width="76" height="11" rx="5.5" fill="#0f172a" />
-            <polygon points="155,164 185,164 175,84 165,84" fill="url(#pGrad)" />
-            <circle cx="170" cy="88" r="9" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5" />
-            <g class="scale-beam" id="scaleBeam">
-              <rect x="52" y="84" width="236" height="8" rx="4" fill="url(#bGrad)" />
-              <line x1="72" y1="92" x2="50" y2="132" stroke="#10b981" stroke-width="2.5" />
-              <line x1="72" y1="92" x2="94" y2="132" stroke="#10b981" stroke-width="2.5" />
-              <ellipse cx="72" cy="134" rx="28" ry="6" fill="#10b981" />
+    <div class="nav-footer">
+      <button class="btn-nav" onclick="goToStage(4)">← Retour à l'analyse</button>
+      <button class="btn-nav" onclick="goToStage(0)">↺ Revenir au début</button>
+    </div>
+  </section>
 
-              <line x1="268" y1="92" x2="246" y2="132" stroke="#f43f5e" stroke-width="2.5" />
-              <line x1="268" y1="92" x2="290" y2="132" stroke="#f43f5e" stroke-width="2.5" />
-              <ellipse cx="268" cy="134" rx="28" ry="6" fill="#f43f5e" />
-            </g>
-            <defs>
-              <linearGradient id="pGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2563eb" />
-                <stop offset="100%" stop-color="#0f172a" />
-              </linearGradient>
-              <linearGradient id="bGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#10b981" />
-                <stop offset="50%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#f43f5e" />
-              </linearGradient>
-            </defs>
-          </svg>
+  <footer>
+    Projet interactif de langue française • Réalisé par <strong>Marwa Bekkaoui</strong> • Présenté à <strong>Madame BENSAID</strong>
+  </footer>
+</div>
 
-          <div class="meter-track">
-            <div class="meter-dot" id="meterDot" style="left: 50%;"></div>
-          </div>
+<script>
+  function setTheme(themeClass, btn) {
+    document.body.className = themeClass;
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
 
-          <div class="score-row">
-            <div>
-              <span class="score-val" id="scoreNum">50</span>
-              <span style="color: var(--muted); font-weight: 800;"> / 100</span>
-            </div>
-            <span class="score-chip" id="scoreChip">متوازن</span>
-          </div>
-        </div>
-      </div>
-    </section>
+  let currentStage = 0;
+  const totalStages = 6;
 
-    <section class="card">
-      <div style="font-weight: 900; font-size: 1.04rem;">📖 السرد المرئي والتحليل الفيزيائي</div>
-      <div class="story-box" id="storyBox"></div>
-      <div class="laws-grid" id="lawsGrid"></div>
+  function goToStage(index) {
+    if (index < 0 || index >= totalStages) return;
+    document.querySelectorAll('.stage').forEach((s, i) => {
+      s.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.step-pill').forEach((p, i) => {
+      p.classList.remove('active');
+      if (i < index) p.classList.add('done');
+      if (i === index) p.classList.add('active');
+    });
+    currentStage = index;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (index === 3 && !threeInitialized) initThreeJS();
+  }
 
-      <div class="quiz-box">
-        <div style="font-weight: 900; font-size: 1rem; color: #311042;">❓ سؤال المحكمة التفاعلي</div>
-        <div style="font-weight: 700;" id="quizQ"></div>
-        <div class="opts" id="quizOpts"></div>
-        <div class="quiz-fb" id="quizFb"></div>
-      </div>
+  let currentAudio = null;
+  let currentBtn = null;
 
-      <div class="pager">
-        <button type="button" class="btn btn-prev" id="prevPageBtn">→ السابق</button>
-        <button type="button" class="btn btn-next" id="nextPageBtn">التالي ←</button>
-      </div>
-    </section>
-
-    <div class="footer-credit">محكمة الطاقة 3D — إعداد الطالبة: مروة بكاوي</div>
-  </main>
-
-  <script>
-    const INTRO_AUDIO_CANDIDATES = ["intro.m4a", "intro%20mp3", "intro mp3"];
-    const INTRO_VOICE_TEXT =
-      "مقدمة مشروع محكمة الطاقة ثلاثية الأبعاد، الطاقة والمواطنة، من إعداد الطالبة مروة بكاوي.";
-
-    const SECTIONS = [
-      {
-        id: "intro",
-        pill: "المقدمة",
-        badge: "المقدمة والافتتاح",
-        domain: "إعداد: مروة بكاوي",
-        claim: "المقدمة: «كيف نحوّل فهمنا الفيزيائي للطاقة إلى سلوك يومي مسؤول ومواطنة حقيقية؟» — إعداد الطالبة: مروة بكاوي.",
-        audioFiles: ["intro.m4a", "intro%20mp3"],
-        voiceText: INTRO_VOICE_TEXT,
-        score: 50,
-        tilt: 0,
-        modelType: "court",
-        modelName: "ميزان المحكمة ثلاثي الأبعاد",
-        modelNote: "مجسم ميزان المحكمة — اسحبي لتدويره ومعاينة كفتيه من كل الزوايا",
-        story:
-          "في هذا المشروع الذي أعدّته الطالبة مروة بكاوي، نفتح ملفات محكمة الطاقة لنناقش خمس قضايا حياتية ثم نصل إلى الملخص الختامي. الهدف هو الربط بين القوانين الفيزيائية للقدرة والطاقة والمردود وبين السلوك الواعي في حياتنا اليومية.",
-        laws: [
-          { f: "مروة بكاوي", c: "t-blue", t: "إعداد المشروع", d: "محكمة الطاقة 3D: عرض تفاعلي لقضايا الطاقة والمواطنة." },
-          { f: "صوت + 3D", c: "t-emerald", t: "تجربة تفاعلية", d: "سرد صوتي ومجسمات 3D قابلة للتحريك وميزان مواطنة." },
-          { f: "وعي وطاقة", c: "t-amber", t: "الهدف العلمي", d: "فهم أثر الزمن والكفاءة والسلوك في استهلاك الطاقة." }
-        ],
-        quiz: {
-          q: "ما الفكرة الأساسية لمشروع محكمة الطاقة؟",
-          options: [
-            "الربط بين المفاهيم الفيزيائية للطاقة والمواطنة السلوكية اليومية",
-            "زيادة استهلاك الطاقة بأقصى سرعة ممكنة",
-            "إهمال أثر الزمن والكفاءة في الأجهزة"
-          ],
-          ans: 0,
-          ok: "ممتاز! المشروع يربط الفيزياء بالسلوك المسؤول والمواطنة الطاقية.",
-          no: "حاولي مرة أخرى — ركّزي على العلاقة بين الفيزياء والمواطنة الطاقية."
-        }
-      },
-      {
-        id: "case1",
-        pill: "1 · الشاحن",
-        badge: "القضية 1 من 5",
-        domain: "القدرة والطاقة المستهلكة",
-        claim: "دفاع المتهم: «الشاحن لا يستهلك شيئاً إذا لم يكن الهاتف موصولاً به» — فهل هذا صحيح فيزيائياً؟",
-        audioFiles: ["case1.mp4"],
-        voiceText:
-          "القضية الأولى من إعداد مروة بكاوي: بقاء الشاحن موصولاً بالمقبس يسبب استهلاكاً يتراكم مع الزمن حتى لو لم يكن الهاتف متصلاً به.",
-        score: 35,
-        tilt: 14,
-        modelType: "charger",
-        modelName: "شاحن جداري وكابل الطاقة",
-        modelNote: "مجسم شاحن بسنّي المقبس وكابل متصل — اسحبي لتحريكه بيدك",
-        story:
-          "حتى من دون هاتف، يبقى محوّل الشاحن متصلاً بالمنبع الكهربائي. القدرة اللحظية قد تبدو صغيرة، لكن استمرارها ساعات وأياماً يرفع الطاقة المستهلكة E = P × t دون تحقيق فائدة فعلية.",
-        laws: [
-          { f: "E = P × t", c: "t-blue", t: "الطاقة المستهلكة", d: "تزداد بزيادة القدرة أو بطول زمن الاتصال والتشغيل." },
-          { f: "r = Eu / Ec", c: "t-emerald", t: "المردود الطاقي", d: "عند عدم شحن جهاز مفيد، يكون المردود العملي منخفضاً جداً." },
-          { f: "فقد حراري", c: "t-amber", t: "الحرارة الضائعة", d: "جزء يسير من القدرة يتحول إلى حرارة داخل المحوّل." }
-        ],
-        quiz: {
-          q: "ما الخطأ في قول المتهم عن الشاحن غير الموصول بالهاتف؟",
-          options: [
-            "بقاء الشاحن موصولاً يسبب استهلاكاً مستمراً يتراكم مع الزمن",
-            "الشاحن يولّد طاقة كهربائية ويعيدها للمنزل",
-            "القدرة الكهربائية تصبح سالبة عند فصل الهاتف"
-          ],
-          ans: 0,
-          ok: "صحيح! لأن E = P × t، فاستمرار الاتصال مع الزمن يراكم الطاقة المستهلكة.",
-          no: "ليست هذه الفكرة الصحيحة — راجعي علاقة الطاقة بالزمن عند بقاء الشاحن متصلاً."
-        }
-      },
-      {
-        id: "case2",
-        pill: "2 · الإضاءة",
-        badge: "القضية 2 من 5",
-        domain: "الإنارة والكفاءة",
-        claim: "ادعاء المتهم: «مصباح واحد منخفض القدرة لا يؤثر إن تُرك مضاءً في غرفة فارغة طوال الليل».",
-        audioFiles: ["case2.mp4"],
-        voiceText:
-          "القضية الثانية: إطفاء الإنارة عند مغادرة الغرفة واختيار المصابيح عالية الكفاءة يقللان الهدر ويعكسان مواطنة طاقية مسؤولة.",
-        score: 45,
-        tilt: 9,
-        modelType: "bulb",
-        modelName: "مصباح إنارة بقاعدة وفتيل",
-        modelNote: "مجسم مصباح كهربائي بقاعدة وفتيل متوهج — اسحبي لتدويره",
-        story:
-          "إطالة زمن تشغيل الإنارة في مكان غير مستخدم يرفع الاستهلاك التراكمي. المواطنة الطاقية تعني إطفاء الضوء عند الخروج واستخدام مصابيح موفرة عالية الكفاءة.",
-        laws: [
-          { f: "P = E / t", c: "t-emerald", t: "القدرة الكهربائية", d: "معدل تحويل الطاقة خلال الزمن ويُقاس بالواط (W)." },
-          { f: "كفاءة عالية", c: "t-blue", t: "اختيار الإنارة", d: "المصابيح الفعالة تعطي إضاءة مناسبة بقدرة أقل وهدر أدنى." },
-          { f: "مواطنة", c: "t-amber", t: "سلوك يومي", d: "إطفاء الإنارة غير الضرورية عادة بسيطة ذات أثر واضح." }
-        ],
-        quiz: {
-          q: "كيف نطبّق المواطنة الطاقية في الإنارة المنزلية؟",
-          options: [
-            "إطفاء الإنارة عند مغادرة الغرفة واختيار مصابيح عالية الكفاءة",
-            "ترك الإنارة مشتعلة طوال الليل لتدفئة الغرفة",
-            "رفع قدرة المصباح إلى أقصى قيمة دائماً"
-          ],
-          ans: 0,
-          ok: "أحسنتِ! إطفاء الضوء غير الضروري واختيار الإنارة الفعالة يقللان الهدر.",
-          no: "حاولي مرة أخرى — فكّري في دور الزمن وكفاءة المصباح."
-        }
-      },
-      {
-        id: "case3",
-        pill: "3 · التبريد",
-        badge: "القضية 3 من 5",
-        domain: "التحولات الحرارية",
-        claim: "مرافعة المتهم: «ضبط التبريد على درجة منخفضة جداً يبرّد الغرفة بسرعة دون كلفة إضافية كبيرة».",
-        audioFiles: ["case3.mp4"],
-        voiceText:
-          "القضية الثالثة: كلما زاد الفارق الحراري وزاد تسرب الهواء، زاد عمل التبريد واستهلاك الطاقة.",
-        score: 40,
-        tilt: 11,
-        modelType: "cooler",
-        modelName: "وحدة تبريد ومروحة هواء",
-        modelNote: "مجسم وحدة تبريد بشفرات دوارة — اسحبي لتحريكه أو كبّري بعجلة الماوس",
-        story:
-          "زيادة الفارق الحراري بين الداخل والخارج تجبر نظام التبريد على العمل لفترات أطول وبجهد أكبر. الضبط المعتدل مع غلق النوافذ يوازن بين الراحة والاقتصاد في الطاقة.",
-        laws: [
-          { f: "ΔT معتدل", c: "t-violet", t: "الاعتدال الحراري", d: "تجنب التبريد المفرط يقلل الطاقة المستهلكة بشكل ملموس." },
-          { f: "عزل جيد", c: "t-blue", t: "منع التسرب", d: "إغلاق النوافذ يحفظ البرودة ويخفف حمل التبريد." },
-          { f: "استقرار", c: "t-amber", t: "تخفيف الذروة", d: "الاعتدال يحدّ من الضغط على الشبكة في أوقات الذروة." }
-        ],
-        quiz: {
-          q: "ما الأسلوب الأفضل لتقليل استهلاك التبريد؟",
-          options: [
-            "ضبط درجة حرارة معتدلة مع إحكام إغلاق النوافذ",
-            "خفض الدرجة إلى أدنى حد مع ترك النوافذ مفتوحة",
-            "تشغيله بأقصى سرعة دون توقف"
-          ],
-          ans: 0,
-          ok: "ممتاز! الضبط المعتدل ومنع تسرب الحرارة يقللان استهلاك الطاقة بوضوح.",
-          no: "غير دقيقة — تذكّري أثر الفارق الحراري وتسرب الهواء."
-        }
-      },
-      {
-        id: "case4",
-        pill: "4 · التنقل",
-        badge: "القضية 4 من 5",
-        domain: "النقل والمواطنة",
-        claim: "حجة المتهم: «الاعتماد الدائم على السيارة في كل مشوار قصير أمر فردي ولا يخص المصلحة العامة».",
-        audioFiles: ["case4.mp4"],
-        voiceText:
-          "القضية الرابعة: اختيارات التنقل تؤثر على استهلاك الطاقة والبيئة، والمواطنة تعني الجمع بين الحركة الهادئة والبدائل المستدامة.",
-        score: 58,
-        tilt: -7,
-        modelType: "mobility",
-        modelName: "مركبة بأربع عجلات ومصابيح",
-        modelNote: "مجسم مركبة بأربع عجلات متحركة — اسحبي لتدويرها من كل الجهات",
-        story:
-          "التنقل يرتبط بالطاقة والبيئة والازدحام. المشي في المسافات القصيرة، واستخدام النقل المشترك، والقيادة المتزنة تجعل التنقل أكثر مواطنة واستدامة.",
-        laws: [
-          { f: "Ec = ½ m v²", c: "t-amber", t: "الطاقة الحركية", d: "تزداد مع الكتلة ومع مربع السرعة؛ القيادة الهادئة تحدّ من الهدر." },
-          { f: "نقل مشترك", c: "t-emerald", t: "مشاركة الأثر", d: "تقاسم الرحلة يقلل نصيب الفرد من استهلاك الطاقة." },
-          { f: "مشي", c: "t-blue", t: "مشاوير قصيرة", d: "المشي للمسافات القريبة يجمع بين الصحة وتوفير الطاقة." }
-        ],
-        quiz: {
-          q: "أي سلوك يعكس مواطنة طاقية أفضل في التنقل؟",
-          options: [
-            "المشي للمسافات القريبة أو استخدام النقل المشترك والقيادة المتزنة",
-            "القيادة السريعة المتقطعة في كل مسافة مهما قصرت",
-            "ترك المحرك يعمل دون حاجة لفترات طويلة"
-          ],
-          ans: 0,
-          ok: "صحيح! المشي والنقل المشترك والقيادة المتزنة خيارات مسؤولة للطاقة والبيئة.",
-          no: "ليست الإجابة الصحيحة — فكّري في البدائل الأكثر استدامة للطاقة."
-        }
-      },
-      {
-        id: "case5",
-        pill: "5 · الصيانة",
-        badge: "القضية 5 من 5",
-        domain: "الكفاءة والصيانة",
-        claim: "قول المتهم: «الصيانة الدورية وتنظيف الأجهزة لا يغيّران شيئاً ما دامت الأجهزة تعمل».",
-        audioFiles: ["case5.mp4"],
-        voiceText:
-          "القضية الخامسة: الصيانة الوقائية تحافظ على الكفاءة، تقلل الفواقد، وتطيل عمر الأجهزة.",
-        score: 68,
-        tilt: -11,
-        modelType: "maintenance",
-        modelName: "ترس ميكانيكي مسنّن للصيانة",
-        modelNote: "مجسم ترس مسنّن يدور بانتظام — اسحبي لتحريكه وفحص أسنانه",
-        story:
-          "إهمال الصيانة يزيد الفواقد ويضعف الأداء مع الزمن. العناية المنتظمة تحفظ الكفاءة التشغيلية وتمنع الأعطال المفاجئة وتطيل عمر التجهيزات.",
-        laws: [
-          { f: "صيانة وقائية", c: "t-emerald", t: "حفظ الكفاءة", d: "الاهتمام الدوري يحافظ على مردود الجهاز وكفاءته." },
-          { f: "تقليل الفواقد", c: "t-blue", t: "منع الضياع", d: "معالجة الخلل مبكراً تمنع تحول الطاقة إلى فواقد غير مفيدة." },
-          { f: "عمر أطول", c: "t-violet", t: "استدامة الأجهزة", d: "الصيانة تطيل عمر الجهاز وتقلل الحاجة للاستبدال المبكر." }
-        ],
-        quiz: {
-          q: "لماذا تُعدّ الصيانة الدورية مهمة حتى لو كان الجهاز يعمل؟",
-          options: [
-            "لأنها تحافظ على الكفاءة وتقلل الفواقد وتطيل عمر الجهاز",
-            "لأنها تزيد استهلاك الكهرباء دون سبب",
-            "لأنها تلغي الحاجة إلى الترشيد"
-          ],
-          ans: 0,
-          ok: "ممتاز! الصيانة الدورية تحفظ الكفاءة وتمنع الفواقد وتطيل عمر الجهاز.",
-          no: "جرّبي خياراً آخر — ركّزي على أثر الصيانة في الكفاءة وعمر الجهاز."
-        }
-      },
-      {
-        id: "summary",
-        pill: "الملخص",
-        badge: "الخلاصة الختامية",
-        domain: "إعداد: مروة بكاوي",
-        claim: "حكم المحكمة: المواطنة الطاقية وعي فيزيائي وسلوك يومي مسؤول يوازن بين حاجتنا للطاقة واستدامتها للأجيال القادمة — إعداد: مروة بكاوي.",
-        audioFiles: ["summary.mp4"],
-        voiceText:
-          "الملخص الختامي لمحكمة الطاقة من إعداد الطالبة مروة بكاوي: الوعي الفيزيائي مع السلوك المسؤول يصنعان التوازن الحقيقي.",
-        score: 88,
-        tilt: -16,
-        modelType: "summary",
-        modelName: "ميزان المواطنة المتوازن",
-        modelNote: "مجسم ميزان التوازن الختامي — اسحبي لتدويره بحرية",
-        story:
-          "تجمع محكمة الطاقة بين الفهم الفيزيائي لقوانين القدرة والطاقة والمردود، وبين السلوك المسؤول في المنزل والتنقل والصيانة، لبناء وعي طاقي مستدام.",
-        laws: [
-          { f: "E = P × t", c: "t-blue", t: "الزمن والقدرة", d: "مراقبة مدة التشغيل والقدرة أساس التحكم بالاستهلاك." },
-          { f: "r = Eu / Ec", c: "t-emerald", t: "المردود والكفاءة", d: "تعظيم الاستفادة المفيدة وتقليل الهدر." },
-          { f: "مروة بكاوي", c: "t-amber", t: "مواطنة مستدامة", d: "سلوك واعٍ يحفظ الموارد للجميع." }
-        ],
-        quiz: {
-          q: "ما خلاصة المواطنة الطاقية في محكمة الطاقة؟",
-          options: [
-            "الجمع بين الوعي الفيزيائي والسلوك المسؤول المستدام",
-            "استهلاك الطاقة دون أي اعتبار للزمن أو الكفاءة",
-            "تأجيل أي ترشيد أو صيانة دائماً"
-          ],
-          ans: 0,
-          ok: "رائع! الوعي الفيزيائي مع السلوك المسؤول هو جوهر المواطنة الطاقية.",
-          no: "ليست الإجابة الصحيحة — اختاري الخيار الذي يجمع بين الفهم العلمي والسلوك المسؤول."
-        }
-      }
-    ];
-
+  function playWithFallback(candidates, onSuccess, onFail) {
     let idx = 0;
-    let autoSpin = true;
-    const audioEl = document.getElementById("hiddenSoundEngine");
+    function tryNext() {
+      if (idx >= candidates.length) {
+        onFail();
+        return;
+      }
+      const candidate = candidates[idx++];
+      const testAudio = new Audio(candidate);
+      testAudio.play().then(() => {
+        onSuccess(testAudio);
+      }).catch(() => {
+        tryNext();
+      });
+    }
+    tryNext();
+  }
 
-    let scene, camera, renderer, rootGroup;
-    let wheelsList = [];
-    let fanGroup = null;
-    let gearGroup = null;
+  function toggleAudio(baseName, btn) {
+    if (currentAudio && currentBtn === btn) {
+      if (!currentAudio.paused) {
+        currentAudio.pause();
+        btn.textContent = btn.dataset.origText;
+        btn.classList.remove('playing');
+      } else {
+        currentAudio.play();
+        btn.textContent = '⏸ Pause';
+        btn.classList.add('playing');
+      }
+      return;
+    }
+
+    if (currentAudio) {
+      currentAudio.pause();
+      if (currentBtn) {
+        currentBtn.textContent = currentBtn.dataset.origText;
+        currentBtn.classList.remove('playing');
+      }
+    }
+
+    if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+    const candidates = [baseName + '.mp3.m4a', baseName + '.mp3', baseName + '.m4a'];
+
+    playWithFallback(
+      candidates,
+      (audio) => {
+        currentAudio = audio;
+        currentBtn = btn;
+        btn.textContent = '⏸ Pause';
+        btn.classList.add('playing');
+        audio.onended = () => {
+          btn.textContent = btn.dataset.origText;
+          btn.classList.remove('playing');
+        };
+      },
+      () => {
+        alert(
+          "Fichier audio introuvable pour : " + baseName +
+          "\nAssurez-vous que le fichier est bien enregistré (Commit changes) dans le même dossier que index.html sur GitHub."
+        );
+      }
+    );
+  }
+
+  function selectHypo(el, message) {
+    document.querySelectorAll('.hypo-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    const box = document.getElementById('hypo-feedback');
+    box.style.display = 'block';
+    box.innerHTML = '<strong>Analyse scientifique :</strong> ' + message;
+  }
+
+  let threeInitialized = false;
+  let scene, camera, renderer, robotGroup;
+  let exploded = false;
+  const clickableParts = [];
+  const partTargets = [];
+
+  function initThreeJS() {
+    threeInitialized = true;
+    const container = document.getElementById('viewer3d');
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+    camera.position.set(0, 1.8, 6.2);
+
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.insertBefore(renderer.domElement, container.firstChild);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const dirLight = new THREE.DirectionalLight(0x00e5ff, 1.35);
+    dirLight.position.set(5, 8, 6);
+    scene.add(dirLight);
+    const rimLight = new THREE.PointLight(0xa855f7, 1.2, 20);
+    rimLight.position.set(-5, -3, 4);
+    scene.add(rimLight);
+
+    robotGroup = new THREE.Group();
+    scene.add(robotGroup);
+
+    function addPart(mesh, name, desc, basePos, explodedPos) {
+      mesh.position.copy(basePos);
+      mesh.userData = { name, desc };
+      robotGroup.add(mesh);
+      clickableParts.push(mesh);
+      partTargets.push({ mesh, base: basePos.clone(), exploded: explodedPos.clone() });
+    }
+
+    const topShell = new THREE.Mesh(
+      new THREE.BoxGeometry(2.3, 0.32, 1.25),
+      new THREE.MeshStandardMaterial({ color: 0x34d399, metalness: 0.3, roughness: 0.35 })
+    );
+    addPart(topShell, "Coque Supérieure & Support Capteurs", "Protège et maintient les trois capteurs biologiques externes.", new THREE.Vector3(-0.3, 0.45, 0), new THREE.Vector3(-0.3, 1.25, 0));
+
+    const pSensor = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.14, 0.42),
+      new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x064e3b })
+    );
+    addPart(pSensor, "Pressure Sensor (Capteur de Pression)", "Mesure la pression artérielle locale pour adapter la navigation.", new THREE.Vector3(0.35, 0.66, 0), new THREE.Vector3(0.35, 1.65, 0));
+
+    const cSensor = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.14, 0.42),
+      new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x3b0764 })
+    );
+    addPart(cSensor, "Chemical Sensor (Capteur Chimique)", "Détecte les marqueurs chimiques spécifiques aux cellules tumorales.", new THREE.Vector3(-0.3, 0.66, 0), new THREE.Vector3(-0.3, 1.65, 0));
+
+    const tSensor = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.14, 0.42),
+      new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x881337 })
+    );
+    addPart(tSensor, "Temperature Sensor (Capteur de Température)", "Identifie les variations thermiques liées à une anomalie tissulaire.", new THREE.Vector3(-0.95, 0.66, 0), new THREE.Vector3(-0.95, 1.65, 0));
+
+    const coreBody = new THREE.Mesh(
+      new THREE.BoxGeometry(2.5, 0.42, 1.35),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.5, roughness: 0.25 })
+    );
+    addPart(coreBody, "Power Source & Corps Central", "Alimente l'électronique embarquée et centralise les circuits.", new THREE.Vector3(-0.2, 0, 0), new THREE.Vector3(-0.2, 0, 0));
+
+    const bottomShell = new THREE.Mesh(
+      new THREE.BoxGeometry(2.3, 0.32, 1.25),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.4 })
+    );
+    addPart(bottomShell, "Data Storage & Wireless Communication", "Stocke les données mesurées et assure la transmission sans fil.", new THREE.Vector3(-0.3, -0.45, 0), new THREE.Vector3(-0.3, -1.25, 0));
+
+    const magPlates = new THREE.Mesh(
+      new THREE.BoxGeometry(0.35, 0.55, 1.48),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.7, roughness: 0.2 })
+    );
+    addPart(magPlates, "Magnetic Plates (Plaques Magnétiques)", "Permettent d'orienter le nanorobot grâce à un champ magnétique externe.", new THREE.Vector3(1.1, 0, 0), new THREE.Vector3(1.45, 0, 0));
+
+    const tailGeo = new THREE.ConeGeometry(0.85, 1.5, 4);
+    tailGeo.rotateZ(-Math.PI / 2);
+    const tailMesh = new THREE.Mesh(
+      tailGeo,
+      new THREE.MeshStandardMaterial({ color: 0x00e5ff, metalness: 0.4, roughness: 0.3 })
+    );
+    addPart(tailMesh, "Fish Tail Propulsion (Propulsion en Nageoire)", "Propulse le nanorobot dans le flux sanguin par ondulation biomimétique.", new THREE.Vector3(1.9, 0, 0), new THREE.Vector3(2.65, 0, 0));
+
     let isDragging = false;
-    let prevX = 0, prevY = 0, velX = 0, velY = 0;
-    let zoomDist = 5.6;
+    let prevX = 0, prevY = 0;
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
 
-    function addBalanceScale(parent, tiltAngle, colLeft, colRight) {
-      const matBase = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.5 });
-      const matPost = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.25, metalness: 0.55 });
-      const matGold = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.25, metalness: 0.6 });
-      const matPanL = new THREE.MeshStandardMaterial({ color: colLeft, roughness: 0.3, metalness: 0.25 });
-      const matPanR = new THREE.MeshStandardMaterial({ color: colRight, roughness: 0.3, metalness: 0.25 });
-      const matChain = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.4, metalness: 0.6 });
-
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.1, 0.22, 28), matBase);
-      base.position.y = -1.45;
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 2.35, 20), matPost);
-      post.position.y = -0.25;
-      const pivot = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), matGold);
-      pivot.position.y = 0.92;
-
-      const beamGroup = new THREE.Group();
-      beamGroup.position.y = 0.92;
-      beamGroup.rotation.z = tiltAngle;
-
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.11, 0.14), matGold);
-      beamGroup.add(bar);
-
-      function makePan(xPos, panMat) {
-        const holder = new THREE.Group();
-        holder.position.set(xPos, 0, 0);
-        holder.rotation.z = -tiltAngle;
-
-        const c1 = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.95, 8), matChain);
-        c1.position.set(-0.24, -0.48, 0.18);
-        c1.rotation.z = 0.22;
-
-        const c2 = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.95, 8), matChain);
-        c2.position.set(0.24, -0.48, 0.18);
-        c2.rotation.z = -0.22;
-
-        const c3 = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.95, 8), matChain);
-        c3.position.set(0, -0.48, -0.22);
-
-        const pan = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.42, 0.12, 24), panMat);
-        pan.position.set(0, -0.98, 0);
-
-        holder.add(c1, c2, c3, pan);
-        beamGroup.add(holder);
-      }
-
-      makePan(-1.25, matPanL);
-      makePan(1.25, matPanR);
-
-      parent.add(base, post, pivot, beamGroup);
+    function onDown(x, y) {
+      isDragging = true;
+      prevX = x;
+      prevY = y;
     }
 
-    function build3DModel(type) {
-      while (rootGroup.children.length > 0) {
-        rootGroup.remove(rootGroup.children[0]);
-      }
-      wheelsList = [];
-      fanGroup = null;
-      gearGroup = null;
+    function onMove(x, y) {
+      if (!isDragging) return;
+      robotGroup.rotation.y += (x - prevX) * 0.01;
+      robotGroup.rotation.x += (y - prevY) * 0.01;
+      prevX = x;
+      prevY = y;
+    }
 
-      if (type === "court") {
-        addBalanceScale(rootGroup, 0.04, 0x10b981, 0x2563eb);
-      } else if (type === "summary") {
-        addBalanceScale(rootGroup, 0.14, 0x10b981, 0x7c3aed);
-      } else if (type === "charger") {
-        // شاحن جداري بسنّي المقبس + كابل + وحدة شحن
-        const plugBody = new THREE.Mesh(
-          new THREE.BoxGeometry(1.15, 1.35, 0.72),
-          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35, metalness: 0.15 })
-        );
-        plugBody.position.set(-0.95, 0.15, 0);
-
-        const stripe = new THREE.Mesh(
-          new THREE.BoxGeometry(1.17, 0.24, 0.74),
-          new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.3, metalness: 0.25 })
-        );
-        stripe.position.set(-0.95, 0.35, 0);
-
-        const prongMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.85 });
-        const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.48, 16), prongMat);
-        p1.position.set(-1.2, 1.05, 0);
-        const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.48, 16), prongMat);
-        p2.position.set(-0.7, 1.05, 0);
-
-        const curve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-0.95, -0.52, 0),
-          new THREE.Vector3(-0.95, -1.25, 0.25),
-          new THREE.Vector3(0.25, -1.25, 0.25),
-          new THREE.Vector3(1.15, -0.35, 0)
-        ]);
-        const cable = new THREE.Mesh(
-          new THREE.TubeGeometry(curve, 36, 0.065, 12, false),
-          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45, metalness: 0.2 })
-        );
-
-        const device = new THREE.Mesh(
-          new THREE.BoxGeometry(0.85, 1.35, 0.14),
-          new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.25, metalness: 0.4 })
-        );
-        device.position.set(1.15, 0.35, 0);
-
-        rootGroup.add(plugBody, stripe, p1, p2, cable, device);
-      } else if (type === "bulb") {
-        // مصباح كهربائي بقاعدة مسنّنة وكرة زجاجية وفتيل متوهج
-        const screwMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.8 });
-        const base1 = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.36, 0.24, 24), screwMat);
-        base1.position.y = -1.15;
-        const base2 = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.18, 24), screwMat);
-        base2.position.y = -0.9;
-
-        const glass = new THREE.Mesh(
-          new THREE.SphereGeometry(1.05, 32, 32),
-          new THREE.MeshStandardMaterial({
-            color: 0xfef08a,
-            emissive: 0xf59e0b,
-            emissiveIntensity: 0.35,
-            transparent: true,
-            opacity: 0.78,
-            roughness: 0.15
-          })
-        );
-        glass.position.y = 0.22;
-
-        const filament = new THREE.Mesh(
-          new THREE.TorusGeometry(0.26, 0.035, 12, 28),
-          new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xf97316, emissiveIntensity: 0.9 })
-        );
-        filament.position.y = 0.15;
-
-        rootGroup.add(base1, base2, glass, filament);
-      } else if (type === "cooler") {
-        // وحدة تبريد بشفرات مروحة دوارة
-        const housing = new THREE.Mesh(
-          new THREE.BoxGeometry(2.3, 1.35, 0.95),
-          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.2 })
-        );
-        housing.position.z = -0.25;
-
-        const shroud = new THREE.Mesh(
-          new THREE.TorusGeometry(0.82, 0.09, 16, 40),
-          new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3, metalness: 0.45 })
-        );
-        shroud.position.z = 0.28;
-
-        fanGroup = new THREE.Group();
-        fanGroup.position.z = 0.28;
-        const hub = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.22, 0.22, 0.14, 20),
-          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.6 })
-        );
-        hub.rotation.x = Math.PI / 2;
-        fanGroup.add(hub);
-
-        const bladeMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, metalness: 0.35 });
-        for (let i = 0; i < 6; i++) {
-          const b = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.56, 0.04), bladeMat);
-          const ang = (i * Math.PI) / 3;
-          b.position.set(Math.cos(ang) * 0.38, Math.sin(ang) * 0.38, 0);
-          b.rotation.z = ang + 0.35;
-          fanGroup.add(b);
-        }
-
-        rootGroup.add(housing, shroud, fanGroup);
-      } else if (type === "mobility") {
-        // مركبة بأربع عجلات ومصابيح
-        const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.28, metalness: 0.45 });
-        const cabinMat = new THREE.MeshStandardMaterial({ color: 0xbae6fd, roughness: 0.2, metalness: 0.25 });
-        const tireMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.2 });
-
-        const lower = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.55, 1.15), bodyMat);
-        lower.position.y = -0.15;
-
-        const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.58, 1.02), cabinMat);
-        cabin.position.set(-0.15, 0.38, 0);
-
-        const lampMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.7 });
-        const lamp1 = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), lampMat);
-        lamp1.position.set(1.22, -0.1, 0.35);
-        const lamp2 = lamp1.clone();
-        lamp2.position.set(1.22, -0.1, -0.35);
-
-        const wheelCoords = [
-          [-0.78, -0.45, 0.62],
-          [0.78, -0.45, 0.62],
-          [-0.78, -0.45, -0.62],
-          [0.78, -0.45, -0.62]
-        ];
-        wheelCoords.forEach(([wx, wy, wz]) => {
-          const w = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.22, 24), tireMat);
-          w.rotation.x = Math.PI / 2;
-          w.position.set(wx, wy, wz);
-          wheelsList.push(w);
-          rootGroup.add(w);
-        });
-
-        rootGroup.add(lower, cabin, lamp1, lamp2);
-      } else if (type === "maintenance") {
-        // ترس ميكانيكي مسنّن حقيقي
-        gearGroup = new THREE.Group();
-        const gearMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.28, metalness: 0.6 });
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.22, 16, 48), gearMat);
-        rim.rotation.x = Math.PI / 2;
-        gearGroup.add(rim);
-
-        for (let i = 0; i < 12; i++) {
-          const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.28), gearMat);
-          const ang = (i * Math.PI * 2) / 12;
-          tooth.position.set(Math.cos(ang) * 1.32, 0, Math.sin(ang) * 1.32);
-          tooth.rotation.y = -ang;
-          gearGroup.add(tooth);
-        }
-
-        const centerHub = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.32, 0.32, 0.45, 24),
-          new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.25, metalness: 0.65 })
-        );
-        gearGroup.add(centerHub);
-        gearGroup.rotation.x = Math.PI / 3;
-        rootGroup.add(gearGroup);
+    function onClickInspect(clientX, clientY) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(clickableParts);
+      if (hits.length > 0) {
+        const info = hits[0].object.userData;
+        document.getElementById('partInspector').innerHTML =
+          `<strong style="color:var(--cyan);">${info.name} :</strong> ${info.desc}`;
       }
     }
 
-    function bindHandControls(el) {
-      el.addEventListener("pointerdown", (e) => {
-        isDragging = true;
-        prevX = e.clientX;
-        prevY = e.clientY;
-        velX = 0;
-        velY = 0;
-        el.setPointerCapture(e.pointerId);
+    renderer.domElement.addEventListener('mousedown', e => { onDown(e.clientX, e.clientY); onClickInspect(e.clientX, e.clientY); });
+    window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', () => isDragging = false);
+
+    renderer.domElement.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) {
+        onDown(e.touches[0].clientX, e.touches[0].clientY);
+        onClickInspect(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    renderer.domElement.addEventListener('touchmove', e => {
+      if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    renderer.domElement.addEventListener('touchend', () => isDragging = false);
+
+    window.addEventListener('resize', () => {
+      if (!renderer) return;
+      const nw = container.clientWidth;
+      const nh = container.clientHeight;
+      camera.aspect = nw / nh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!isDragging) robotGroup.rotation.y += 0.004;
+      partTargets.forEach(item => {
+        const target = exploded ? item.exploded : item.base;
+        item.mesh.position.lerp(target, 0.08);
       });
-
-      el.addEventListener("pointermove", (e) => {
-        if (!isDragging) return;
-        const dx = e.clientX - prevX;
-        const dy = e.clientY - prevY;
-        prevX = e.clientX;
-        prevY = e.clientY;
-        velY = dx * 0.012;
-        velX = dy * 0.012;
-        rootGroup.rotation.y += velY;
-        rootGroup.rotation.x += velX;
-      });
-
-      const endDrag = () => { isDragging = false; };
-      el.addEventListener("pointerup", endDrag);
-      el.addEventListener("pointercancel", endDrag);
-
-      el.addEventListener("wheel", (e) => {
-        e.preventDefault();
-        zoomDist = Math.max(3.0, Math.min(9.5, zoomDist + e.deltaY * 0.003));
-        camera.position.z = zoomDist;
-      }, { passive: false });
-    }
-
-    function init3D() {
-      const box = document.getElementById("stage3d");
-      const w = box.clientWidth || 520;
-      const h = box.clientHeight || 350;
-
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-      camera.position.set(0, 0.25, zoomDist);
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-      const old = box.querySelector("canvas");
-      if (old) old.remove();
-      box.insertBefore(renderer.domElement, box.firstChild);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-      const d1 = new THREE.DirectionalLight(0xffffff, 1.15);
-      d1.position.set(4, 6, 5);
-      scene.add(d1);
-      const d2 = new THREE.DirectionalLight(0x38bdf8, 0.65);
-      d2.position.set(-5, -3, 4);
-      scene.add(d2);
-
-      rootGroup = new THREE.Group();
-      scene.add(rootGroup);
-
-      build3DModel(SECTIONS[0].modelType);
-      bindHandControls(box);
-
-      window.addEventListener("resize", () => {
-        if (!renderer || !camera) return;
-        const nw = box.clientWidth || 520;
-        const nh = box.clientHeight || 350;
-        camera.aspect = nw / nh;
-        camera.updateProjectionMatrix();
-        renderer.setSize(nw, nh);
-      });
-
-      loop3D();
-    }
-
-    function loop3D() {
-      requestAnimationFrame(loop3D);
-      const t = performance.now() * 0.001;
-      const sec = SECTIONS[idx];
-
-      if (!isDragging) {
-        rootGroup.rotation.y += velY;
-        rootGroup.rotation.x += velX;
-        velY *= 0.92;
-        velX *= 0.92;
-        if (autoSpin) rootGroup.rotation.y += 0.006;
-      }
-
-      if (sec.modelType === "cooler" && fanGroup) {
-        fanGroup.rotation.z = t * 5.0;
-      } else if (sec.modelType === "mobility" && wheelsList.length) {
-        wheelsList.forEach((w) => { w.rotation.y = t * 3.5; });
-      } else if (sec.modelType === "maintenance" && gearGroup) {
-        gearGroup.rotation.y = t * 0.9;
-      }
-
       renderer.render(scene, camera);
     }
+    animate();
+  }
 
-    function stopVoice() {
-      audioEl.pause();
-      audioEl.currentTime = 0;
-      audioEl.removeAttribute("src");
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      document.getElementById("soundPanel").classList.remove("playing");
-      document.getElementById("soundStatus").textContent = "تم إيقاف الصوت";
-    }
+  function toggleExplode3D() { exploded = !exploded; }
+  function resetCamera3D() { if (robotGroup) robotGroup.rotation.set(0.15, -0.4, 0); }
 
-    function speakSectionOnly(text, label) {
-      const panel = document.getElementById("soundPanel");
-      const status = document.getElementById("soundStatus");
-      if (!("speechSynthesis" in window)) {
-        status.textContent = "تعذر تشغيل الصوت في المتصفح";
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "ar-SA";
-      utter.rate = 0.98;
-      utter.onstart = () => {
-        panel.classList.add("playing");
-        status.textContent = `جاري النطق الصوتي الخاص بـ: ${label}`;
+  const modulesData = [
+    { id: 'sensors', label: 'Capteurs (Pression / Chimique / Température)', slotTitle: 'Baie Supérieure de Détection', role: 'Détecte les anomalies chimiques et thermiques de la tumeur' },
+    { id: 'power', label: 'Power Source (Micro-alimentation)', slotTitle: 'Cœur Énergétique Central', role: 'Fournit l’énergie aux circuits embarqués' },
+    { id: 'wireless', label: 'Data Storage & Wireless Communication', slotTitle: 'Module Télémétrie Inférieur', role: 'Enregistre et transmet les données sans fil' },
+    { id: 'magnetic', label: 'Magnetic Plates (Plaques Magnétiques)', slotTitle: 'Anneau de Guidage Latéral', role: 'Assure l’orientation par champ magnétique externe' },
+    { id: 'tail', label: 'Fish Tail Propulsion (Nageoire)', slotTitle: 'Propulseur Arrière Biomimétique', role: 'Génère la poussée dans le flux sanguin' }
+  ];
+
+  let selectedModuleId = null;
+  let installedCount = 0;
+
+  function initAssemblyGame() {
+    const bank = document.getElementById('moduleBank');
+    const slots = document.getElementById('chassisSlots');
+    bank.innerHTML = '';
+    slots.innerHTML = '';
+    installedCount = 0;
+    selectedModuleId = null;
+
+    const shuffled = [...modulesData].sort(() => Math.random() - 0.5);
+    shuffled.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'module-chip';
+      div.id = 'mod-' + m.id;
+      div.innerHTML = `<span><strong>${m.label}</strong></span><span style="font-size:0.78rem; color:var(--cyan);">Sélectionner</span>`;
+      div.onclick = () => {
+        document.querySelectorAll('.module-chip').forEach(c => c.classList.remove('selected'));
+        div.classList.add('selected');
+        selectedModuleId = m.id;
+        document.getElementById('assemblyMsg').textContent = `Composant sélectionné : ${m.label}. Cliquez sur son emplacement sur le châssis.`;
       };
-      utter.onend = () => {
-        panel.classList.remove("playing");
-        status.textContent = "انتهى السرد الصوتي";
-      };
-      utter.onerror = () => {
-        panel.classList.remove("playing");
-        status.textContent = "تعذر تشغيل النطق الصوتي";
-      };
-      window.speechSynthesis.speak(utter);
-    }
+      bank.appendChild(div);
+    });
 
-    function tryPlayCandidates(candidates, cIdx, fallbackText, label) {
-      const panel = document.getElementById("soundPanel");
-      const status = document.getElementById("soundStatus");
+    modulesData.forEach(s => {
+      const slot = document.createElement('div');
+      slot.className = 'slot-zone';
+      slot.id = 'slot-' + s.id;
+      slot.innerHTML = `<strong>${s.slotTitle}</strong><div style="font-size:0.82rem; color:var(--text-muted);">Fonction requise : ${s.role}</div>`;
+      slot.onclick = () => {
+        if (slot.classList.contains('filled')) return;
+        if (!selectedModuleId) {
+          document.getElementById('assemblyMsg').textContent = "Sélectionnez d'abord un composant dans la colonne de gauche.";
+          return;
+        }
+        if (selectedModuleId === s.id) {
+          slot.classList.add('filled');
+          slot.innerHTML = `<strong style="color:var(--emerald);">✔ ${s.label}</strong><div style="font-size:0.82rem;">Système calibré et opérationnel.</div>`;
+          document.getElementById('mod-' + s.id).classList.remove('selected');
+          document.getElementById('mod-' + s.id).classList.add('installed');
+          selectedModuleId = null;
+          installedCount++;
+          document.getElementById('simPhaseTitle').textContent = `ÉTAPE A : ASSEMBLAGE DES SOUS-SYSTÈMES (${installedCount}/5)`;
+          document.getElementById('assemblyMsg').innerHTML = `<span style="color:var(--emerald);">Assemblage validé (${installedCount}/5).</span>`;
 
-      if (cIdx >= candidates.length) {
-        speakSectionOnly(fallbackText, label);
-        return;
-      }
-
-      const file = candidates[cIdx];
-      audioEl.onerror = () => {
-        tryPlayCandidates(candidates, cIdx + 1, fallbackText, label);
-      };
-      audioEl.onplay = () => {
-        panel.classList.add("playing");
-        status.textContent = `جاري تشغيل ملف الصوت (${decodeURIComponent(file)}) — ${label}`;
-      };
-      audioEl.onended = () => {
-        panel.classList.remove("playing");
-        status.textContent = `انتهى تشغيل (${decodeURIComponent(file)})`;
-      };
-
-      audioEl.src = file;
-      audioEl.load();
-      audioEl.play().catch(() => {
-        tryPlayCandidates(candidates, cIdx + 1, fallbackText, label);
-      });
-    }
-
-    function renderPills() {
-      const nav = document.getElementById("navPills");
-      nav.innerHTML = "";
-      SECTIONS.forEach((s, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className =
-          "pill-btn" +
-          (s.id === "intro" ? " intro-pill" : "") +
-          (s.id === "summary" ? " sum-pill" : "") +
-          (i === idx ? " active" : "");
-        b.textContent = s.pill;
-        b.onclick = () => goToPage(i);
-        nav.appendChild(b);
-      });
-    }
-
-    function renderSection() {
-      stopVoice();
-      renderPills();
-
-      const s = SECTIONS[idx];
-      document.getElementById("stepBadge").textContent = s.badge;
-      document.getElementById("domainBadge").textContent = s.domain;
-      document.getElementById("claimBox").textContent = s.claim;
-      document.getElementById("soundTitle").textContent = `السرد الصوتي — ${s.pill}`;
-      document.getElementById("modelName").textContent = s.modelName;
-      document.getElementById("stageCaption").textContent = s.modelNote;
-      document.getElementById("storyBox").textContent = s.story;
-
-      document.getElementById("scaleBeam").style.transform = `rotate(${s.tilt}deg)`;
-      document.getElementById("meterDot").style.left = `${s.score}%`;
-      document.getElementById("scoreNum").textContent = s.score;
-
-      const chip = document.getElementById("scoreChip");
-      if (s.score >= 70) {
-        chip.textContent = "مواطنة طاقية عالية";
-        chip.style.background = "#d1fae5";
-        chip.style.color = "#065f46";
-      } else if (s.score >= 50) {
-        chip.textContent = "توازن جيد";
-        chip.style.background = "#fef3c7";
-        chip.style.color = "#92400e";
-      } else {
-        chip.textContent = "تحتاج لرفع الكفاءة";
-        chip.style.background = "#ffe4e6";
-        chip.style.color = "#9f1239";
-      }
-
-      const lawsGrid = document.getElementById("lawsGrid");
-      lawsGrid.innerHTML = "";
-      s.laws.forEach((l) => {
-        const d = document.createElement("div");
-        d.className = "law-box";
-        d.innerHTML = `
-          <span class="law-tag ${l.c}">${l.f}</span>
-          <div style="font-weight: 800; margin-bottom: 5px;">${l.t}</div>
-          <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.65;">${l.d}</p>
-        `;
-        lawsGrid.appendChild(d);
-      });
-
-      document.getElementById("quizQ").textContent = s.quiz.q;
-      const opts = document.getElementById("quizOpts");
-      const fb = document.getElementById("quizFb");
-      opts.innerHTML = "";
-      fb.className = "quiz-fb";
-      fb.textContent = "";
-
-      s.quiz.options.forEach((optText, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "opt-btn";
-        btn.textContent = optText;
-        btn.onclick = () => {
-          opts.querySelectorAll("button").forEach((el) => el.classList.remove("ok", "no"));
-          if (i === s.quiz.ans) {
-            btn.classList.add("ok");
-            fb.textContent = s.quiz.ok;
-            fb.style.background = "#d1fae5";
-            fb.style.color = "#065f46";
-          } else {
-            btn.classList.add("no");
-            fb.textContent = s.quiz.no;
-            fb.style.background = "#ffe4e6";
-            fb.style.color = "#9f1239";
+          if (installedCount === 5) {
+            document.getElementById('teleSensors').textContent = 'ACTIFS';
+            document.getElementById('teleStatus').textContent = 'PRÊT AU LANCEMENT';
+            setTimeout(startPilotMission, 900);
           }
-          fb.classList.add("show");
-        };
-        opts.appendChild(btn);
+        } else {
+          document.getElementById('assemblyMsg').innerHTML = `<span style="color:var(--coral);">Incompatibilité technique : ce composant ne correspond pas à cet emplacement.</span>`;
+        }
+      };
+      slots.appendChild(slot);
+    });
+  }
+
+  let pilotAnimId = null;
+  let bot = { x: 70, y: 170, r: 16 };
+  let integrity = 100;
+  let missionWon = false;
+  let bloodCells = [];
+  const targetZone = { x: 815, y: 170, r: 42 };
+
+  function startPilotMission() {
+    document.getElementById('simAssemblyView').style.display = 'none';
+    document.getElementById('simPilotView').style.display = 'block';
+    document.getElementById('simPhaseTitle').textContent = 'ÉTAPE B : NAVIGATION VASCULAIRE & CIBLAGE TUMORAL';
+    document.getElementById('teleStatus').textContent = 'EN MISSION';
+    resetPilotMission();
+  }
+
+  function resetPilotMission() {
+    if (pilotAnimId) cancelAnimationFrame(pilotAnimId);
+    bot = { x: 70, y: 170, r: 16 };
+    integrity = 100;
+    missionWon = false;
+    document.getElementById('teleIntegrity').textContent = '100%';
+    document.getElementById('btnDeliverDrug').disabled = true;
+    document.getElementById('missionResultBox').style.display = 'none';
+
+    bloodCells = [];
+    for (let i = 0; i < 11; i++) {
+      bloodCells.push({
+        x: 200 + Math.random() * 540,
+        y: 45 + Math.random() * 250,
+        r: 14 + Math.random() * 8,
+        vx: -(1.2 + Math.random() * 1.6),
+        vy: (Math.random() - 0.5) * 1.4
       });
+    }
+    loopVessel();
+  }
 
-      document.getElementById("prevPageBtn").disabled = idx === 0;
-      document.getElementById("nextPageBtn").textContent =
-        idx === SECTIONS.length - 1 ? "العودة للمقدمة ↺" : "التالي ←";
+  const canvas = document.getElementById('vesselCanvas');
+  const ctx = canvas.getContext('2d');
 
-      build3DModel(s.modelType);
-      rootGroup.rotation.set(0.16, 0.38, 0);
+  function moveBotToward(clientX, clientY) {
+    if (missionWon || integrity <= 0) return;
+    const rect = canvas.getBoundingClientRect();
+    const tx = (clientX - rect.left) * (canvas.width / rect.width);
+    const ty = (clientY - rect.top) * (canvas.height / rect.height);
+    bot.x += (tx - bot.x) * 0.18;
+    bot.y += (ty - bot.y) * 0.18;
+    clampBot();
+  }
+
+  function clampBot() {
+    bot.x = Math.max(30, Math.min(canvas.width - 30, bot.x));
+    bot.y = Math.max(35, Math.min(canvas.height - 35, bot.y));
+  }
+
+  canvas.addEventListener('mousemove', e => {
+    if (currentStage === 5) moveBotToward(e.clientX, e.clientY);
+  });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 1) moveBotToward(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  window.addEventListener('keydown', e => {
+    if (currentStage !== 5 || missionWon || integrity <= 0) return;
+    const step = 16;
+    if (e.key === 'ArrowRight') bot.x += step;
+    if (e.key === 'ArrowLeft') bot.x -= step;
+    if (e.key === 'ArrowUp') bot.y -= step;
+    if (e.key === 'ArrowDown') bot.y += step;
+    clampBot();
+  });
+
+  function loopVessel() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = 'rgba(225, 29, 72, 0.25)';
+    ctx.fillRect(0, 0, canvas.width, 22);
+    ctx.fillRect(0, canvas.height - 22, canvas.width, 22);
+
+    const grad = ctx.createRadialGradient(targetZone.x, targetZone.y, 6, targetZone.x, targetZone.y, targetZone.r);
+    grad.addColorStop(0, 'rgba(250, 204, 21, 0.95)');
+    grad.addColorStop(1, 'rgba(236, 72, 153, 0.18)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(targetZone.x, targetZone.y, targetZone.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#facc15';
+    ctx.setLineDash([5, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#fef3c7';
+    ctx.font = '12px Orbitron, sans-serif';
+    ctx.fillText('CIBLE TUMORALE', targetZone.x - 56, targetZone.y - 48);
+
+    bloodCells.forEach(c => {
+      c.x += c.vx;
+      c.y += c.vy;
+      if (c.x < 140) c.x = 760;
+      if (c.y < 40 || c.y > canvas.height - 40) c.vy *= -1;
+
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.78)';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(254, 202, 202, 0.45)';
+      ctx.stroke();
+
+      const dist = Math.hypot(bot.x - c.x, bot.y - c.y);
+      if (dist < bot.r + c.r && !missionWon) {
+        bot.x = Math.max(40, bot.x - 18);
+        integrity = Math.max(0, integrity - 4);
+        document.getElementById('teleIntegrity').textContent = integrity + '%';
+      }
+    });
+
+    ctx.save();
+    ctx.translate(bot.x, bot.y);
+    ctx.fillStyle = '#a855f7';
+    ctx.beginPath();
+    ctx.moveTo(-14, 0);
+    ctx.lineTo(-28, -10);
+    ctx.lineTo(-24, 0);
+    ctx.lineTo(-28, 10);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#00e5ff';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 18, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#10b981';
+    ctx.fillRect(-4, -5, 8, 4);
+    ctx.restore();
+
+    const dTarget = Math.hypot(bot.x - targetZone.x, bot.y - targetZone.y);
+    const pct = Math.max(0, Math.min(100, Math.round((dTarget / 750) * 100)));
+    document.getElementById('distVal').textContent = pct + '%';
+
+    const btnDeliver = document.getElementById('btnDeliverDrug');
+    const readout = document.getElementById('pilotReadout');
+
+    if (integrity <= 0) {
+      document.getElementById('teleStatus').textContent = 'DÉVIATION FLUX';
+      const res = document.getElementById('missionResultBox');
+      res.style.display = 'block';
+      res.innerHTML = '<strong>Flux sanguin trop instable :</strong> Cliquez sur <em>Relancer la navigation</em> pour stabiliser la trajectoire magnétique.';
+      return;
     }
 
-    function goToPage(newIdx) {
-      idx = Math.max(0, Math.min(SECTIONS.length - 1, newIdx));
-      renderSection();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (dTarget <= targetZone.r + 12) {
+      btnDeliver.disabled = false;
+      readout.innerHTML = `Capteur Chimique : <strong style="color:var(--emerald);">MARQUEUR TUMORAL VERROUILLÉ !</strong> | Cliquez sur <em>Libérer le traitement</em>`;
+    } else {
+      btnDeliver.disabled = true;
+      readout.innerHTML = `Capteur Chimique : <strong style="color:var(--cyan);">Navigation en cours...</strong> | Distance cible : <strong>${pct}%</strong>`;
     }
 
-    document.getElementById("btnIntroVoice").onclick = () => {
-      stopVoice();
-      tryPlayCandidates(INTRO_AUDIO_CANDIDATES, 0, INTRO_VOICE_TEXT, "المقدمة");
-    };
+    if (!missionWon) {
+      pilotAnimId = requestAnimationFrame(loopVessel);
+    }
+  }
 
-    document.getElementById("btnSectionVoice").onclick = () => {
-      stopVoice();
-      const s = SECTIONS[idx];
-      tryPlayCandidates(s.audioFiles, 0, s.voiceText, s.pill);
-    };
+  function triggerTherapy() {
+    missionWon = true;
+    document.getElementById('teleStatus').textContent = 'MISSION ACCOMPLIE';
+    document.getElementById('btnDeliverDrug').disabled = true;
+    const res = document.getElementById('missionResultBox');
+    res.style.display = 'block';
+    res.innerHTML = `
+      <strong>✔ Mission médicale réussie avec succès, Madame BENSAID !</strong><br/>
+      Le nanorobot a assemblé ses capteurs, navigué dans le flux sanguin grâce à son guidage magnétique et libéré l'agent thérapeutique exclusivement sur la cible tumorale, préservant 100 % des cellules saines environnantes.
+    `;
+  }
 
-    document.getElementById("btnStopVoice").onclick = stopVoice;
-
-    document.getElementById("prevPageBtn").onclick = () => goToPage(idx - 1);
-    document.getElementById("nextPageBtn").onclick = () => {
-      if (idx === SECTIONS.length - 1) goToPage(0);
-      else goToPage(idx + 1);
-    };
-
-    document.getElementById("toggleSpinBtn").onclick = (e) => {
-      autoSpin = !autoSpin;
-      e.target.textContent = autoSpin ? "🔄 تدوير تلقائي: يعمل" : "⏸️ تدوير تلقائي: متوقف";
-    };
-
-    document.getElementById("resetViewBtn").onclick = () => {
-      zoomDist = 5.6;
-      camera.position.z = zoomDist;
-      rootGroup.rotation.set(0.16, 0.38, 0);
-      velX = 0;
-      velY = 0;
-    };
-
-    init3D();
-    renderSection();
-  </script>
+  initAssemblyGame();
+</script>
 </body>
 </html>
