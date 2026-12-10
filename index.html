@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Les Nanorobots Médicaux | Projet Académique - Marwa</title>
+    <title>Les Nanorobots Médicaux | Marwa Bekkaoui — Madame BENSAID</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Space Grotesk -->
+    <!-- Three.js pour le modèle 3D interactif -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -20,14 +22,14 @@
                         display: ['Space Grotesk', 'sans-serif'],
                     },
                     colors: {
-                        navy: {
-                            950: '#040814',
-                            900: '#070e24',
-                            800: '#0d193b',
+                        lab: {
+                            950: '#050914',
+                            900: '#0a1124',
+                            800: '#111c3a',
                         },
-                        cyanGlow: '#00f2fe',
-                        bioEmerald: '#10b981',
-                        cellCrimson: '#f43f5e'
+                        neonCyan: '#00f0ff',
+                        bioGreen: '#10b981',
+                        cellRed: '#f43f5e'
                     }
                 }
             }
@@ -36,58 +38,70 @@
 
     <style>
         body {
-            background-color: #040814;
+            background-color: #050914;
             color: #e2e8f0;
             overflow-x: hidden;
         }
 
-        /* Glassmorphism cards */
-        .glass-card {
-            background: rgba(13, 25, 59, 0.55);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(0, 242, 254, 0.16);
-            box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.6);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        .bg-grid-lab {
+            background-size: 44px 44px;
+            background-image:
+                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
         }
 
-        .glass-card:hover {
-            border-color: rgba(0, 242, 254, 0.4);
-            box-shadow: 0 14px 40px -5px rgba(0, 242, 254, 0.15);
+        .glass-panel {
+            background: rgba(17, 28, 58, 0.58);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 240, 255, 0.18);
+            box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.65);
+            transition: all 0.25s ease;
         }
 
-        /* Animated gradient text */
-        .gradient-text {
-            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 45%, #10b981 100%);
+        .glass-panel:hover {
+            border-color: rgba(0, 240, 255, 0.38);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00f0ff 0%, #38bdf8 45%, #10b981 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Subtle grid background */
-        .bg-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(0, 242, 254, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 242, 254, 0.04) 1px, transparent 1px);
+        /* Animation onde sonore pour les enregistrements de Marwa */
+        @keyframes soundWave {
+            0%, 100% { height: 5px; }
+            50% { height: 18px; }
         }
-
-        /* Audio equalizer bars animation */
-        @keyframes eqPulse {
-            0%, 100% { height: 6px; }
-            50% { height: 20px; }
-        }
-        .eq-bar {
+        .wave-bar {
             width: 3px;
-            background-color: #00f2fe;
+            height: 5px;
             border-radius: 9999px;
-            height: 6px;
+            background-color: #00f0ff;
+            transition: height 0.2s ease;
         }
-        .speaking .eq-bar:nth-child(1) { animation: eqPulse 0.6s infinite ease-in-out 0.1s; }
-        .speaking .eq-bar:nth-child(2) { animation: eqPulse 0.5s infinite ease-in-out 0.3s; }
-        .speaking .eq-bar:nth-child(3) { animation: eqPulse 0.7s infinite ease-in-out 0.0s; }
-        .speaking .eq-bar:nth-child(4) { animation: eqPulse 0.55s infinite ease-in-out 0.2s; }
+        .audio-active .wave-bar:nth-child(1) { animation: soundWave 0.65s infinite ease-in-out 0.0s; }
+        .audio-active .wave-bar:nth-child(2) { animation: soundWave 0.50s infinite ease-in-out 0.2s; }
+        .audio-active .wave-bar:nth-child(3) { animation: soundWave 0.75s infinite ease-in-out 0.1s; }
+        .audio-active .wave-bar:nth-child(4) { animation: soundWave 0.55s infinite ease-in-out 0.3s; }
 
-        /* Custom Range Slider */
+        .btn-primary-glow {
+            background: linear-gradient(135deg, #0284c7 0%, #00f0ff 100%);
+            color: #050914;
+            font-weight: 700;
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-primary-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.65);
+        }
+        .btn-primary-glow:active {
+            transform: scale(0.98);
+        }
+
+        /* Custom Slider */
         input[type=range] {
             -webkit-appearance: none;
             background: transparent;
@@ -97,528 +111,654 @@
             height: 22px;
             width: 22px;
             border-radius: 50%;
-            background: #00f2fe;
+            background: #00f0ff;
             cursor: pointer;
             margin-top: -8px;
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.8);
             border: 2px solid #ffffff;
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.85);
         }
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
             height: 6px;
-            cursor: pointer;
             background: rgba(255, 255, 255, 0.15);
             border-radius: 999px;
         }
 
-        /* Canvas responsiveness */
         canvas {
             display: block;
             touch-action: none;
         }
-
-        /* Arcade button glow */
-        .btn-cyber {
-            background: linear-gradient(135deg, #0284c7 0%, #00f2fe 100%);
-            color: #040814;
-            font-weight: 700;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
-            transition: all 0.2s ease;
-        }
-        .btn-cyber:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 0 28px rgba(0, 242, 254, 0.75);
-        }
-        .btn-cyber:active {
-            transform: translateY(0) scale(0.98);
-        }
     </style>
 </head>
-<body class="bg-grid antialiased selection:bg-cyan-500 selection:text-slate-950">
+<body class="bg-grid-lab antialiased selection:bg-cyan-400 selection:text-slate-950">
 
-    <!-- Toast Notification Box (Replaces any alert()) -->
-    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="glass-card border-cyan-400/50 px-5 py-3.5 rounded-2xl flex items-center gap-3 shadow-2xl">
-            <span id="toast-icon" class="text-xl">🔬</span>
-            <p id="toast-message" class="text-sm font-medium text-white"></p>
+    <!-- Lecteur Audio Global Caché (Gère les vrais fichiers .mp3.m4a de Marwa) -->
+    <audio id="marwa-audio-player" preload="none"></audio>
+
+    <!-- Notification Toast (Remplace alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel border-cyan-400/50 px-5 py-3.5 rounded-2xl flex items-center gap-3 shadow-2xl">
+            <span id="toast-icon" class="text-xl">🎙️</span>
+            <p id="toast-text" class="text-sm font-medium text-white"></p>
         </div>
     </div>
 
-    <!-- Top Navigation Bar -->
-    <nav class="sticky top-0 z-40 bg-navy-950/80 backdrop-blur-lg border-b border-cyan-500/15">
+    <!-- BARRE DE NAVIGATION -->
+    <nav class="sticky top-0 z-40 bg-lab-950/85 backdrop-blur-xl border-b border-cyan-500/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500 flex items-center justify-center text-navy-950 font-bold shadow-lg shadow-cyan-500/20 group-hover:rotate-12 transition-transform">
+            <a href="#accueil" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500 flex items-center justify-center text-lab-950 font-bold shadow-lg shadow-cyan-500/20 group-hover:rotate-12 transition-transform">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="4"/>
                         <path d="M12 2v4m0 12v4M2 12h4m12 0h4m-2.93-7.07-2.83 2.83m-8.48 8.48-2.83 2.83m0-14.14 2.83 2.83m8.48 8.48 2.83 2.83"/>
                     </svg>
                 </div>
-                <span class="font-display font-bold text-lg tracking-tight text-white">Nano<span class="text-cyan-400">Med</span></span>
+                <div>
+                    <span class="font-display font-bold text-base sm:text-lg text-white block leading-none">Nano<span class="text-cyan-400">Med</span></span>
+                    <span class="text-[10px] text-slate-400 font-mono">Marwa Bekkaoui</span>
+                </div>
             </a>
 
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-                <a href="#anatomie" class="hover:text-cyan-400 transition-colors">Anatomie & Échelle</a>
-                <a href="#simulations" class="hover:text-cyan-400 transition-colors">Simulations 3D/2D</a>
-                <a href="#enjeux" class="hover:text-cyan-400 transition-colors">Avantages & Défis</a>
-                <a href="#jeu" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1.5 transition-colors">
+            <!-- Navigation rapide par étapes -->
+            <div class="hidden lg:flex items-center gap-5 text-xs font-semibold text-slate-300">
+                <a href="#accueil" class="hover:text-cyan-400 transition-colors">1. Accueil</a>
+                <a href="#hypotheses" class="hover:text-cyan-400 transition-colors">2. Hypothèses</a>
+                <a href="#revelation" class="hover:text-cyan-400 transition-colors">3. Introduction</a>
+                <a href="#modele-3d-video" class="hover:text-cyan-400 transition-colors">4. Modèle 3D & Vidéo</a>
+                <a href="#exploration" class="hover:text-cyan-400 transition-colors">5. Exploration (a-d)</a>
+                <a href="#jeu-interactif" class="text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 transition-colors">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    Mini-Jeu Interactif
+                    6. Mini-Jeu
                 </a>
-                <a href="#quiz" class="hover:text-cyan-400 transition-colors">Quiz</a>
+                <a href="#bilan-quiz" class="hover:text-cyan-400 transition-colors">7. Quiz</a>
             </div>
 
-            <!-- Audio Control Pill -->
-            <button id="global-voice-btn" onclick="toggleVoiceNarration('intro')" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-medium transition-all">
-                <div id="voice-eq" class="flex items-end gap-0.5 h-4">
-                    <span class="eq-bar"></span>
-                    <span class="eq-bar"></span>
-                    <span class="eq-bar"></span>
-                    <span class="eq-bar"></span>
-                </div>
-                <span id="voice-btn-label">Écouter le résumé</span>
-            </button>
+            <!-- Indicateur Audio Actif -->
+            <div class="flex items-center gap-2">
+                <button id="stop-all-audio-btn" onclick="stopMarwaAudio()" class="hidden px-3 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 text-xs font-semibold items-center gap-1.5 transition-all">
+                    <span>⏹ Arrêter l'audio</span>
+                </button>
+                <span class="text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-3 py-1.5 rounded-full hidden sm:inline-block">
+                    Prof. Madame BENSAID
+                </span>
+            </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <header class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
-        <!-- Ambient Glows -->
-        <div class="absolute top-10 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- =========================================================================
+         ÉTAPE 1 : ACCUEIL (audio_1_accueil.mp3.m4a)
+         ========================================================================= -->
+    <header id="accueil" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+        <div class="absolute top-12 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                <!-- Text Column -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-semibold tracking-wide uppercase">
-                        <span>🧬 Biotechnologie & Nanomédecine</span>
-                    </div>
-
-                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                        Les Nanorobots Médicaux : <br>
-                        <span class="gradient-text">La Révolution de la Médecine</span>
-                    </h1>
-
-                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Voyage au cœur du corps humain : comment des machines intelligentes à l'échelle du nanomètre permettent un diagnostic ultra-précoce et des thérapies ciblées sans endommager les cellules saines.
-                    </p>
-
-                    <!-- Academic Credits Card (Marwa & Prof. BENSAID) -->
-                    <div class="glass-card rounded-2xl p-4 sm:p-5 inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-8 border-l-4 border-l-cyan-400 text-left">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-bold text-lg">
-                                M
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400 uppercase tracking-wider">Réalisé et présenté par</p>
-                                <p class="text-base font-bold text-white">Marwa</p>
-                            </div>
-                        </div>
-                        <div class="hidden sm:block w-px h-10 bg-slate-700"></div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-lg">
-                                B
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400 uppercase tracking-wider">Sous l'encadrement de</p>
-                                <p class="text-base font-bold text-emerald-300">Prof. BENSAID</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- CTA Buttons -->
-                    <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
-                        <a href="#simulations" class="btn-cyber px-6 py-3.5 rounded-xl text-sm sm:text-base flex items-center gap-2">
-                            <span>Explorer les Simulations</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-                        </a>
-                        <a href="#jeu" class="px-6 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-emerald-400/40 text-emerald-300 font-semibold text-sm sm:text-base flex items-center gap-2 transition-all">
-                            <span>🎮 Jouer à Mission Nano</span>
-                        </a>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 border-t-4 border-t-cyan-400">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider">
+                        🔬 Étape 1 • Bienvenue dans l'infiniment petit
+                    </span>
+                    <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300">
+                            Réalisé par : <strong class="text-white">Marwa Bekkaoui</strong>
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+                            Présenté à : <strong class="text-white">Madame BENSAID</strong>
+                        </span>
                     </div>
                 </div>
 
-                <!-- Interactive Hero Canvas Preview -->
-                <div class="lg:col-span-5">
-                    <div class="glass-card rounded-3xl p-4 relative overflow-hidden">
-                        <div class="flex items-center justify-between mb-3 px-2">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                <span class="text-xs font-mono text-cyan-300">FLUX SANGUIN EN DIRECT • 100 nm</span>
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                    Voyage Interactif au Cœur de la <span class="text-gradient">Médecine de Demain</span>
+                </h1>
+
+                <!-- Lecteur Audio 1 : Accueil -->
+                <div class="mt-8 bg-lab-950/85 border border-cyan-500/30 rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <button onclick="playMarwaAudio('audio_1_accueil', this)" data-audio="audio_1_accueil" class="audio-trigger-btn btn-primary-glow px-5 py-3 rounded-xl text-sm flex items-center gap-2.5 shrink-0">
+                                <span class="btn-icon">▶</span>
+                                <span class="btn-label">Écouter l'accueil (Audio 1)</span>
+                            </button>
+                            <div id="wave-audio_1_accueil" class="flex items-end gap-1 h-5 px-2">
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
                             </div>
-                            <span class="text-xs text-slate-400 font-mono">TEMP: 37.0°C</span>
                         </div>
-                        <div class="rounded-2xl overflow-hidden bg-navy-950 border border-slate-800 relative h-72 sm:h-80">
-                            <canvas id="heroCanvas" class="w-full h-full"></canvas>
-                        </div>
-                        <p class="text-xs text-center text-slate-400 mt-3">
-                            Visualisation en temps réel de nanorobots navigant parmi les globules rouges.
-                        </p>
+                        <span class="text-xs font-mono text-slate-400">Fichier : audio_1_accueil.mp3.m4a</span>
                     </div>
+
+                    <!-- Script Exact de Marwa -->
+                    <blockquote class="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed italic border-l-4 border-cyan-400 pl-4">
+                        « Bonjour Madame BENSAID, et bienvenue dans mon projet interactif réalisé par Marwa Bekkaoui. Aujourd’hui, je vous invite à plonger dans l’univers de l’infiniment petit. Je vous promets qu’à la fin de cette visite, vous aurez découvert une avancée scientifique fascinante qui pourrait transformer la médecine de demain ! »
+                    </blockquote>
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <a href="#hypotheses" class="btn-primary-glow px-6 py-3.5 rounded-xl text-sm sm:text-base inline-flex items-center gap-2">
+                        <span>Commencer la démarche scientifique</span>
+                        <span>↓</span>
+                    </a>
+                    <a href="#jeu-interactif" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-400/40 text-emerald-300 font-semibold text-sm sm:text-base transition-all">
+                        🎮 Accès direct au Mini-Jeu
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- SECTION 1: ANATOMIE DU NANOROBOT & ÉCHELLE NANOMÉTRIQUE -->
-    <section id="anatomie" class="py-16 sm:py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-cyan-400 font-mono text-xs sm:text-sm uppercase tracking-widest">01. Architecture & Dimensions</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Qu'est-ce qu'un Nanorobot Médical ?</h2>
-                <p class="text-slate-400 mt-3 text-sm sm:text-base">
-                    Un nanorobot est un dispositif programmé mesurant entre <strong class="text-cyan-300">1 et 100 nanomètres</strong> (1 milliardième de mètre), capable d'interagir directement avec nos cellules.
-                </p>
+    <!-- =========================================================================
+         ÉTAPE 2 : HYPOTHÈSES ET INTUITION SCIENTIFIQUE (audio_2_hypotheses.mp3.m4a)
+         ========================================================================= -->
+    <section id="hypotheses" class="py-16 sm:py-20 bg-lab-900/45 border-y border-cyan-500/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-8">
+                <span class="text-cyan-400 font-mono text-xs sm:text-sm uppercase tracking-widest">Étape 2 • Démarche d'Investigation</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Formulation des Hypothèses</h2>
             </div>
 
-            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-                <!-- Interactive Nanobot Blueprint -->
-                <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-display font-bold text-lg text-white">Schéma Interactif du Nanorobot</h3>
-                        <span class="text-xs bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-full">Cliquez sur un composant</span>
-                    </div>
-
-                    <!-- Interactive SVG Blueprint -->
-                    <div class="relative bg-navy-950/90 rounded-2xl border border-slate-800 p-4 flex items-center justify-center min-h-[290px]">
-                        <svg viewBox="0 0 500 260" class="w-full max-w-lg h-auto select-none">
-                            <defs>
-                                <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.9"/>
-                                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.2"/>
-                                </radialGradient>
-                                <filter id="glow">
-                                    <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-
-                            <!-- Propulsion Flagella (Left) -->
-                            <g onclick="selectPart('propulsion')" class="cursor-pointer group">
-                                <path d="M 140 115 Q 95 90, 60 115 T 15 110" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
-                                <path d="M 140 145 Q 95 170, 60 145 T 15 150" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
-                                <circle cx="75" cy="130" r="24" fill="transparent"/>
-                                <text x="20" y="85" fill="#10b981" font-size="11" font-family="monospace" font-weight="bold">1. PROPULSION</text>
-                            </g>
-
-                            <!-- Main Capsule Body / Reservoir -->
-                            <g onclick="selectPart('reservoir')" class="cursor-pointer">
-                                <rect x="140" y="85" width="190" height="90" rx="45" fill="#0f172a" stroke="#00f2fe" stroke-width="3" filter="url(#glow)"/>
-                                <!-- Internal drug chamber -->
-                                <rect x="165" y="102" width="140" height="56" rx="28" fill="url(#coreGrad)"/>
-                                <!-- Active nanoparticles inside -->
-                                <circle cx="195" cy="130" r="6" fill="#ffffff"/>
-                                <circle cx="220" cy="118" r="5" fill="#a5f3fc"/>
-                                <circle cx="245" cy="136" r="7" fill="#ffffff"/>
-                                <circle cx="272" cy="124" r="5" fill="#a5f3fc"/>
-                                <text x="180" y="68" fill="#00f2fe" font-size="11" font-family="monospace" font-weight="bold">2. RÉSERVOIR ACTIF</text>
-                            </g>
-
-                            <!-- Telemetry Antenna (Top) -->
-                            <g onclick="selectPart('telemetrie')" class="cursor-pointer">
-                                <line x1="235" y1="85" x2="235" y2="42" stroke="#f59e0b" stroke-width="3"/>
-                                <circle cx="235" cy="36" r="7" fill="#f59e0b" filter="url(#glow)"/>
-                                <path d="M 220 26 A 20 20 0 0 1 250 26" fill="none" stroke="#f59e0b" stroke-width="2"/>
-                                <text x="255" y="40" fill="#fbbf24" font-size="11" font-family="monospace" font-weight="bold">3. TÉLÉMÉTRIE</text>
-                            </g>
-
-                            <!-- Molecular Sensors (Right) -->
-                            <g onclick="selectPart('capteurs')" class="cursor-pointer">
-                                <path d="M 330 105 L 375 90 L 390 80 M 375 90 L 388 102" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M 330 130 L 385 130 L 400 122 M 385 130 L 400 138" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M 330 155 L 375 170 L 390 180 M 375 170 L 388 158" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round"/>
-                                <circle cx="375" cy="130" r="35" fill="transparent"/>
-                                <text x="355" y="205" fill="#fb7185" font-size="11" font-family="monospace" font-weight="bold">4. BIOCAPTEURS</text>
-                            </g>
-                        </svg>
-                    </div>
-
-                    <!-- Component Selector Buttons & Description -->
-                    <div class="mt-4">
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
-                            <button onclick="selectPart('capteurs')" id="btn-part-capteurs" class="part-btn px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40 transition-all">Biocapteurs</button>
-                            <button onclick="selectPart('reservoir')" id="btn-part-reservoir" class="part-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all">Réservoir</button>
-                            <button onclick="selectPart('propulsion')" id="btn-part-propulsion" class="part-btn px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition-all">Propulsion</button>
-                            <button onclick="selectPart('telemetrie')" id="btn-part-telemetrie" class="part-btn px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition-all">Télémétrie</button>
-                        </div>
-                        <div id="part-info-box" class="bg-navy-900/90 border border-slate-700/80 rounded-2xl p-4">
-                            <h4 id="part-title" class="font-bold text-cyan-300 text-sm sm:text-base">2. Réservoir de Médicaments Intelligents</h4>
-                            <p id="part-desc" class="text-slate-300 text-xs sm:text-sm mt-1 leading-relaxed">
-                                Contient des molécules thérapeutiques (chimiothérapie, insuline ou ADN). Il reste hermétiquement fermé pendant le trajet sanguin et ne s'ouvre qu'au contact exact de la cellule malade cible.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Interactive Scale Comparator -->
-                <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-display font-bold text-lg text-white">Comparateur d'Échelle Biologique</h3>
-                        <p class="text-slate-400 text-xs sm:text-sm mt-1">Déplacez le curseur pour comparer la taille d'un nanorobot face aux éléments du corps humain.</p>
-                    </div>
-
-                    <div class="my-6 bg-navy-950/90 rounded-2xl border border-slate-800 p-6 flex flex-col items-center justify-center min-h-[210px] text-center">
-                        <div id="scale-visual" class="w-24 h-24 rounded-full bg-cyan-500/20 border-2 border-cyan-400 flex items-center justify-center text-4xl shadow-lg shadow-cyan-500/20 transition-all duration-300">
-                            🤖
-                        </div>
-                        <div class="mt-4">
-                            <span id="scale-size" class="font-mono text-2xl font-bold text-cyan-400">100 nm</span>
-                            <h4 id="scale-name" class="text-white font-bold text-base mt-0.5">Nanorobot Médical</h4>
-                            <p id="scale-detail" class="text-slate-400 text-xs mt-1 max-w-xs">
-                                1 000 fois plus petit que l'épaisseur d'un cheveu humain ! Peut circuler librement dans les plus fins capillaires.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-2">
-                        <input type="range" id="scale-slider" min="0" max="4" value="1" oninput="updateScale(this.value)" class="w-full">
-                        <div class="flex justify-between text-[11px] font-mono text-slate-400">
-                            <span>2 nm (ADN)</span>
-                            <span class="text-cyan-400 font-bold">100 nm (Nano)</span>
-                            <span>1 µm</span>
-                            <span>7 µm</span>
-                            <span>1 mm</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 2: APPLICATIONS MÉDICALES (REPLACEMENT FOR BROKEN VIDEO!) -->
-    <section id="simulations" class="py-16 sm:py-24 bg-navy-900/40 border-y border-cyan-500/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-emerald-400 font-mono text-xs sm:text-sm uppercase tracking-widest">02. Laboratoire Virtuel Interactif</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Applications Cliniques en Action</h2>
-                <p class="text-slate-400 mt-3 text-sm sm:text-base">
-                    Sélectionnez un protocole thérapeutique ci-dessous pour observer en direct le mécanisme d'action des nanorobots dans l'organisme.
-                </p>
-            </div>
-
-            <!-- Scenario Selector Tabs -->
-            <div class="flex flex-wrap justify-center gap-3 mb-8">
-                <button onclick="setSimScenario('tumor')" id="tab-tumor" class="sim-tab px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 bg-cyan-500 text-navy-950 shadow-lg shadow-cyan-500/30 transition-all">
-                    <span>🎯</span> Traitement ciblé des tumeurs
-                </button>
-                <button onclick="setSimScenario('artery')" id="tab-artery" class="sim-tab px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition-all">
-                    <span>🫀</span> Désobstruction artérielle
-                </button>
-                <button onclick="setSimScenario('insulin')" id="tab-insulin" class="sim-tab px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition-all">
-                    <span>🩸</span> Régulation intelligente du glucose
-                </button>
-            </div>
-
-            <!-- Live Simulation Stage (Replaces the broken grey 0:00 video player) -->
-            <div class="glass-card rounded-3xl p-4 sm:p-6 max-w-5xl mx-auto">
-                <div class="relative rounded-2xl overflow-hidden bg-navy-950 border border-cyan-500/25 h-[320px] sm:h-[400px]">
-                    <canvas id="simCanvas" class="w-full h-full"></canvas>
-
-                    <!-- HUD Overlay Top -->
-                    <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-                        <div class="bg-navy-950/80 backdrop-blur-md border border-cyan-500/30 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
-                            <span id="sim-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span id="sim-hud-title" class="text-xs sm:text-sm font-bold text-white">Protocole : Traitement ciblé des tumeurs</span>
-                        </div>
-                        <div class="bg-navy-950/80 backdrop-blur-md border border-slate-700 px-3 py-1.5 rounded-xl text-xs font-mono text-cyan-300">
-                            Efficacité ciblée : <span class="text-emerald-400 font-bold">99.4%</span>
-                        </div>
-                    </div>
-
-                    <!-- Interactive Legend Bottom -->
-                    <div id="sim-legend" class="absolute bottom-3 left-3 right-3 bg-navy-950/85 backdrop-blur-md border border-slate-800 px-4 py-2 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
-                        <div class="flex flex-wrap items-center gap-4">
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> Nanorobot</span>
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Cellule tumorale</span>
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-400 inline-block"></span> Cellule saine épargnée</span>
-                        </div>
-                        <div class="flex items-center gap-2 pointer-events-auto">
-                            <button onclick="toggleSimPlay()" id="sim-play-btn" class="px-3 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold border border-cyan-400/30">
-                                ⏸ Pause
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+                <!-- Audio 2 Controls + Transcript -->
+                <div class="bg-lab-950/85 border border-slate-800 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-800/80">
+                        <div class="flex items-center gap-3">
+                            <button onclick="playMarwaAudio('audio_2_hypotheses', this)" data-audio="audio_2_hypotheses" class="audio-trigger-btn px-5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-300 font-bold text-sm flex items-center gap-2 transition-all">
+                                <span class="btn-icon">▶</span>
+                                <span class="btn-label">Écouter la question (Audio 2)</span>
                             </button>
-                            <button onclick="resetSim()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">
-                                ↻ Relancer
-                            </button>
+                            <div id="wave-audio_2_hypotheses" class="flex items-end gap-1 h-5">
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                            </div>
                         </div>
+                        <span class="text-xs font-mono text-slate-400">audio_2_hypotheses.mp3.m4a</span>
+                    </div>
+                    <p class="mt-3 text-slate-200 text-sm sm:text-base leading-relaxed italic">
+                        « Avant de lever le voile sur cette innovation, faisons appel à votre intuition scientifique, Madame. Imaginez un dispositif invisible à l’œil nu, capable de voyager à l’intérieur du corps humain sans fil ni chirurgie lourde. À votre avis, de quoi s’agit-il ? Comment peut-il se déplacer dans le sang et accomplir une mission médicale ? Choisissez vos hypothèses avant de découvrir la réponse ! »
+                    </p>
+                </div>
+
+                <!-- Interactive Hypothesis Checkboxes -->
+                <div>
+                    <h3 class="text-white font-bold text-base sm:text-lg mb-4">Cochez une ou plusieurs hypothèses scientifiques :</h3>
+                    <div class="grid md:grid-cols-2 gap-4" id="hypothesis-cards">
+                        <label onclick="toggleHypothesis(this)" class="hyp-card cursor-pointer p-4 rounded-2xl bg-lab-950/70 border border-slate-700 hover:border-cyan-400/50 transition-all flex items-start gap-3.5">
+                            <input type="checkbox" class="mt-1 w-5 h-5 accent-cyan-400 rounded">
+                            <div>
+                                <span class="font-bold text-white text-sm sm:text-base block">Hypothèse A : Une micro-caméra télécommandée</span>
+                                <span class="text-xs text-slate-400">Un dispositif qui filme l'intérieur des artères grâce à une micro-batterie.</span>
+                            </div>
+                        </label>
+
+                        <label onclick="toggleHypothesis(this)" class="hyp-card cursor-pointer p-4 rounded-2xl bg-lab-950/70 border border-slate-700 hover:border-cyan-400/50 transition-all flex items-start gap-3.5">
+                            <input type="checkbox" class="mt-1 w-5 h-5 accent-cyan-400 rounded">
+                            <div>
+                                <span class="font-bold text-white text-sm sm:text-base block">Hypothèse B : Des robots à l'échelle du nanomètre</span>
+                                <span class="text-xs text-slate-400">Des machines moléculaires guidées par champ magnétique ou propulsion chimique ciblant les cellules malades.</span>
+                            </div>
+                        </label>
+
+                        <label onclick="toggleHypothesis(this)" class="hyp-card cursor-pointer p-4 rounded-2xl bg-lab-950/70 border border-slate-700 hover:border-cyan-400/50 transition-all flex items-start gap-3.5">
+                            <input type="checkbox" class="mt-1 w-5 h-5 accent-cyan-400 rounded">
+                            <div>
+                                <span class="font-bold text-white text-sm sm:text-base block">Hypothèse C : Un médicament intelligent à libération ciblée</span>
+                                <span class="text-xs text-slate-400">Un transporteur capable de reconnaître uniquement les cellules cancéreuses grâce à des biocapteurs.</span>
+                            </div>
+                        </label>
+
+                        <label onclick="toggleHypothesis(this)" class="hyp-card cursor-pointer p-4 rounded-2xl bg-lab-950/70 border border-slate-700 hover:border-cyan-400/50 transition-all flex items-start gap-3.5">
+                            <input type="checkbox" class="mt-1 w-5 h-5 accent-cyan-400 rounded">
+                            <div>
+                                <span class="font-bold text-white text-sm sm:text-base block">Hypothèse D : Une bactérie génétiquement modifiée</span>
+                                <span class="text-xs text-slate-400">Un micro-organisme naturel dressé pour réparer les tissus endommagés.</span>
+                            </div>
+                        </label>
                     </div>
                 </div>
 
-                <!-- Scientific Explanation Footer -->
-                <div class="mt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-2">
-                    <div>
-                        <h3 id="sim-caption-title" class="text-lg sm:text-xl font-bold text-white">Traitement ciblé des tumeurs (Oncologie de précision)</h3>
-                        <p id="sim-caption-desc" class="text-slate-300 text-sm mt-1 leading-relaxed">
-                            Les nanorobots détectent les marqueurs chimiques spécifiques à la surface des cellules cancéreuses et libèrent leur charge thérapeutique uniquement sur la tumeur, évitant ainsi les effets secondaires de la chimiothérapie classique.
-                        </p>
-                    </div>
-                    <button onclick="narrateCurrentSim()" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all">
-                        <span>🔊 Écouter l'explication</span>
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+                    <p id="hyp-status" class="text-xs sm:text-sm text-cyan-300 font-medium">Sélectionnez vos hypothèses puis validez pour révéler la réponse.</p>
+                    <button onclick="revealSubject()" class="btn-primary-glow px-6 py-3.5 rounded-xl text-sm sm:text-base flex items-center gap-2">
+                        <span>🔓 Valider mes hypothèses & Révéler le sujet</span>
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 3: AVANTAGES & DÉFIS -->
-    <section id="enjeux" class="py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-cyan-400 font-mono text-xs sm:text-sm uppercase tracking-widest">03. Bilan Scientifique</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Avantages Majeurs & Défis à Relever</h2>
+    <!-- =========================================================================
+         ÉTAPE 3 : RÉVÉLATION & INTRODUCTION (audio_3_intro.mp3.m4a)
+         ========================================================================= -->
+    <section id="revelation" class="py-16 sm:py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="revelation-banner" class="hidden mb-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-sm font-semibold flex items-center gap-3">
+                <span class="text-xl">✨</span>
+                <span>Hypothèses enregistrées ! Voici la révélation scientifique du sujet :</span>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- Avantages -->
-                <div class="glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-emerald-400">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">✅</div>
-                        <h3 class="font-display text-2xl font-bold text-white">Avantages Cliniques</h3>
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-emerald-400 font-mono text-xs sm:text-sm uppercase tracking-widest">Étape 3 • Révélation & Fondamentaux</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+                        Les <span class="text-gradient">Nanorobots Médicaux</span>
+                    </h2>
+
+                    <!-- Audio 3 + Texte Obligatoirement Affiché -->
+                    <div class="glass-panel rounded-3xl p-6 border-l-4 border-l-emerald-400 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-700/80">
+                            <div class="flex items-center gap-3">
+                                <button onclick="playMarwaAudio('audio_3_intro', this)" data-audio="audio_3_intro" class="audio-trigger-btn btn-primary-glow px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                                    <span class="btn-icon">▶</span>
+                                    <span class="btn-label">Écouter la révélation (Audio 3)</span>
+                                </button>
+                                <div id="wave-audio_3_intro" class="flex items-end gap-1 h-5">
+                                    <span class="wave-bar"></span>
+                                    <span class="wave-bar"></span>
+                                    <span class="wave-bar"></span>
+                                    <span class="wave-bar"></span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">audio_3_intro.mp3.m4a</span>
+                        </div>
+
+                        <p class="text-white text-base sm:text-lg leading-relaxed font-normal">
+                            « La réponse est : <strong>les nanorobots médicaux !</strong> Il s’agit de machines robotiques d’une taille nanométrique, conçues pour intervenir directement au niveau des cellules et des vaisseaux sanguins. Contrairement aux traitements classiques qui agissent sur l’ensemble du corps, cette technologie vise une action ultra-précise. Avant d’explorer son modèle 3D interactif, découvrons les bases de cette révolution. »
+                        </p>
                     </div>
-                    <ul class="space-y-4 text-sm sm:text-base text-slate-300">
-                        <li class="flex items-start gap-3">
-                            <span class="text-emerald-400 font-bold mt-0.5">▸</span>
-                            <div><strong class="text-white">Précision cellulaire extrême :</strong> Action localisée au nanomètre près sans toxicité pour les tissus sains voisins.</div>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="text-emerald-400 font-bold mt-0.5">▸</span>
-                            <div><strong class="text-white">Chirurgie non invasive :</strong> Remplace certaines interventions lourdes par une simple injection intraveineuse.</div>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="text-emerald-400 font-bold mt-0.5">▸</span>
-                            <div><strong class="text-white">Diagnostic ultra-précoce :</strong> Détection de biomarqueurs tumoraux bien avant l'apparition des premiers symptômes.</div>
-                        </li>
-                    </ul>
                 </div>
 
-                <!-- Défis -->
-                <div class="glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-rose-400">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl">⚠️</div>
-                        <h3 class="font-display text-2xl font-bold text-white">Défis Techniques & Éthiques</h3>
+                <!-- Comparateur d'Échelle Nanométrique -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6">
+                    <h3 class="font-display font-bold text-lg text-white">Échelle de l'Infiniment Petit</h3>
+                    <p class="text-xs text-slate-400 mt-1">1 nanomètre (nm) = 1 milliardième de mètre (10⁻⁹ m)</p>
+
+                    <div class="my-5 bg-lab-950/90 rounded-2xl border border-slate-800 p-6 text-center min-h-[200px] flex flex-col items-center justify-center">
+                        <div id="scale-icon-box" class="w-20 h-20 rounded-full bg-cyan-500/20 border-2 border-cyan-400 flex items-center justify-center text-4xl shadow-lg shadow-cyan-500/20 transition-all duration-300">
+                            🤖
+                        </div>
+                        <span id="scale-val" class="font-mono text-2xl font-bold text-cyan-400 mt-3">100 nm</span>
+                        <h4 id="scale-title" class="font-bold text-white text-base">Nanorobot Médical</h4>
+                        <p id="scale-desc" class="text-xs text-slate-400 mt-1">70 fois plus petit qu'un globule rouge, il navigue sans effort dans les capillaires sanguins.</p>
                     </div>
-                    <ul class="space-y-4 text-sm sm:text-base text-slate-300">
-                        <li class="flex items-start gap-3">
-                            <span class="text-rose-400 font-bold mt-0.5">▸</span>
-                            <div><strong class="text-white">Biocompatibilité :</strong> Éviter que le système immunitaire (globules blancs) ne rejette ou détruise les nanorobots.</div>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="text-rose-400 font-bold mt-0.5">▸</span>
-                            <div><strong class="text-white">Biodégradabilité :</strong> Garantir une élimination naturelle et sûre par les reins ou le foie après la mission.</div>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="text-rose-400 font-bold mt-0.5">▸</span>
-                            <div><strong class="text-white">Coût & Réglementation :</strong> Standardisation industrielle et encadrement bioéthique strict avant généralisation.</div>
-                        </li>
-                    </ul>
+
+                    <input type="range" min="0" max="4" value="1" oninput="changeScaleSlider(this.value)" class="w-full">
+                    <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+                        <span>2 nm (ADN)</span>
+                        <span class="text-cyan-400 font-bold">100 nm</span>
+                        <span>1 µm</span>
+                        <span>7 µm</span>
+                        <span>80 µm</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 4: MINI-JEU INTERACTIF 100% FONCTIONNEL -->
-    <section id="jeu" class="py-16 sm:py-24 bg-gradient-to-b from-navy-900/60 to-navy-950 border-y border-emerald-500/20">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-8">
-                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs uppercase tracking-wider mb-2">
-                    🎮 Simulation Interactive • Contrôle Direct
-                </span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Mission Nano-Chirurgien</h2>
-                <p class="text-slate-300 text-sm sm:text-base mt-2">
-                    Pilotez votre nanorobot dans l'artère ! Neutralisez les <span class="text-rose-400 font-semibold">cellules tumorales (rouges épineuses)</span> avec vos capsules ciblées tout en épargnant les <span class="text-cyan-300 font-semibold">cellules saines</span>.
+    <!-- =========================================================================
+         ÉTAPE 4 : MODÈLE 3D INTERACTIF & VIDÉO DE DÉMONSTRATION (audio_4_3d_video.mp3.m4a)
+         ========================================================================= -->
+    <section id="modele-3d-video" class="py-16 sm:py-24 bg-lab-900/50 border-y border-cyan-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <span class="text-cyan-400 font-mono text-xs sm:text-sm uppercase tracking-widest">Étape 4 • Cœur Visuel du Projet</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Modèle 3D Interactif & Démonstration Vidéo</h2>
+            </div>
+
+            <!-- Audio 4 Panel -->
+            <div class="glass-panel rounded-2xl p-5 mb-8 border-l-4 border-l-cyan-400">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <button onclick="playMarwaAudio('audio_4_3d_video', this)" data-audio="audio_4_3d_video" class="audio-trigger-btn btn-primary-glow px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                            <span class="btn-icon">▶</span>
+                            <span class="btn-label">Écouter le guide 3D & Vidéo (Audio 4)</span>
+                        </button>
+                        <div id="wave-audio_4_3d_video" class="flex items-end gap-1 h-5">
+                            <span class="wave-bar"></span>
+                            <span class="wave-bar"></span>
+                            <span class="wave-bar"></span>
+                            <span class="wave-bar"></span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mono text-slate-400">audio_4_3d_video.mp3.m4a</span>
+                </div>
+                <p class="mt-3 text-slate-200 text-sm sm:text-base italic leading-relaxed">
+                    « Voici maintenant le cœur visuel du projet. Vous pouvez manipuler ce modèle 3D avec la souris ou avec le doigt pour observer sa structure sous tous les angles, et cliquer sur ses pièces. À côté, cette vidéo de démonstration illustre l’utilisation des nanorobots dans le traitement ciblé des tumeurs cancéreuses. »
                 </p>
             </div>
 
-            <!-- Game Stats Bar (Outside Canvas) -->
-            <div class="glass-card rounded-2xl p-3 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-4">
+            <!-- Grille 2 Colonnes : Modèle 3D à gauche + Vidéo à droite -->
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Colonne Gauche : Modèle 3D Interactif Three.js -->
+                <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white">Modèle 3D du Nanorobot</h3>
+                            <p class="text-xs text-slate-400">Faites glisser pour pivoter à 360° • Cliquez sur une pièce ci-dessous</p>
+                        </div>
+                        <button onclick="reset3DCamera()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-cyan-300 border border-slate-700">
+                            ↻ Recentrer
+                        </button>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden bg-lab-950 border border-cyan-500/25 h-[310px] sm:h-[340px]">
+                        <div id="threejs-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+                        <div class="absolute bottom-3 left-3 bg-lab-950/80 backdrop-blur-md px-3 py-1 rounded-lg border border-slate-800 text-[11px] font-mono text-cyan-300 pointer-events-none">
+                            🖱️ Glisser : Rotation 3D • Molette : Zoom
+                        </div>
+                    </div>
+
+                    <!-- Boutons d'inspection des pièces 3D -->
+                    <div class="mt-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                            <button onclick="inspect3DPart('capteurs')" class="px-2.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 text-xs font-bold transition-all">1. Biocapteurs</button>
+                            <button onclick="inspect3DPart('reservoir')" class="px-2.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 text-xs font-bold transition-all">2. Réservoir</button>
+                            <button onclick="inspect3DPart('flagelle')" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-bold transition-all">3. Flagelle</button>
+                            <button onclick="inspect3DPart('antenne')" class="px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-xs font-bold transition-all">4. Antenne</button>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-lab-950/90 border border-slate-800">
+                            <h4 id="part3d-title" class="text-sm font-bold text-cyan-300">Capsule Biocompatible & Réservoir Central</h4>
+                            <p id="part3d-desc" class="text-xs text-slate-300 mt-1">Structure en titane et polymères biodégradables renfermant l'agent thérapeutique anticancéreux.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Vidéo de Démonstration (video_fonctionnement.mp4 + Fallback intelligent) -->
+                <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white">Traitement ciblé des tumeurs</h3>
+                            <p class="text-xs text-slate-400">Vidéo : <span class="font-mono text-cyan-300">video_fonctionnement.mp4</span></p>
+                        </div>
+                        <button onclick="toggleVideoFallbackMode()" id="toggle-sim-fallback-btn" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-xs text-emerald-300 border border-emerald-400/40 font-semibold">
+                            ⚡ Simulation Live
+                        </button>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden bg-lab-950 border border-slate-800 h-[310px] sm:h-[340px] flex items-center justify-center">
+                        <!-- Vrai lecteur vidéo pointant vers video_fonctionnement.mp4 -->
+                        <video id="demo-video-player" controls playsinline preload="metadata" class="w-full h-full object-cover">
+                            <source src="video_fonctionnement.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture vidéo HTML5.
+                        </video>
+
+                        <!-- Canvas de secours automatique si video_fonctionnement.mp4 n'est pas trouvé en aperçu local -->
+                        <canvas id="tumorFallbackCanvas" class="hidden w-full h-full"></canvas>
+                    </div>
+
+                    <div class="mt-4 p-3.5 rounded-xl bg-lab-950/90 border border-slate-800">
+                        <h4 class="text-sm font-bold text-emerald-400">Mécanisme d'action oncologique</h4>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                            Les nanorobots repèrent les récepteurs spécifiques des cellules tumorales et délivrent la dose thérapeutique au cœur de la tumeur sans endommager les tissus sains.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         ÉTAPE 5 : EXPLORATION APPROFONDIE (4 AUDIOS : 5a, 5b, 5c, 5d + composants.jpg)
+         ========================================================================= -->
+    <section id="exploration" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-cyan-400 font-mono text-xs sm:text-sm uppercase tracking-widest">Étape 5 • Analyse Scientifique Détaillée</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Les 4 Piliers des Nanorobots Médicaux</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">Écoutez chaque capsule audio enregistrée par Marwa Bekkaoui pour explorer chaque aspect technique.</p>
+            </div>
+
+            <!-- 5a. Composants & Anatomie (avec composants.jpg) -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 mb-8 border-l-4 border-l-cyan-400">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">Module 5a • Anatomie</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="playMarwaAudio('audio_5a_composants', this)" data-audio="audio_5a_composants" class="audio-trigger-btn btn-primary-glow px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+                                    <span class="btn-icon">▶</span>
+                                    <span class="btn-label">Audio 5a : Composants</span>
+                                </button>
+                                <div id="wave-audio_5a_composants" class="flex items-end gap-1 h-4">
+                                    <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display text-2xl font-bold text-white">Architecture & Composants d'un Nanorobot</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Chaque nanorobot intègre quatre sous-systèmes miniaturisés fonctionnant en synergie : une <strong>enveloppe biocompatible</strong> (souvent en origami d'ADN ou polymère), des <strong>biocapteurs moléculaires</strong> pour identifier les cellules cibles, un <strong>réservoir interne</strong> de médicaments et un <strong>système de communication/guidage</strong>.
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                            <div class="p-3 rounded-xl bg-lab-950/80 border border-slate-800 text-xs">
+                                <strong class="text-cyan-400 block mb-1">🧬 Biocapteurs chimiques</strong>
+                                Détectent les variations de pH, d'oxygène ou les antigènes tumoraux.
+                            </div>
+                            <div class="p-3 rounded-xl bg-lab-950/80 border border-slate-800 text-xs">
+                                <strong class="text-emerald-400 block mb-1">💊 Charge active scellée</strong>
+                                Protège l'organisme jusqu'à l'ouverture déclenchée sur la cible.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image composants.jpg du dépôt GitHub avec fallback SVG annoté -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl overflow-hidden bg-lab-950 border border-cyan-500/25 p-2">
+                            <img src="composants.jpg" alt="Schéma des composants d'un nanorobot médical"
+                                 onerror="this.style.display='none'; document.getElementById('composants-svg-fallback').classList.remove('hidden');"
+                                 class="w-full h-60 object-cover rounded-xl">
+                            <div id="composants-svg-fallback" class="hidden p-4 text-center">
+                                <svg viewBox="0 0 400 210" class="w-full h-48 mx-auto">
+                                    <rect x="90" y="65" width="200" height="80" rx="40" fill="#0f172a" stroke="#00f0ff" stroke-width="3"/>
+                                    <rect x="115" y="82" width="150" height="46" rx="23" fill="rgba(0,240,255,0.2)"/>
+                                    <path d="M90 95 Q50 75 20 95 M90 115 Q50 135 20 115" stroke="#10b981" stroke-width="3" fill="none"/>
+                                    <path d="M290 85 L340 70 M290 105 L350 105 M290 125 L340 140" stroke="#f43f5e" stroke-width="3"/>
+                                    <text x="20" y="55" fill="#10b981" font-size="11" font-family="monospace">Propulseurs</text>
+                                    <text x="145" y="50" fill="#00f0ff" font-size="11" font-family="monospace">Réservoir Actif</text>
+                                    <text x="295" y="55" fill="#fb7185" font-size="11" font-family="monospace">Capteurs</text>
+                                </svg>
+                                <span class="text-[11px] font-mono text-slate-400">Illustration : composants.jpg</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille des 3 autres modules : 5b Propulsion, 5c Missions, 5d Défis -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- 5b. Propulsion -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-emerald-400">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">Module 5b</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="playMarwaAudio('audio_5b_propulsion', this)" data-audio="audio_5b_propulsion" class="audio-trigger-btn px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5">
+                                    <span class="btn-icon">▶</span>
+                                    <span class="btn-label">Audio 5b</span>
+                                </button>
+                                <div id="wave-audio_5b_propulsion" class="flex items-end gap-1 h-4">
+                                    <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Systèmes de Propulsion</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Comment se déplacer dans le flux sanguin ? Trois technologies dominent :
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-300">
+                            <li class="p-2.5 rounded-xl bg-lab-950/75 border border-slate-800"><strong class="text-emerald-400">🧲 Guidage magnétique :</strong> Pilotage externe sans batterie interne via des champs magnétiques.</li>
+                            <li class="p-2.5 rounded-xl bg-lab-950/75 border border-slate-800"><strong class="text-cyan-400">🦠 Flagelles biomimétiques :</strong> Mouvement hélicoïdal inspiré des bactéries.</li>
+                            <li class="p-2.5 rounded-xl bg-lab-950/75 border border-slate-800"><strong class="text-amber-400">⚗️ Réaction catalytique :</strong> Utilisation du glucose sanguin comme biocarburant.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 5c. Missions Médicales -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-cyan-400">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">Module 5c</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="playMarwaAudio('audio_5c_missions', this)" data-audio="audio_5c_missions" class="audio-trigger-btn px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 text-xs font-bold flex items-center gap-1.5">
+                                    <span class="btn-icon">▶</span>
+                                    <span class="btn-label">Audio 5c</span>
+                                </button>
+                                <div id="wave-audio_5c_missions" class="flex items-end gap-1 h-4">
+                                    <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Missions Médicales Clés</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Les applications cliniques révolutionnent plusieurs spécialités :
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-300">
+                            <li class="p-2.5 rounded-xl bg-lab-950/75 border border-slate-800"><strong class="text-rose-400">🎯 Oncologie ciblée :</strong> Destruction sélective des tumeurs sans chimiothérapie lourde.</li>
+                            <li class="p-2.5 rounded-xl bg-lab-950/75 border border-slate-800"><strong class="text-cyan-400">🫀 Cardiologie :</strong> Nettoyage des plaques d'athérome et prévention des caillots.</li>
+                            <li class="p-2.5 rounded-xl bg-lab-950/75 border border-slate-800"><strong class="text-emerald-400">🩸 Diabétologie :</strong> Libération autonome d'insuline selon la glycémie.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 5d. Défis & Limites -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border-t-4 border-t-rose-400">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 font-mono text-xs font-bold">Module 5d</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="playMarwaAudio('audio_5d_defis', this)" data-audio="audio_5d_defis" class="audio-trigger-btn px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 text-xs font-bold flex items-center gap-1.5">
+                                    <span class="btn-icon">▶</span>
+                                    <span class="btn-label">Audio 5d</span>
+                                </button>
+                                <div id="wave-audio_5d_defis" class="flex items-end gap-1 h-4">
+                                    <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Défis & Limites Actuelles</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Avant une utilisation quotidienne à l'hôpital, la recherche doit surmonter :
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-300">
+                            <li class="p-2.5 rounded-xl bg-lab-950/75 border border-slate-800"><strong class="text-rose-400">🛡️ Réponse immunitaire :</strong> Éviter que les globules blancs ne neutralisent le robot.</li>
+                            <li class="p-2.5 rounded-xl bg-lab-950/75 border border-slate-800"><strong class="text-amber-400">♻️ Biodégradabilité :</strong> Garantir une élimination naturelle sans toxicité.</li>
+                            <li class="p-2.5 rounded-xl bg-lab-950/75 border border-slate-800"><strong class="text-cyan-400">⚖️ Bioéthique & Coût :</strong> Encadrement médical strict et accès équitable.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         ÉTAPE 6 : JEU INTERACTIF FLUIDE & RAPIDE (audio_6_jeu.mp3.m4a)
+         ========================================================================= -->
+    <section id="jeu-interactif" class="py-16 sm:py-24 bg-gradient-to-b from-lab-900/70 to-lab-950 border-y border-emerald-500/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-emerald-400 font-mono text-xs sm:text-sm uppercase tracking-widest">Étape 6 • Mise en Pratique Ludique</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Mission Nano-Chirurgien</h2>
+                    <p class="text-slate-300 text-sm mt-1">
+                        Détruisez les <span class="text-rose-400 font-semibold">cellules tumorales</span>, collectez les <span class="text-emerald-400 font-semibold">capsules d'énergie</span> et évitez d'endommager les <span class="text-sky-400 font-semibold">globules rouges sains</span> !
+                    </p>
+                </div>
+
+                <!-- Audio 6 du jeu -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="playMarwaAudio('audio_6_jeu', this)" data-audio="audio_6_jeu" class="audio-trigger-btn px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-2">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-label">Consignes du jeu (Audio 6)</span>
+                    </button>
+                    <div id="wave-audio_6_jeu" class="flex items-end gap-1 h-4">
+                        <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barre d'état du jeu (à l'extérieur du Canvas) -->
+            <div class="glass-panel rounded-2xl p-3 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-5">
                     <div>
-                        <span class="text-[11px] uppercase text-slate-400 block">Score</span>
-                        <span id="game-score" class="font-mono text-xl font-bold text-cyan-400">0</span>
+                        <span class="text-[10px] uppercase text-slate-400 block">Score</span>
+                        <span id="hud-score" class="font-mono text-xl font-bold text-cyan-400">0</span>
                     </div>
                     <div>
-                        <span class="text-[11px] uppercase text-slate-400 block">Niveau</span>
-                        <span id="game-level" class="font-mono text-xl font-bold text-emerald-400">1</span>
+                        <span class="text-[10px] uppercase text-slate-400 block">Niveau</span>
+                        <span id="hud-level" class="font-mono text-xl font-bold text-emerald-400">1</span>
                     </div>
                     <div>
-                        <span class="text-[11px] uppercase text-slate-400 block">Intégrité</span>
+                        <span class="text-[10px] uppercase text-slate-400 block">Intégrité</span>
                         <div class="w-28 sm:w-36 h-3 bg-slate-800 rounded-full overflow-hidden mt-1 border border-slate-700">
-                            <div id="game-health-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-200" style="width: 100%;"></div>
+                            <div id="hud-health" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-150" style="width: 100%;"></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <button onclick="toggleGameMute()" id="game-mute-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700">
-                        🔊 Son : ON
+                    <button onclick="toggleSfx()" id="sfx-toggle-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700">
+                        🔊 Effets : ON
                     </button>
-                    <button onclick="startGame()" id="game-top-start-btn" class="btn-cyber px-4 py-2 rounded-xl text-xs sm:text-sm">
+                    <button onclick="launchNanoGame()" class="btn-primary-glow px-4 py-2 rounded-xl text-xs sm:text-sm">
                         ▶ Démarrer / Rejouer
                     </button>
                 </div>
             </div>
 
-            <!-- Responsive Game Canvas Container -->
-            <div class="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-2xl shadow-cyan-500/10 bg-navy-950 h-[380px] sm:h-[440px]">
-                <canvas id="gameCanvas" class="w-full h-full cursor-crosshair"></canvas>
+            <!-- Zone Canvas du Jeu -->
+            <div class="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 bg-lab-950 h-[390px] sm:h-[450px] shadow-2xl">
+                <canvas id="nanoGameCanvas" class="w-full h-full cursor-crosshair"></canvas>
 
-                <!-- Start / Game Over Overlay inside Canvas -->
-                <div id="game-overlay" class="absolute inset-0 bg-navy-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-10">
-                    <div id="overlay-badge" class="w-16 h-16 rounded-2xl bg-cyan-500/20 border border-cyan-400 flex items-center justify-center text-3xl mb-4 animate-bounce">
+                <!-- Écran d'accueil / Fin de partie du jeu -->
+                <div id="game-start-screen" class="absolute inset-0 bg-lab-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-10">
+                    <div id="game-screen-icon" class="w-16 h-16 rounded-2xl bg-cyan-500/20 border border-cyan-400 flex items-center justify-center text-3xl mb-4 animate-bounce">
                         🚀
                     </div>
-                    <h3 id="overlay-title" class="font-display text-2xl sm:text-3xl font-bold text-white">Prêt pour l'injection ?</h3>
-                    <p id="overlay-subtitle" class="text-slate-300 text-sm sm:text-base max-w-md mt-2">
-                        <strong>Souris / Tactile :</strong> Déplacez le doigt ou la souris pour piloter et cliquez/touchez pour tirer.<br>
-                        <strong>Clavier :</strong> Flèches ou <span class="font-mono text-cyan-300">ZQSD / WASD</span> + <span class="font-mono text-cyan-300">Espace</span> pour tirer.
+                    <h3 id="game-screen-title" class="font-display text-2xl sm:text-3xl font-bold text-white">Prêt pour l'intervention ?</h3>
+                    <p id="game-screen-desc" class="text-slate-300 text-sm sm:text-base max-w-md mt-2 leading-relaxed">
+                        <strong>Souris ou Tactile :</strong> Déplacez votre nanorobot directement avec le curseur ou le doigt et cliquez pour tirer.<br>
+                        <strong>Clavier :</strong> Flèches ou <span class="font-mono text-cyan-300">ZQSD / WASD</span> + <span class="font-mono text-cyan-300">Espace</span>.
                     </p>
-                    <button onclick="startGame()" class="btn-cyber mt-6 px-8 py-3.5 rounded-2xl text-base flex items-center gap-2">
+                    <button onclick="launchNanoGame()" class="btn-primary-glow mt-6 px-8 py-3.5 rounded-2xl text-base flex items-center gap-2">
                         <span>⚡ Lancer la Mission</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Touch / Mobile Action Controls -->
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 px-1">
-                <span>💡 Astuce : Collectez les sphères bleues lumineuses (<span class="text-cyan-400">+Énergie</span>) pour réparer le nanorobot.</span>
-                <button onmousedown="firePlayerPulse()" ontouchstart="firePlayerPulse()" class="sm:hidden px-5 py-3 rounded-xl bg-rose-500 text-white font-bold shadow-lg active:scale-95">
-                    🎯 Tirer Capsule
+            <!-- Contrôle tactile supplémentaire pour mobile -->
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-400">
+                <span>💡 Astuce : Touchez l'écran pour tirer des impulsions thérapeutiques ciblées.</span>
+                <button onmousedown="shootNanoPulse()" ontouchstart="shootNanoPulse()" class="sm:hidden px-4 py-2.5 rounded-xl bg-rose-500 text-white font-bold shadow-lg">
+                    🎯 Tirer
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 5: QUIZ INTERACTIF D'ÉVALUATION -->
-    <section id="quiz" class="py-16 sm:py-24">
+    <!-- =========================================================================
+         ÉTAPE 7 : QUIZ FINAL DE VALIDATION
+         ========================================================================= -->
+    <section id="bilan-quiz" class="py-16 sm:py-24">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
-                <span class="text-cyan-400 font-mono text-xs sm:text-sm uppercase tracking-widest">04. Évaluation des Connaissances</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Testez vos Connaissances</h2>
-                <p class="text-slate-400 text-sm mt-2">5 questions rapides pour valider votre maîtrise du sujet présenté par Marwa.</p>
+                <span class="text-cyan-400 font-mono text-xs sm:text-sm uppercase tracking-widest">Étape 7 • Bilan des Acquis</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Quiz Récapitulatif</h2>
+                <p class="text-slate-400 text-sm mt-1">Vérifiez les notions essentielles présentées par Marwa Bekkaoui.</p>
             </div>
 
-            <div id="quiz-container" class="glass-card rounded-3xl p-6 sm:p-8">
+            <div id="quiz-box" class="glass-panel rounded-3xl p-6 sm:p-8">
                 <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4">
-                    <span id="quiz-progress">Question 1 / 5</span>
-                    <span id="quiz-score-badge" class="text-emerald-400 font-bold">Score : 0</span>
+                    <span id="q-step">Question 1 / 4</span>
+                    <span id="q-points" class="text-emerald-400 font-bold">Score : 0</span>
                 </div>
-
-                <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-white mb-6">
-                    Chargement de la question...
-                </h3>
-
-                <div id="quiz-options" class="space-y-3">
-                    <!-- Options injected via JS -->
-                </div>
-
-                <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm"></div>
-
+                <h3 id="q-text" class="text-lg sm:text-xl font-bold text-white mb-5">Chargement...</h3>
+                <div id="q-choices" class="space-y-3"></div>
+                <div id="q-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm"></div>
                 <div class="mt-6 flex justify-end">
-                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden btn-cyber px-6 py-2.5 rounded-xl text-sm">
+                    <button id="q-next" onclick="advanceQuiz()" class="hidden btn-primary-glow px-6 py-2.5 rounded-xl text-sm">
                         Question suivante →
                     </button>
                 </div>
@@ -626,767 +766,665 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-slate-800/80 bg-navy-950 py-10 text-center">
-        <div class="max-w-7xl mx-auto px-4 space-y-2">
-            <p class="font-display font-bold text-white text-base">
-                Les Nanorobots Médicaux — Projet Académique
+    <!-- PIED DE PAGE ACADÉMIQUE -->
+    <footer class="border-t border-slate-800/80 bg-lab-950 py-10 text-center">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p class="font-display font-bold text-white text-lg">
+                Les Nanorobots Médicaux — Projet Interactif
             </p>
             <p class="text-sm text-cyan-400 font-medium">
-                Présenté par : <span class="text-white font-bold">Marwa</span> • Encadré par : <span class="text-emerald-400 font-bold">Prof. BENSAID</span>
+                Réalisé par <span class="text-white font-bold">Marwa Bekkaoui</span> • Présenté à <span class="text-emerald-400 font-bold">Madame BENSAID</span>
             </p>
             <p class="text-xs text-slate-500 pt-2">
-                Application interactive autonome optimisée pour GitHub Pages • HTML5 Canvas & Web Audio API
+                Conçu pour GitHub Pages • Intégration des fichiers audio (.mp3.m4a), vidéo (.mp4) et modèle 3D interactif
             </p>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT ENGINE (Simulations, Game, Audio, Quiz, UI) -->
+    <!-- =========================================================================
+         LOGIQUE JAVASCRIPT (Audio Marwa, 3D Three.js, Vidéo/Fallback, Jeu, Quiz)
+         ========================================================================= -->
     <script>
-        /* =====================================================================
-           1. UTILITIES & TOAST NOTIFICATIONS
-           ===================================================================== */
-        function showToast(msg, icon = '🔬') {
-            const box = document.getElementById('toast-box');
-            document.getElementById('toast-message').textContent = msg;
+        /* ---------------------------------------------------------------------
+           1. NOTIFICATIONS TOAST
+           --------------------------------------------------------------------- */
+        function notifyUser(msg, icon = '🎙️') {
+            const el = document.getElementById('toast-notification');
+            document.getElementById('toast-text').textContent = msg;
             document.getElementById('toast-icon').textContent = icon;
-            box.classList.remove('translate-y-24', 'opacity-0');
+            el.classList.remove('translate-y-24', 'opacity-0');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => {
-                box.classList.add('translate-y-24', 'opacity-0');
-            }, 3200);
+                el.classList.add('translate-y-24', 'opacity-0');
+            }, 3400);
         }
 
-        /* =====================================================================
-           2. FRENCH TEXT-TO-SPEECH NARRATION (Native Web Speech API)
-           ===================================================================== */
-        let isSpeaking = false;
-        const speechTexts = {
-            intro: "Bienvenue dans la présentation sur les nanorobots médicaux, réalisée par Marwa sous l'encadrement du Professeur BENSAID. Les nanorobots sont des machines microscopiques mesurant entre un et cent nanomètres, capables de naviguer dans le sang pour diagnostiquer et traiter les maladies avec une précision cellulaire inégalée.",
-            tumor: "Simulation du traitement ciblé des tumeurs. Les nanorobots reconnaissent les marqueurs spécifiques des cellules cancéreuses et libèrent le médicament uniquement sur la cible, préservant totalement les cellules saines environnantes.",
-            artery: "Simulation de désobstruction artérielle. Les micro-robots fragmentent délicatement les plaques de cholestérol accumulées sur la paroi vasculaire afin de rétablir une circulation sanguine normale.",
-            insulin: "Simulation de régulation intelligente du glucose. En cas d'hyperglycémie, les biocapteurs des nanorobots détectent l'excès de sucre et libèrent automatiquement la dose exacte d'insuline."
-        };
+        /* ---------------------------------------------------------------------
+           2. GESTIONNAIRE DES FICHIERS AUDIO DE MARWA (.mp3.m4a)
+              (Aucun recours à la voix robotique du navigateur !)
+           --------------------------------------------------------------------- */
+        const audioPlayer = document.getElementById('marwa-audio-player');
+        let currentlyPlayingKey = null;
 
-        function toggleVoiceNarration(key = 'intro') {
-            if (!('speechSynthesis' in window)) {
-                showToast("La synthèse vocale n'est pas supportée par ce navigateur.", "⚠️");
+        function resetAllAudioUI() {
+            document.querySelectorAll('.audio-trigger-btn').forEach(btn => {
+                const icon = btn.querySelector('.btn-icon');
+                const label = btn.querySelector('.btn-label');
+                if (icon) icon.textContent = '▶';
+                if (label && btn.dataset.origLabel) {
+                    label.textContent = btn.dataset.origLabel;
+                }
+            });
+            document.querySelectorAll('[id^="wave-"]').forEach(w => w.classList.remove('audio-active'));
+            const stopBtn = document.getElementById('stop-all-audio-btn');
+            stopBtn.classList.add('hidden');
+            stopBtn.classList.remove('inline-flex');
+        }
+
+        function stopMarwaAudio() {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            currentlyPlayingKey = null;
+            resetAllAudioUI();
+        }
+
+        function playMarwaAudio(baseName, btnElement) {
+            // Sauvegarde du libellé d'origine
+            const labelEl = btnElement.querySelector('.btn-label');
+            if (labelEl && !btnElement.dataset.origLabel) {
+                btnElement.dataset.origLabel = labelEl.textContent;
+            }
+
+            // Si l'utilisateur clique sur l'audio déjà en cours -> Pause/Arrêt
+            if (currentlyPlayingKey === baseName && !audioPlayer.paused) {
+                stopMarwaAudio();
                 return;
             }
-            const eq = document.getElementById('voice-eq');
-            const label = document.getElementById('voice-btn-label');
 
-            if (isSpeaking) {
-                window.speechSynthesis.cancel();
-                isSpeaking = false;
-                eq.classList.remove('speaking');
-                label.textContent = "Écouter le résumé";
+            // Arrêter tout audio précédent
+            stopMarwaAudio();
+            currentlyPlayingKey = baseName;
+
+            // Chemin exact correspondant aux fichiers sur GitHub : audio_X.mp3.m4a
+            const primarySrc = `${baseName}.mp3.m4a`;
+            const fallbackSrc = `${baseName}.mp3`;
+
+            audioPlayer.src = primarySrc;
+
+            // Mise à jour visuelle immédiate
+            const iconEl = btnElement.querySelector('.btn-icon');
+            if (iconEl) iconEl.textContent = '⏸';
+            if (labelEl) labelEl.textContent = 'Pause audio...';
+
+            const waveEl = document.getElementById(`wave-${baseName}`);
+            if (waveEl) waveEl.classList.add('audio-active');
+
+            const stopBtn = document.getElementById('stop-all-audio-btn');
+            stopBtn.classList.remove('hidden');
+            stopBtn.classList.add('inline-flex');
+
+            // Si .mp3.m4a échoue, tenter .mp3
+            audioPlayer.onerror = () => {
+                if (audioPlayer.src.endsWith('.mp3.m4a')) {
+                    audioPlayer.src = fallbackSrc;
+                    audioPlayer.play().catch(() => {
+                        notifyUser(`Fichier "${primarySrc}" prêt pour GitHub Pages (non trouvé en aperçu isolé).`, "📂");
+                        stopMarwaAudio();
+                    });
+                } else {
+                    notifyUser(`Fichier "${primarySrc}" prêt pour GitHub Pages (placez-le à côté de index.html).`, "📂");
+                    stopMarwaAudio();
+                }
+            };
+
+            audioPlayer.onended = () => {
+                stopMarwaAudio();
+            };
+
+            audioPlayer.play().catch(() => {
+                // Géré par onerror si le fichier n'est pas présent localement
+            });
+        }
+
+        /* ---------------------------------------------------------------------
+           3. INTERACTIONS HYPOTHÈSES & ÉCHELLE
+           --------------------------------------------------------------------- */
+        function toggleHypothesis(card) {
+            setTimeout(() => {
+                const cb = card.querySelector('input[type="checkbox"]');
+                if (cb.checked) {
+                    card.classList.add('border-cyan-400', 'bg-cyan-500/10');
+                } else {
+                    card.classList.remove('border-cyan-400', 'bg-cyan-500/10');
+                }
+            }, 10);
+        }
+
+        function revealSubject() {
+            const checkedCount = document.querySelectorAll('#hypothesis-cards input[type="checkbox"]:checked').length;
+            if (checkedCount === 0) {
+                notifyUser("Cochez au moins une hypothèse avant de révéler la réponse !", "💡");
                 return;
             }
-
-            const utterance = new SpeechSynthesisUtterance(speechTexts[key] || speechTexts.intro);
-            utterance.lang = 'fr-FR';
-            utterance.rate = 1.02;
-            utterance.pitch = 1.05;
-
-            utterance.onstart = () => {
-                isSpeaking = true;
-                eq.classList.add('speaking');
-                label.textContent = "Arrêter la voix";
-            };
-            utterance.onend = utterance.onerror = () => {
-                isSpeaking = false;
-                eq.classList.remove('speaking');
-                label.textContent = "Écouter le résumé";
-            };
-
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utterance);
+            const banner = document.getElementById('revelation-banner');
+            banner.classList.remove('hidden');
+            document.getElementById('revelation').scrollIntoView({ behavior: 'smooth' });
+            notifyUser("Hypothèses validées ! Découvrez les nanorobots médicaux.", "✨");
         }
 
-        function narrateCurrentSim() {
-            if (isSpeaking) {
-                window.speechSynthesis.cancel();
-                isSpeaking = false;
-            }
-            toggleVoiceNarration(currentSimScenario);
-        }
-
-        /* =====================================================================
-           3. INTERACTIVE ANATOMY & SCALE SLIDER
-           ===================================================================== */
-        const partsData = {
-            capteurs: {
-                title: "4. Biocapteurs Moléculaires de Reconnaissance",
-                color: "text-rose-400",
-                desc: "Équipés d'anticorps ou de brins d'ADN synthétiques, ils analysent l'environnement chimique et identifient la signature unique des cellules cancéreuses ou infectées."
-            },
-            reservoir: {
-                title: "2. Réservoir de Médicaments Intelligents",
-                color: "text-cyan-300",
-                desc: "Contient des molécules thérapeutiques (chimiothérapie, insuline ou gènes). Il reste hermétiquement fermé pendant le trajet sanguin et ne s'ouvre qu'au contact exact de la cible."
-            },
-            propulsion: {
-                title: "1. Système de Propulsion Flagellé / Magnétique",
-                color: "text-emerald-400",
-                desc: "Inspiré des bactéries naturelles, ce moteur nanométrique permet au robot de nager à contre-courant dans les vaisseaux sanguins ou d'être guidé par un champ magnétique externe."
-            },
-            telemetrie: {
-                title: "3. Antenne de Télémétrie & Diagnostic",
-                color: "text-amber-400",
-                desc: "Transmet en temps réel aux médecins les données physiologiques recueillies (pH, température, présence de tumeurs) par signaux acoustiques ou électromagnétiques."
-            }
-        };
-
-        function selectPart(partKey) {
-            const info = partsData[partKey];
-            if (!info) return;
-            const titleEl = document.getElementById('part-title');
-            titleEl.textContent = info.title;
-            titleEl.className = `font-bold text-sm sm:text-base ${info.color}`;
-            document.getElementById('part-desc').textContent = info.desc;
-        }
-
-        const scaleSteps = [
-            { size: "2 nm", name: "Double hélice d'ADN", icon: "🧬", boxSize: "w-14 h-14 text-2xl", detail: "L'échelle fondamentale du vivant. Les nanorobots ADN (origami d'ADN) sont assemblés à cette taille." },
-            { size: "100 nm", name: "Nanorobot Médical", icon: "🤖", boxSize: "w-20 h-20 text-3xl", detail: "1 000 fois plus petit que l'épaisseur d'un cheveu humain ! Peut circuler librement dans les plus fins capillaires." },
-            { size: "1 µm (1 000 nm)", name: "Bactérie (E. coli)", icon: "🦠", boxSize: "w-24 h-24 text-4xl", detail: "10 fois plus grande qu'un nanorobot médical standard." },
-            { size: "7 µm (7 000 nm)", name: "Globule Rouge humain", icon: "🩸", boxSize: "w-28 h-28 text-5xl", detail: "70 fois plus large qu'un nanorobot : les nanorobots naviguent aisément à côté des globules rouges." },
-            { size: "1 mm (1 000 000 nm)", name: "Tête d'épingle", icon: "📍", boxSize: "w-32 h-32 text-6xl", detail: "Visible à l'œil nu — soit 10 000 fois plus grand qu'un nanorobot médical !" }
+        const scaleData = [
+            { val: "2 nm", title: "Molécule d'ADN", icon: "🧬", desc: "L'échelle des briques du vivant, utilisée pour assembler des nanorobots par origami d'ADN." },
+            { val: "100 nm", title: "Nanorobot Médical", icon: "🤖", desc: "70 fois plus petit qu'un globule rouge, il navigue sans effort dans les capillaires sanguins." },
+            { val: "1 µm (1 000 nm)", title: "Bactérie", icon: "🦠", desc: "10 fois plus grande qu'un nanorobot médical." },
+            { val: "7 µm (7 000 nm)", title: "Globule Rouge", icon: "🩸", desc: "Transporte l'oxygène dans le sang aux côtés des nanorobots." },
+            { val: "80 µm (80 000 nm)", title: "Cheveu Humain", icon: "💇", desc: "800 fois plus épais qu'un nanorobot médical !" }
         ];
 
-        function updateScale(idx) {
-            const item = scaleSteps[idx];
-            document.getElementById('scale-size').textContent = item.size;
-            document.getElementById('scale-name').textContent = item.name;
-            document.getElementById('scale-detail').textContent = item.detail;
-            const visual = document.getElementById('scale-visual');
-            visual.textContent = item.icon;
-            visual.className = `${item.boxSize} rounded-full bg-cyan-500/20 border-2 border-cyan-400 flex items-center justify-center shadow-lg shadow-cyan-500/20 transition-all duration-300`;
+        function changeScaleSlider(idx) {
+            const d = scaleData[idx];
+            document.getElementById('scale-val').textContent = d.val;
+            document.getElementById('scale-title').textContent = d.title;
+            document.getElementById('scale-desc').textContent = d.desc;
+            document.getElementById('scale-icon-box').textContent = d.icon;
         }
 
-        /* =====================================================================
-           4. HERO AMBIENT CANVAS ANIMATION
-           ===================================================================== */
-        function initHeroCanvas() {
-            const canvas = document.getElementById('heroCanvas');
-            const ctx = canvas.getContext('2d');
-            let width, height;
+        /* ---------------------------------------------------------------------
+           4. MODÈLE 3D INTERACTIF (THREE.JS) + VIDÉO & FALLBACK
+           --------------------------------------------------------------------- */
+        let nanobotGroup, camera3D, renderer3D, scene3D;
+        let isDragging3D = false;
+        let prevMouse3D = { x: 0, y: 0 };
 
-            function resize() {
-                const rect = canvas.parentElement.getBoundingClientRect();
-                width = canvas.width = rect.width;
-                height = canvas.height = rect.height;
+        const part3DDescriptions = {
+            capteurs: {
+                title: "1. Biocapteurs Moléculaires de Surface",
+                color: "text-rose-400",
+                desc: "Antennes chimiques équipées d'anticorps qui reconnaissent les marqueurs spécifiques des cellules cancéreuses."
+            },
+            reservoir: {
+                title: "2. Réservoir Central Biocompatible",
+                color: "text-cyan-300",
+                desc: "Capsule hermétique contenant l'agent thérapeutique (chimiothérapie ciblée ou insuline) libéré uniquement sur la cible."
+            },
+            flagelle: {
+                title: "3. Propulseur Hélicoïdal / Flagelle",
+                color: "text-emerald-400",
+                desc: "Permet au nanorobot de se déplacer avec précision dans le flux sanguin sous guidage magnétique."
+            },
+            antenne: {
+                title: "4. Émetteur de Télémétrie Acoustique",
+                color: "text-amber-400",
+                desc: "Envoie des signaux de localisation et de diagnostic en temps réel à l'équipe médicale."
             }
-            resize();
-            window.addEventListener('resize', resize);
+        };
 
-            const cells = Array.from({ length: 14 }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: 14 + Math.random() * 12,
-                vx: 0.6 + Math.random() * 1.1,
-                vy: (Math.random() - 0.5) * 0.4,
-                wobble: Math.random() * Math.PI * 2
-            }));
+        function inspect3DPart(key) {
+            const info = part3DDescriptions[key];
+            if (!info) return;
+            const titleEl = document.getElementById('part3d-title');
+            titleEl.textContent = info.title;
+            titleEl.className = `text-sm font-bold ${info.color}`;
+            document.getElementById('part3d-desc').textContent = info.desc;
+        }
 
-            const bots = Array.from({ length: 5 }, (_, i) => ({
-                x: (width / 5) * i,
-                y: 60 + Math.random() * (height - 120),
-                vx: 1.4 + Math.random() * 0.8,
-                phase: i * 1.3
-            }));
+        function reset3DCamera() {
+            if (nanobotGroup) {
+                nanobotGroup.rotation.set(0.25, -0.4, 0);
+            }
+            if (camera3D) {
+                camera3D.position.z = 5.2;
+            }
+        }
+
+        function init3DNanobot() {
+            const container = document.getElementById('threejs-container');
+            if (!container || typeof THREE === 'undefined') return;
+
+            scene3D = new THREE.Scene();
+            const width = container.clientWidth || 450;
+            const height = container.clientHeight || 330;
+
+            camera3D = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+            camera3D.position.z = 5.2;
+
+            renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer3D.setSize(width, height);
+            renderer3D.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer3D.domElement);
+
+            // Éclairage studio biomédical
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+            scene3D.add(ambientLight);
+
+            const cyanLight = new THREE.PointLight(0x00f0ff, 2.2, 20);
+            cyanLight.position.set(4, 4, 5);
+            scene3D.add(cyanLight);
+
+            const emeraldLight = new THREE.PointLight(0x10b981, 1.6, 20);
+            emeraldLight.position.set(-4, -3, 3);
+            scene3D.add(emeraldLight);
+
+            nanobotGroup = new THREE.Group();
+
+            // Corps principal (Capsule)
+            const bodyGeo = new THREE.CylinderGeometry(0.68, 0.68, 1.8, 32);
+            bodyGeo.rotateZ(Math.PI / 2);
+            const bodyMat = new THREE.MeshStandardMaterial({
+                color: 0x0ea5e9,
+                metalness: 0.55,
+                roughness: 0.2,
+                transparent: true,
+                opacity: 0.88
+            });
+            const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+            nanobotGroup.add(bodyMesh);
+
+            // Dômes d'extrémité
+            const capGeo = new THREE.SphereGeometry(0.68, 32, 24);
+            const capMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.7, roughness: 0.15 });
+            const frontCap = new THREE.Mesh(capGeo, capMat);
+            frontCap.position.x = 0.9;
+            nanobotGroup.add(frontCap);
+
+            const backCap = new THREE.Mesh(capGeo, capMat);
+            backCap.position.x = -0.9;
+            nanobotGroup.add(backCap);
+
+            // Noyau lumineux interne (Réservoir médicament)
+            const coreGeo = new THREE.CylinderGeometry(0.38, 0.38, 1.5, 24);
+            coreGeo.rotateZ(Math.PI / 2);
+            const coreMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
+            nanobotGroup.add(new THREE.Mesh(coreGeo, coreMat));
+
+            // Anneaux structurels
+            const ringGeo = new THREE.TorusGeometry(0.72, 0.05, 16, 48);
+            ringGeo.rotateY(Math.PI / 2);
+            const ringMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 });
+            [-0.45, 0.45].forEach(xPos => {
+                const ring = new THREE.Mesh(ringGeo, ringMat);
+                ring.position.x = xPos;
+                nanobotGroup.add(ring);
+            });
+
+            // Biocapteurs avant (tiges rouges)
+            const sensorMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x881337 });
+            for (let i = 0; i < 4; i++) {
+                const angle = (i * Math.PI) / 2;
+                const sGroup = new THREE.Group();
+                const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 12), sensorMat);
+                stalk.rotation.z = -Math.PI / 2;
+                stalk.position.x = 1.65;
+                const tip = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), sensorMat);
+                tip.position.x = 1.92;
+                sGroup.add(stalk, tip);
+                sGroup.position.y = Math.cos(angle) * 0.32;
+                sGroup.position.z = Math.sin(angle) * 0.32;
+                nanobotGroup.add(sGroup);
+            }
+
+            // Flagelles arrière (propulsion émeraude)
+            const tailMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x064e3b });
+            [-0.22, 0.22].forEach(yOff => {
+                const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.015, 1.3, 12), tailMat);
+                tail.rotation.z = Math.PI / 2;
+                tail.position.set(-2.0, yOff, 0);
+                nanobotGroup.add(tail);
+            });
+
+            // Antenne télémétrie supérieure
+            const antMast = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.55, 12), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+            antMast.position.set(0, 0.92, 0);
+            const antTip = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+            antTip.position.set(0, 1.22, 0);
+            nanobotGroup.add(antMast, antTip);
+
+            nanobotGroup.rotation.set(0.25, -0.4, 0);
+            scene3D.add(nanobotGroup);
+
+            // Contrôles souris & tactile pour rotation 3D
+            const dom = renderer3D.domElement;
+            dom.addEventListener('mousedown', e => {
+                isDragging3D = true;
+                prevMouse3D = { x: e.clientX, y: e.clientY };
+            });
+            window.addEventListener('mouseup', () => isDragging3D = false);
+            window.addEventListener('mousemove', e => {
+                if (!isDragging3D) return;
+                nanobotGroup.rotation.y += (e.clientX - prevMouse3D.x) * 0.01;
+                nanobotGroup.rotation.x += (e.clientY - prevMouse3D.y) * 0.01;
+                prevMouse3D = { x: e.clientX, y: e.clientY };
+            });
+
+            dom.addEventListener('touchstart', e => {
+                isDragging3D = true;
+                prevMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, { passive: true });
+            dom.addEventListener('touchend', () => isDragging3D = false);
+            dom.addEventListener('touchmove', e => {
+                if (!isDragging3D) return;
+                nanobotGroup.rotation.y += (e.touches[0].clientX - prevMouse3D.x) * 0.012;
+                nanobotGroup.rotation.x += (e.touches[0].clientY - prevMouse3D.y) * 0.012;
+                prevMouse3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, { passive: true });
+
+            dom.addEventListener('wheel', e => {
+                e.preventDefault();
+                camera3D.position.z = Math.max(3.2, Math.min(8.0, camera3D.position.z + e.deltaY * 0.004));
+            }, { passive: false });
+
+            window.addEventListener('resize', () => {
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                if (w && h) {
+                    camera3D.aspect = w / h;
+                    camera3D.updateProjectionMatrix();
+                    renderer3D.setSize(w, h);
+                }
+            });
+
+            function animate3D() {
+                requestAnimationFrame(animate3D);
+                if (!isDragging3D && nanobotGroup) {
+                    nanobotGroup.rotation.y += 0.006;
+                }
+                renderer3D.render(scene3D, camera3D);
+            }
+            animate3D();
+        }
+
+        // Gestion intelligente de video_fonctionnement.mp4 + simulation de secours
+        let fallbackSimActive = false;
+
+        function toggleVideoFallbackMode() {
+            const videoEl = document.getElementById('demo-video-player');
+            const canvasEl = document.getElementById('tumorFallbackCanvas');
+            const btn = document.getElementById('toggle-sim-fallback-btn');
+
+            fallbackSimActive = !fallbackSimActive;
+            if (fallbackSimActive) {
+                videoEl.classList.add('hidden');
+                canvasEl.classList.remove('hidden');
+                btn.textContent = "🎬 Afficher Vidéo MP4";
+                startTumorFallbackCanvas();
+            } else {
+                canvasEl.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+                btn.textContent = "⚡ Simulation Live";
+            }
+        }
+
+        function setupVideoLoader() {
+            const videoEl = document.getElementById('demo-video-player');
+            const sourceEl = videoEl.querySelector('source');
+            // Si le fichier mp4 n'existe pas dans l'environnement de prévisualisation isolé, activer automatiquement la simulation visuelle
+            sourceEl.addEventListener('error', () => {
+                if (!fallbackSimActive) {
+                    toggleVideoFallbackMode();
+                }
+            });
+        }
+
+        function startTumorFallbackCanvas() {
+            const canvas = document.getElementById('tumorFallbackCanvas');
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width || 450;
+            canvas.height = rect.height || 330;
+
+            let t = 0;
+            const particles = [];
 
             function draw() {
-                ctx.clearRect(0, 0, width, height);
+                if (!fallbackSimActive) return;
+                t += 0.04;
+                const w = canvas.width;
+                const h = canvas.height;
+                ctx.clearRect(0, 0, w, h);
 
-                // Bloodstream gradient background
-                const grad = ctx.createLinearGradient(0, 0, 0, height);
-                grad.addColorStop(0, '#1e0814');
-                grad.addColorStop(0.5, '#090d24');
-                grad.addColorStop(1, '#1e0814');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, width, height);
+                ctx.fillStyle = '#070e24';
+                ctx.fillRect(0, 0, w, h);
 
-                // Vessel walls
-                ctx.strokeStyle = 'rgba(244, 63, 94, 0.35)';
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.moveTo(0, 12); ctx.lineTo(width, 12);
-                ctx.moveTo(0, height - 12); ctx.lineTo(width, height - 12);
-                ctx.stroke();
-
-                // Red blood cells
-                cells.forEach(c => {
-                    c.x += c.vx;
-                    c.wobble += 0.04;
-                    c.y += Math.sin(c.wobble) * 0.35;
-                    if (c.x - c.r > width) c.x = -c.r;
-
-                    ctx.save();
-                    ctx.translate(c.x, c.y);
-                    ctx.fillStyle = 'rgba(225, 29, 72, 0.28)';
-                    ctx.strokeStyle = 'rgba(251, 113, 133, 0.55)';
+                // Cellules saines
+                [[w * 0.25, h * 0.3], [w * 0.3, h * 0.75]].forEach(([cx, cy]) => {
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+                    ctx.strokeStyle = '#38bdf8';
                     ctx.lineWidth = 2;
                     ctx.beginPath();
-                    ctx.ellipse(0, 0, c.r, c.r * 0.65, Math.sin(c.wobble) * 0.2, 0, Math.PI * 2);
+                    ctx.arc(cx, cy + Math.sin(t + cx) * 4, 24, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
-                    ctx.restore();
+                    ctx.fillStyle = '#bae6fd';
+                    ctx.font = '10px Inter';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Cellule saine', cx, cy + 4);
                 });
 
-                // Nanorobots
-                bots.forEach(b => {
-                    b.x += b.vx;
-                    b.phase += 0.08;
-                    const yOff = Math.sin(b.phase) * 14;
-                    if (b.x > width + 30) b.x = -30;
+                // Cellule tumorale cible
+                const tx = w * 0.72;
+                const ty = h * 0.5;
+                ctx.save();
+                ctx.translate(tx, ty);
+                ctx.fillStyle = 'rgba(244, 63, 94, 0.35)';
+                ctx.strokeStyle = '#f43f5e';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let i = 0; i < 20; i++) {
+                    const rad = i % 2 === 0 ? 42 : 34;
+                    const a = (i * Math.PI) / 10 + t * 0.25;
+                    ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#fecdd3';
+                ctx.font = 'bold 11px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText('Tumeur Ciblée', 0, 4);
+                ctx.restore();
+
+                // 3 Nanorobots en orbite qui libèrent le traitement
+                for (let b = 0; b < 3; b++) {
+                    const angle = t * 1.4 + (b * Math.PI * 2) / 3;
+                    const bx = tx + Math.cos(angle) * 76;
+                    const by = ty + Math.sin(angle) * 65;
 
                     ctx.save();
-                    ctx.translate(b.x, b.y + yOff);
-
-                    // Scanner cone
-                    const scanGrad = ctx.createLinearGradient(12, 0, 55, 0);
-                    scanGrad.addColorStop(0, 'rgba(0, 242, 254, 0.35)');
-                    scanGrad.addColorStop(1, 'rgba(0, 242, 254, 0)');
-                    ctx.fillStyle = scanGrad;
+                    ctx.translate(bx, by);
+                    ctx.rotate(Math.atan2(ty - by, tx - bx));
+                    ctx.fillStyle = '#00f0ff';
                     ctx.beginPath();
-                    ctx.moveTo(10, 0);
-                    ctx.lineTo(55, -18);
-                    ctx.lineTo(55, 18);
-                    ctx.closePath();
+                    ctx.roundRect(-12, -6, 24, 12, 6);
                     ctx.fill();
-
-                    // Flagellum tail
-                    ctx.strokeStyle = '#10b981';
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.moveTo(-12, 0);
-                    ctx.quadraticCurveTo(-22, Math.sin(b.phase * 2) * 8, -32, 0);
-                    ctx.stroke();
-
-                    // Body capsule
-                    ctx.fillStyle = '#00f2fe';
-                    ctx.shadowColor = '#00f2fe';
-                    ctx.shadowBlur = 12;
-                    ctx.beginPath();
-                    ctx.roundRect(-12, -7, 24, 14, 7);
-                    ctx.fill();
-
                     ctx.restore();
-                });
+
+                    if (Math.random() < 0.25) {
+                        particles.push({
+                            x: bx, y: by,
+                            vx: (tx - bx) * 0.08,
+                            vy: (ty - by) * 0.08,
+                            life: 22
+                        });
+                    }
+                }
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life--;
+                    ctx.fillStyle = '#10b981';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (p.life <= 0) particles.splice(i, 1);
+                }
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '11px monospace';
+                ctx.textAlign = 'left';
+                ctx.fillText('Simulation interactive : Traitement ciblé des tumeurs', 14, h - 14);
 
                 requestAnimationFrame(draw);
             }
             draw();
         }
 
-        /* =====================================================================
-           5. LIVE CLINICAL SIMULATIONS CANVAS (Replaces the broken video box!)
-           ===================================================================== */
-        let currentSimScenario = 'tumor';
-        let simPlaying = true;
-        let simEntities = [];
-        let simParticles = [];
-        let simPlaque = [];
-        let simTimer = 0;
+        /* ---------------------------------------------------------------------
+           5. JEU INTERACTIF FLUIDE 60FPS ("MISSION NANO-CHIRURGIEN")
+           --------------------------------------------------------------------- */
+        let sfxMuted = false;
+        let webAudio = null;
 
-        const simMetadata = {
-            tumor: {
-                hud: "Protocole : Traitement ciblé des tumeurs",
-                title: "Traitement ciblé des tumeurs (Oncologie de précision)",
-                desc: "Les nanorobots détectent les marqueurs chimiques spécifiques à la surface des cellules cancéreuses et libèrent leur charge thérapeutique uniquement sur la tumeur, évitant ainsi les effets secondaires de la chimiothérapie classique.",
-                legend: `
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> Nanorobot</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Cellule tumorale (cible)</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-400 inline-block"></span> Cellule saine épargnée</span>
-                `
-            },
-            artery: {
-                hud: "Protocole : Désobstruction artérielle",
-                title: "Désobstruction artérielle & Chirurgie vasculaire",
-                desc: "Des essaims de nanorobots chirurgiens se fixent sur les plaques d'athérome (cholestérol) qui bouchent l'artère et les dissolvent progressivement pour prévenir l'infarctus ou l'AVC.",
-                legend: `
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> Nanorobot chirurgien</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Plaque de cholestérol</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Flux sanguin rétabli</span>
-                `
-            },
-            insulin: {
-                hud: "Protocole : Pancréas artificiel nanométrique",
-                title: "Administration intelligente d'insuline (Diabète)",
-                desc: "Les biocapteurs mesurent en continu le taux de glucose dans le sang. Dès qu'un pic de sucre apparaît, les nanorobots libèrent la dose exacte d'insuline pour stabiliser la glycémie.",
-                legend: `
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> Nanorobot capteur</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-300 inline-block"></span> Molécule de glucose</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> Insuline libérée</span>
-                `
-            }
-        };
-
-        function setSimScenario(type) {
-            currentSimScenario = type;
-            document.querySelectorAll('.sim-tab').forEach(btn => {
-                btn.className = "sim-tab px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition-all";
-            });
-            const activeTab = document.getElementById(`tab-${type}`);
-            activeTab.className = "sim-tab px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 bg-cyan-500 text-navy-950 shadow-lg shadow-cyan-500/30 transition-all";
-
-            const meta = simMetadata[type];
-            document.getElementById('sim-hud-title').textContent = meta.hud;
-            document.getElementById('sim-caption-title').textContent = meta.title;
-            document.getElementById('sim-caption-desc').textContent = meta.desc;
-            document.getElementById('sim-legend').firstElementChild.innerHTML = meta.legend;
-
-            resetSim();
-        }
-
-        function toggleSimPlay() {
-            simPlaying = !simPlaying;
-            document.getElementById('sim-play-btn').textContent = simPlaying ? "⏸ Pause" : "▶ Lecture";
-        }
-
-        function resetSim() {
-            const canvas = document.getElementById('simCanvas');
-            const w = canvas.width || 800;
-            const h = canvas.height || 380;
-            simParticles = [];
-            simTimer = 0;
-
-            if (currentSimScenario === 'tumor') {
-                // Healthy cells + 3 tumor cells + 4 nanobots
-                simEntities = [
-                    { kind: 'healthy', x: w * 0.25, y: h * 0.32, r: 24 },
-                    { kind: 'healthy', x: w * 0.45, y: h * 0.72, r: 26 },
-                    { kind: 'healthy', x: w * 0.78, y: h * 0.28, r: 23 },
-                    { kind: 'tumor', x: w * 0.62, y: h * 0.48, r: 34, hp: 100 },
-                    { kind: 'tumor', x: w * 0.80, y: h * 0.64, r: 30, hp: 100 },
-                    { kind: 'bot', x: 60, y: h * 0.3, targetIdx: 3, angle: 0 },
-                    { kind: 'bot', x: 80, y: h * 0.65, targetIdx: 4, angle: 0 },
-                    { kind: 'bot', x: 40, y: h * 0.5, targetIdx: 3, angle: 0 }
-                ];
-            } else if (currentSimScenario === 'artery') {
-                simPlaque = Array.from({ length: 18 }, (_, i) => ({
-                    x: w * 0.35 + (i % 6) * 38,
-                    y: i < 9 ? 48 + (i % 3) * 14 : h - 68 - (i % 3) * 14,
-                    r: 20,
-                    size: 1.0
-                }));
-                simEntities = Array.from({ length: 5 }, (_, i) => ({
-                    kind: 'bot',
-                    x: 50 + i * 35,
-                    y: h * 0.3 + i * 35,
-                    plaqueIdx: i * 3
-                }));
-            } else if (currentSimScenario === 'insulin') {
-                simEntities = [
-                    ...Array.from({ length: 12 }, () => ({
-                        kind: 'glucose',
-                        x: Math.random() * w,
-                        y: 60 + Math.random() * (h - 140),
-                        vx: 1.2 + Math.random(),
-                        active: true
-                    })),
-                    ...Array.from({ length: 4 }, (_, i) => ({
-                        kind: 'bot',
-                        x: w * (0.25 + i * 0.18),
-                        y: h * (i % 2 === 0 ? 0.35 : 0.62),
-                        cooldown: 0
-                    }))
-                ];
-            }
-        }
-
-        function initSimCanvas() {
-            const canvas = document.getElementById('simCanvas');
-            const ctx = canvas.getContext('2d');
-
-            function resize() {
-                const rect = canvas.parentElement.getBoundingClientRect();
-                canvas.width = rect.width;
-                canvas.height = rect.height;
-                resetSim();
-            }
-            resize();
-            window.addEventListener('resize', resize);
-
-            function loop() {
-                const w = canvas.width;
-                const h = canvas.height;
-
-                if (simPlaying) {
-                    simTimer += 0.04;
-                    ctx.clearRect(0, 0, w, h);
-
-                    // Vessel background
-                    const bg = ctx.createLinearGradient(0, 0, 0, h);
-                    bg.addColorStop(0, '#2a0918');
-                    bg.addColorStop(0.5, '#070e24');
-                    bg.addColorStop(1, '#2a0918');
-                    ctx.fillStyle = bg;
-                    ctx.fillRect(0, 0, w, h);
-
-                    // Top & Bottom Endothelial Walls
-                    ctx.fillStyle = 'rgba(244, 63, 94, 0.25)';
-                    ctx.fillRect(0, 0, w, 26);
-                    ctx.fillRect(0, h - 46, w, 46);
-
-                    if (currentSimScenario === 'tumor') {
-                        // Draw healthy & tumor cells
-                        simEntities.forEach((ent) => {
-                            if (ent.kind === 'healthy') {
-                                ctx.save();
-                                ctx.translate(ent.x, ent.y + Math.sin(simTimer + ent.x) * 4);
-                                ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
-                                ctx.strokeStyle = '#38bdf8';
-                                ctx.lineWidth = 2.5;
-                                ctx.beginPath();
-                                ctx.arc(0, 0, ent.r, 0, Math.PI * 2);
-                                ctx.fill();
-                                ctx.stroke();
-                                ctx.fillStyle = '#bae6fd';
-                                ctx.font = '10px Inter';
-                                ctx.textAlign = 'center';
-                                ctx.fillText('Saine', 0, 3);
-                                ctx.restore();
-                            } else if (ent.kind === 'tumor') {
-                                if (ent.hp <= 0) {
-                                    ent.hp = 100; // Respawn smoothly for continuous loop
-                                }
-                                const scale = 0.45 + (ent.hp / 100) * 0.55;
-                                ctx.save();
-                                ctx.translate(ent.x, ent.y);
-                                ctx.scale(scale, scale);
-                                ctx.fillStyle = 'rgba(244, 63, 94, 0.35)';
-                                ctx.strokeStyle = '#f43f5e';
-                                ctx.lineWidth = 3;
-                                ctx.beginPath();
-                                const spikes = 12;
-                                for (let i = 0; i < spikes * 2; i++) {
-                                    const rad = i % 2 === 0 ? ent.r + 6 : ent.r - 4;
-                                    const a = (i * Math.PI) / spikes + simTimer * 0.3;
-                                    ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-                                }
-                                ctx.closePath();
-                                ctx.fill();
-                                ctx.stroke();
-                                ctx.fillStyle = '#fecdd3';
-                                ctx.font = 'bold 10px Inter';
-                                ctx.textAlign = 'center';
-                                ctx.fillText('Tumeur', 0, 4);
-                                ctx.restore();
-                            } else if (ent.kind === 'bot') {
-                                const target = simEntities[ent.targetIdx];
-                                const dx = target.x - ent.x;
-                                const dy = target.y - ent.y;
-                                const dist = Math.hypot(dx, dy);
-                                if (dist > 55) {
-                                    ent.x += (dx / dist) * 2.2;
-                                    ent.y += (dy / dist) * 2.2;
-                                } else {
-                                    // Orbit and release nanoparticles
-                                    ent.x += Math.cos(simTimer * 2 + ent.targetIdx) * 1.4;
-                                    ent.y += Math.sin(simTimer * 2 + ent.targetIdx) * 1.4;
-                                    if (Math.random() < 0.25) {
-                                        simParticles.push({
-                                            x: ent.x, y: ent.y,
-                                            vx: (target.x - ent.x) * 0.08,
-                                            vy: (target.y - ent.y) * 0.08,
-                                            color: '#10b981', life: 25
-                                        });
-                                        target.hp = Math.max(0, target.hp - 0.8);
-                                    }
-                                }
-                                drawSimNanobot(ctx, ent.x, ent.y, Math.atan2(dy, dx));
-                            }
-                        });
-                    } else if (currentSimScenario === 'artery') {
-                        // Draw cholesterol plaque
-                        let remaining = 0;
-                        simPlaque.forEach(p => {
-                            if (p.size > 0.15) {
-                                remaining++;
-                                ctx.fillStyle = 'rgba(251, 191, 36, 0.75)';
-                                ctx.beginPath();
-                                ctx.arc(p.x, p.y, p.r * p.size, 0, Math.PI * 2);
-                                ctx.fill();
-                            }
-                        });
-                        if (remaining === 0) {
-                            simPlaque.forEach(p => p.size = 1.0);
-                        }
-                        // Bots breaking plaque
-                        simEntities.forEach((bot, idx) => {
-                            let target = simPlaque.find(p => p.size > 0.15);
-                            if (target) {
-                                const dx = target.x - bot.x;
-                                const dy = target.y - bot.y;
-                                const d = Math.hypot(dx, dy);
-                                if (d > 24) {
-                                    bot.x += (dx / d) * 2.5;
-                                    bot.y += (dy / d) * 2.5;
-                                } else {
-                                    target.size -= 0.012;
-                                    if (Math.random() < 0.3) {
-                                        simParticles.push({
-                                            x: target.x, y: target.y,
-                                            vx: (Math.random() - 0.5) * 3,
-                                            vy: (Math.random() - 0.5) * 3,
-                                            color: '#fbbf24', life: 20
-                                        });
-                                    }
-                                }
-                                drawSimNanobot(ctx, bot.x, bot.y, Math.atan2(dy, dx));
-                            }
-                        });
-                    } else if (currentSimScenario === 'insulin') {
-                        // Glucose molecules & smart insulin release
-                        simEntities.forEach(ent => {
-                            if (ent.kind === 'glucose') {
-                                ent.x += ent.vx;
-                                if (ent.x > w + 15) {
-                                    ent.x = -15;
-                                    ent.active = true;
-                                }
-                                if (ent.active) {
-                                    ctx.fillStyle = '#fde047';
-                                    ctx.beginPath();
-                                    ctx.moveTo(ent.x, ent.y - 7);
-                                    ctx.lineTo(ent.x + 7, ent.y);
-                                    ctx.lineTo(ent.x, ent.y + 7);
-                                    ctx.lineTo(ent.x - 7, ent.y);
-                                    ctx.closePath();
-                                    ctx.fill();
-                                }
-                            } else if (ent.kind === 'bot') {
-                                ent.y += Math.sin(simTimer + ent.x) * 0.6;
-                                drawSimNanobot(ctx, ent.x, ent.y, 0);
-                                // Check nearby glucose
-                                simEntities.forEach(g => {
-                                    if (g.kind === 'glucose' && g.active && Math.hypot(g.x - ent.x, g.y - ent.y) < 55) {
-                                        g.active = false;
-                                        for (let k = 0; k < 4; k++) {
-                                            simParticles.push({
-                                                x: ent.x, y: ent.y,
-                                                vx: (Math.random() - 0.5) * 3.5,
-                                                vy: (Math.random() - 0.5) * 3.5,
-                                                color: '#10b981', life: 30
-                                            });
-                                        }
-                                    }
-                                });
-                            }
-                        });
-                    }
-
-                    // Render active particles
-                    for (let i = simParticles.length - 1; i >= 0; i--) {
-                        const pt = simParticles[i];
-                        pt.x += pt.vx;
-                        pt.y += pt.vy;
-                        pt.life--;
-                        ctx.fillStyle = pt.color;
-                        ctx.beginPath();
-                        ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
-                        ctx.fill();
-                        if (pt.life <= 0) simParticles.splice(i, 1);
-                    }
-                }
-                requestAnimationFrame(loop);
-            }
-            loop();
-        }
-
-        function drawSimNanobot(ctx, x, y, angle) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(angle);
-            ctx.fillStyle = '#00f2fe';
-            ctx.shadowColor = '#00f2fe';
-            ctx.shadowBlur = 10;
-            ctx.beginPath();
-            ctx.roundRect(-13, -7, 26, 14, 7);
-            ctx.fill();
-            // Pincers / sensors
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(13, -4); ctx.lineTo(19, -7);
-            ctx.moveTo(13, 4); ctx.lineTo(19, 7);
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        /* =====================================================================
-           6. FULLY PLAYABLE GAME: "MISSION NANO-CHIRURGIEN"
-           ===================================================================== */
-        let audioCtx = null;
-        let gameMuted = false;
-
-        function playSynthSound(type) {
-            if (gameMuted) return;
+        function playGameBeep(type) {
+            if (sfxMuted) return;
             try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+                if (!webAudio) webAudio = new (window.AudioContext || window.webkitAudioContext)();
+                if (webAudio.state === 'suspended') webAudio.resume();
+                const osc = webAudio.createOscillator();
+                const gain = webAudio.createGain();
                 osc.connect(gain);
-                gain.connect(audioCtx.destination);
+                gain.connect(webAudio.destination);
+                const now = webAudio.currentTime;
 
-                const now = audioCtx.currentTime;
                 if (type === 'shoot') {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(880, now);
-                    osc.frequency.exponentialRampToValueAtTime(260, now + 0.12);
-                    gain.gain.setValueAtTime(0.12, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-                    osc.start(now);
-                    osc.stop(now + 0.12);
-                } else if (type === 'hit') {
+                    osc.frequency.setValueAtTime(840, now);
+                    osc.frequency.exponentialRampToValueAtTime(280, now + 0.11);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                    osc.start(now); osc.stop(now + 0.11);
+                } else if (type === 'destroy') {
                     osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(320, now);
-                    osc.frequency.exponentialRampToValueAtTime(640, now + 0.15);
-                    gain.gain.setValueAtTime(0.18, now);
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(650, now + 0.15);
+                    gain.gain.setValueAtTime(0.16, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-                    osc.start(now);
-                    osc.stop(now + 0.15);
-                } else if (type === 'powerup') {
+                    osc.start(now); osc.stop(now + 0.15);
+                } else if (type === 'bonus') {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523, now);
-                    osc.frequency.setValueAtTime(784, now + 0.08);
-                    gain.gain.setValueAtTime(0.15, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-                    osc.start(now);
-                    osc.stop(now + 0.22);
-                } else if (type === 'damage') {
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.setValueAtTime(780, now + 0.08);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.start(now); osc.stop(now + 0.2);
+                } else if (type === 'hit') {
                     osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(160, now);
-                    osc.frequency.linearRampToValueAtTime(70, now + 0.22);
-                    gain.gain.setValueAtTime(0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-                    osc.start(now);
-                    osc.stop(now + 0.22);
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.linearRampToValueAtTime(65, now + 0.2);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.start(now); osc.stop(now + 0.2);
                 }
-            } catch (e) { /* Ignore audio block if any */ }
+            } catch (e) {}
         }
 
-        function toggleGameMute() {
-            gameMuted = !gameMuted;
-            document.getElementById('game-mute-btn').textContent = gameMuted ? "🔇 Son : OFF" : "🔊 Son : ON";
+        function toggleSfx() {
+            sfxMuted = !sfxMuted;
+            document.getElementById('sfx-toggle-btn').textContent = sfxMuted ? "🔇 Effets : OFF" : "🔊 Effets : ON";
         }
 
-        // Game State
-        const game = {
-            running: false,
+        const nanoGame = {
+            active: false,
             score: 0,
             level: 1,
             health: 100,
-            player: { x: 80, y: 200, r: 18, speed: 5.5 },
+            bot: { x: 80, y: 200, r: 18, speed: 6 },
             keys: {},
-            pulses: [],
-            enemies: [],
-            orbs: [],
-            particles: [],
-            bgCells: [],
-            spawnTimer: 0
+            shots: [],
+            tumors: [],
+            energyOrbs: [],
+            sparks: [],
+            bloodCells: [],
+            tick: 0
         };
 
-        function initGame() {
-            const canvas = document.getElementById('gameCanvas');
+        function setupNanoGame() {
+            const canvas = document.getElementById('nanoGameCanvas');
             const ctx = canvas.getContext('2d');
 
-            function resize() {
+            function resizeCanvas() {
                 const rect = canvas.parentElement.getBoundingClientRect();
                 canvas.width = rect.width;
                 canvas.height = rect.height;
-                if (!game.running) {
-                    game.player.y = canvas.height / 2;
-                }
+                if (!nanoGame.active) nanoGame.bot.y = canvas.height / 2;
             }
-            resize();
-            window.addEventListener('resize', resize);
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
 
-            // Background ambient blood cells
-            game.bgCells = Array.from({ length: 16 }, () => ({
+            nanoGame.bloodCells = Array.from({ length: 15 }, () => ({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
                 r: 12 + Math.random() * 14,
-                vx: 1 + Math.random() * 1.5
+                vx: 1.1 + Math.random() * 1.4
             }));
 
-            // Keyboard listeners (Supports Arrow Keys, WASD, and French ZQSD!)
+            // Clavier (Flèches + ZQSD + WASD)
             window.addEventListener('keydown', e => {
                 const k = e.key.toLowerCase();
-                game.keys[k] = true;
-                if (game.running && (k === ' ' || k === 'enter')) {
+                nanoGame.keys[k] = true;
+                if (nanoGame.active && (k === ' ' || k === 'enter')) {
                     e.preventDefault();
-                    firePlayerPulse();
+                    shootNanoPulse();
                 }
-                if (game.running && ['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+                if (nanoGame.active && ['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
                     e.preventDefault();
                 }
             });
             window.addEventListener('keyup', e => {
-                game.keys[e.key.toLowerCase()] = false;
+                nanoGame.keys[e.key.toLowerCase()] = false;
             });
 
-            // Mouse Controls
+            // Souris
             canvas.addEventListener('mousemove', e => {
-                if (!game.running) return;
+                if (!nanoGame.active) return;
                 const rect = canvas.getBoundingClientRect();
-                const targetX = e.clientX - rect.left;
-                const targetY = e.clientY - rect.top;
-                game.player.x += (targetX - game.player.x) * 0.25;
-                game.player.y += (targetY - game.player.y) * 0.25;
+                const tx = e.clientX - rect.left;
+                const ty = e.clientY - rect.top;
+                nanoGame.bot.x += (tx - nanoGame.bot.x) * 0.28;
+                nanoGame.bot.y += (ty - nanoGame.bot.y) * 0.28;
             });
 
             canvas.addEventListener('mousedown', e => {
-                if (!game.running) return;
+                if (!nanoGame.active) return;
                 const rect = canvas.getBoundingClientRect();
-                game.player.x = e.clientX - rect.left;
-                game.player.y = e.clientY - rect.top;
-                firePlayerPulse();
+                nanoGame.bot.x = e.clientX - rect.left;
+                nanoGame.bot.y = e.clientY - rect.top;
+                shootNanoPulse();
             });
 
-            // Touch Controls (Mobile / Tablet)
+            // Tactile (Mobile / Tablette)
             canvas.addEventListener('touchstart', e => {
-                if (!game.running) return;
+                if (!nanoGame.active) return;
                 e.preventDefault();
                 const rect = canvas.getBoundingClientRect();
-                const touch = e.touches[0];
-                game.player.x = touch.clientX - rect.left;
-                game.player.y = touch.clientY - rect.top;
-                firePlayerPulse();
+                nanoGame.bot.x = e.touches[0].clientX - rect.left;
+                nanoGame.bot.y = e.touches[0].clientY - rect.top;
+                shootNanoPulse();
             }, { passive: false });
 
             canvas.addEventListener('touchmove', e => {
-                if (!game.running) return;
+                if (!nanoGame.active) return;
                 e.preventDefault();
                 const rect = canvas.getBoundingClientRect();
-                const touch = e.touches[0];
-                game.player.x = touch.clientX - rect.left;
-                game.player.y = touch.clientY - rect.top;
+                nanoGame.bot.x = e.touches[0].clientX - rect.left;
+                nanoGame.bot.y = e.touches[0].clientY - rect.top;
             }, { passive: false });
 
-            // Main Game Loop
-            function updateAndRender() {
+            function gameLoop() {
                 const w = canvas.width;
                 const h = canvas.height;
                 ctx.clearRect(0, 0, w, h);
 
-                // Artery Background
+                // Fond vaisseau sanguin
                 const bg = ctx.createLinearGradient(0, 0, 0, h);
-                bg.addColorStop(0, '#290717');
-                bg.addColorStop(0.5, '#050b1d');
-                bg.addColorStop(1, '#290717');
+                bg.addColorStop(0, '#270716');
+                bg.addColorStop(0.5, '#050914');
+                bg.addColorStop(1, '#270716');
                 ctx.fillStyle = bg;
                 ctx.fillRect(0, 0, w, h);
 
-                // Flowing background blood cells
-                game.bgCells.forEach(c => {
+                // Globules rouges en arrière-plan
+                nanoGame.bloodCells.forEach(c => {
                     c.x -= c.vx;
                     if (c.x < -30) {
                         c.x = w + 30;
@@ -1398,32 +1436,29 @@
                     ctx.fill();
                 });
 
-                if (game.running) {
-                    // Keyboard movement (Arrows + ZQSD + WASD)
-                    const spd = game.player.speed;
-                    if (game.keys['arrowup'] || game.keys['z'] || game.keys['w']) game.player.y -= spd;
-                    if (game.keys['arrowdown'] || game.keys['s']) game.player.y += spd;
-                    if (game.keys['arrowleft'] || game.keys['q'] || game.keys['a']) game.player.x -= spd;
-                    if (game.keys['arrowright'] || game.keys['d']) game.player.x += spd;
+                if (nanoGame.active) {
+                    const spd = nanoGame.bot.speed;
+                    if (nanoGame.keys['arrowup'] || nanoGame.keys['z'] || nanoGame.keys['w']) nanoGame.bot.y -= spd;
+                    if (nanoGame.keys['arrowdown'] || nanoGame.keys['s']) nanoGame.bot.y += spd;
+                    if (nanoGame.keys['arrowleft'] || nanoGame.keys['q'] || nanoGame.keys['a']) nanoGame.bot.x -= spd;
+                    if (nanoGame.keys['arrowright'] || nanoGame.keys['d']) nanoGame.bot.x += spd;
 
-                    // Keep player inside bounds
-                    game.player.x = Math.max(24, Math.min(w - 24, game.player.x));
-                    game.player.y = Math.max(24, Math.min(h - 24, game.player.y));
+                    nanoGame.bot.x = Math.max(24, Math.min(w - 24, nanoGame.bot.x));
+                    nanoGame.bot.y = Math.max(24, Math.min(h - 24, nanoGame.bot.y));
 
-                    // Spawn enemies & energy orbs
-                    game.spawnTimer++;
-                    const spawnRate = Math.max(26, 65 - game.level * 7);
-                    if (game.spawnTimer % spawnRate === 0) {
-                        game.enemies.push({
+                    nanoGame.tick++;
+                    const interval = Math.max(25, 62 - nanoGame.level * 6);
+                    if (nanoGame.tick % interval === 0) {
+                        nanoGame.tumors.push({
                             x: w + 30,
                             y: 35 + Math.random() * (h - 70),
                             r: 18 + Math.random() * 8,
-                            vx: (2.2 + Math.random() * 1.4) + game.level * 0.35,
+                            vx: 2.3 + Math.random() * 1.4 + nanoGame.level * 0.35,
                             rot: 0
                         });
                     }
-                    if (game.spawnTimer % 160 === 0) {
-                        game.orbs.push({
+                    if (nanoGame.tick % 150 === 0) {
+                        nanoGame.energyOrbs.push({
                             x: w + 20,
                             y: 40 + Math.random() * (h - 80),
                             r: 11,
@@ -1431,24 +1466,23 @@
                         });
                     }
 
-                    // Update & draw pulses (targeted nanodrugs)
-                    for (let i = game.pulses.length - 1; i >= 0; i--) {
-                        const p = game.pulses[i];
-                        p.x += p.vx;
-                        ctx.fillStyle = '#00f2fe';
-                        ctx.shadowColor = '#00f2fe';
+                    // Tirs thérapeutiques
+                    for (let i = nanoGame.shots.length - 1; i >= 0; i--) {
+                        const s = nanoGame.shots[i];
+                        s.x += s.vx;
+                        ctx.fillStyle = '#00f0ff';
+                        ctx.shadowColor = '#00f0ff';
                         ctx.shadowBlur = 10;
                         ctx.beginPath();
-                        ctx.roundRect(p.x - 8, p.y - 3, 16, 6, 3);
+                        ctx.roundRect(s.x - 8, s.y - 3, 16, 6, 3);
                         ctx.fill();
                         ctx.shadowBlur = 0;
-
-                        if (p.x > w + 20) game.pulses.splice(i, 1);
+                        if (s.x > w + 20) nanoGame.shots.splice(i, 1);
                     }
 
-                    // Update & draw energy orbs
-                    for (let i = game.orbs.length - 1; i >= 0; i--) {
-                        const orb = game.orbs[i];
+                    // Capsules d'énergie
+                    for (let i = nanoGame.energyOrbs.length - 1; i >= 0; i--) {
+                        const orb = nanoGame.energyOrbs[i];
                         orb.x -= orb.vx;
                         ctx.fillStyle = '#10b981';
                         ctx.shadowColor = '#10b981';
@@ -1458,34 +1492,33 @@
                         ctx.fill();
                         ctx.shadowBlur = 0;
 
-                        if (Math.hypot(orb.x - game.player.x, orb.y - game.player.y) < orb.r + game.player.r) {
-                            game.health = Math.min(100, game.health + 15);
-                            game.score += 50;
-                            playSynthSound('powerup');
-                            spawnExplosion(orb.x, orb.y, '#10b981');
-                            updateGameHUD();
-                            game.orbs.splice(i, 1);
+                        if (Math.hypot(orb.x - nanoGame.bot.x, orb.y - nanoGame.bot.y) < orb.r + nanoGame.bot.r) {
+                            nanoGame.health = Math.min(100, nanoGame.health + 15);
+                            nanoGame.score += 50;
+                            playGameBeep('bonus');
+                            createSparks(orb.x, orb.y, '#10b981');
+                            refreshGameHUD();
+                            nanoGame.energyOrbs.splice(i, 1);
                             continue;
                         }
-                        if (orb.x < -20) game.orbs.splice(i, 1);
+                        if (orb.x < -20) nanoGame.energyOrbs.splice(i, 1);
                     }
 
-                    // Update & draw tumor enemies
-                    for (let i = game.enemies.length - 1; i >= 0; i--) {
-                        const en = game.enemies[i];
-                        en.x -= en.vx;
-                        en.rot += 0.04;
+                    // Cellules tumorales ennemies
+                    for (let i = nanoGame.tumors.length - 1; i >= 0; i--) {
+                        const t = nanoGame.tumors[i];
+                        t.x -= t.vx;
+                        t.rot += 0.04;
 
-                        // Draw spiky tumor cell
                         ctx.save();
-                        ctx.translate(en.x, en.y);
-                        ctx.rotate(en.rot);
+                        ctx.translate(t.x, t.y);
+                        ctx.rotate(t.rot);
                         ctx.fillStyle = 'rgba(244, 63, 94, 0.45)';
                         ctx.strokeStyle = '#fb7185';
                         ctx.lineWidth = 2.5;
                         ctx.beginPath();
                         for (let s = 0; s < 16; s++) {
-                            const rad = s % 2 === 0 ? en.r + 5 : en.r - 4;
+                            const rad = s % 2 === 0 ? t.r + 5 : t.r - 4;
                             const a = (s * Math.PI) / 8;
                             ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
                         }
@@ -1494,276 +1527,259 @@
                         ctx.stroke();
                         ctx.restore();
 
-                        // Check pulse collision
-                        let destroyed = false;
-                        for (let j = game.pulses.length - 1; j >= 0; j--) {
-                            const p = game.pulses[j];
-                            if (Math.hypot(en.x - p.x, en.y - p.y) < en.r + 8) {
-                                game.pulses.splice(j, 1);
-                                destroyed = true;
+                        let hit = false;
+                        for (let j = nanoGame.shots.length - 1; j >= 0; j--) {
+                            const s = nanoGame.shots[j];
+                            if (Math.hypot(t.x - s.x, t.y - s.y) < t.r + 8) {
+                                nanoGame.shots.splice(j, 1);
+                                hit = true;
                                 break;
                             }
                         }
 
-                        if (destroyed) {
-                            game.score += 100;
-                            game.level = Math.floor(game.score / 600) + 1;
-                            playSynthSound('hit');
-                            spawnExplosion(en.x, en.y, '#f43f5e');
-                            updateGameHUD();
-                            game.enemies.splice(i, 1);
+                        if (hit) {
+                            nanoGame.score += 100;
+                            nanoGame.level = Math.floor(nanoGame.score / 600) + 1;
+                            playGameBeep('destroy');
+                            createSparks(t.x, t.y, '#f43f5e');
+                            refreshGameHUD();
+                            nanoGame.tumors.splice(i, 1);
                             continue;
                         }
 
-                        // Check player collision
-                        if (Math.hypot(en.x - game.player.x, en.y - game.player.y) < en.r + game.player.r - 4) {
-                            game.health -= 20;
-                            playSynthSound('damage');
-                            spawnExplosion(en.x, en.y, '#fbbf24');
-                            updateGameHUD();
-                            game.enemies.splice(i, 1);
-                            if (game.health <= 0) {
-                                endGame();
-                            }
+                        if (Math.hypot(t.x - nanoGame.bot.x, t.y - nanoGame.bot.y) < t.r + nanoGame.bot.r - 4) {
+                            nanoGame.health -= 20;
+                            playGameBeep('hit');
+                            createSparks(t.x, t.y, '#fbbf24');
+                            refreshGameHUD();
+                            nanoGame.tumors.splice(i, 1);
+                            if (nanoGame.health <= 0) finishNanoGame();
                             continue;
                         }
 
-                        if (en.x < -40) game.enemies.splice(i, 1);
+                        if (t.x < -40) nanoGame.tumors.splice(i, 1);
                     }
 
-                    // Draw Player Nanobot
-                    drawSimNanobot(ctx, game.player.x, game.player.y, 0);
-                }
-
-                // Explosion particles
-                for (let i = game.particles.length - 1; i >= 0; i--) {
-                    const pt = game.particles[i];
-                    pt.x += pt.vx;
-                    pt.y += pt.vy;
-                    pt.life--;
-                    ctx.fillStyle = pt.color;
+                    // Dessin du nanorobot du joueur
+                    ctx.save();
+                    ctx.translate(nanoGame.bot.x, nanoGame.bot.y);
+                    ctx.strokeStyle = '#10b981';
+                    ctx.lineWidth = 2.5;
                     ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2);
+                    ctx.moveTo(-14, 0);
+                    ctx.quadraticCurveTo(-24, Math.sin(nanoGame.tick * 0.35) * 8, -34, 0);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#00f0ff';
+                    ctx.shadowColor = '#00f0ff';
+                    ctx.shadowBlur = 14;
+                    ctx.beginPath();
+                    ctx.roundRect(-14, -8, 28, 16, 8);
                     ctx.fill();
-                    if (pt.life <= 0) game.particles.splice(i, 1);
+                    ctx.shadowBlur = 0;
+
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(14, -4); ctx.lineTo(20, -7);
+                    ctx.moveTo(14, 4); ctx.lineTo(20, 7);
+                    ctx.stroke();
+                    ctx.restore();
                 }
 
-                requestAnimationFrame(updateAndRender);
+                // Particules d'explosion
+                for (let i = nanoGame.sparks.length - 1; i >= 0; i--) {
+                    const sp = nanoGame.sparks[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.life--;
+                    ctx.fillStyle = sp.color;
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (sp.life <= 0) nanoGame.sparks.splice(i, 1);
+                }
+
+                requestAnimationFrame(gameLoop);
             }
-            updateAndRender();
+            gameLoop();
         }
 
-        function spawnExplosion(x, y, color) {
+        function createSparks(x, y, color) {
             for (let i = 0; i < 12; i++) {
-                const angle = (Math.PI * 2 * i) / 12;
-                const speed = 1.5 + Math.random() * 2.5;
-                game.particles.push({
-                    x, y,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    color,
-                    life: 22
-                });
+                const a = (Math.PI * 2 * i) / 12;
+                const spd = 1.6 + Math.random() * 2.5;
+                nanoGame.sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, color, life: 20 });
             }
         }
 
-        function firePlayerPulse() {
-            if (!game.running) return;
-            game.pulses.push({
-                x: game.player.x + 20,
-                y: game.player.y,
-                vx: 9.5
-            });
-            playSynthSound('shoot');
+        function shootNanoPulse() {
+            if (!nanoGame.active) return;
+            nanoGame.shots.push({ x: nanoGame.bot.x + 22, y: nanoGame.bot.y, vx: 10 });
+            playGameBeep('shoot');
         }
 
-        function updateGameHUD() {
-            document.getElementById('game-score').textContent = game.score;
-            document.getElementById('game-level').textContent = game.level;
-            const bar = document.getElementById('game-health-bar');
-            bar.style.width = `${Math.max(0, game.health)}%`;
-            if (game.health <= 30) {
-                bar.className = "h-full bg-rose-500 transition-all duration-200";
-            } else {
-                bar.className = "h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-200";
-            }
+        function refreshGameHUD() {
+            document.getElementById('hud-score').textContent = nanoGame.score;
+            document.getElementById('hud-level').textContent = nanoGame.level;
+            const bar = document.getElementById('hud-health');
+            bar.style.width = `${Math.max(0, nanoGame.health)}%`;
+            bar.className = nanoGame.health <= 30
+                ? "h-full bg-rose-500 transition-all duration-150"
+                : "h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-150";
         }
 
-        function startGame() {
-            const canvas = document.getElementById('gameCanvas');
-            game.running = true;
-            game.score = 0;
-            game.level = 1;
-            game.health = 100;
-            game.pulses = [];
-            game.enemies = [];
-            game.orbs = [];
-            game.particles = [];
-            game.spawnTimer = 0;
-            game.player.x = 70;
-            game.player.y = (canvas.height || 380) / 2;
+        function launchNanoGame() {
+            const canvas = document.getElementById('nanoGameCanvas');
+            nanoGame.active = true;
+            nanoGame.score = 0;
+            nanoGame.level = 1;
+            nanoGame.health = 100;
+            nanoGame.shots = [];
+            nanoGame.tumors = [];
+            nanoGame.energyOrbs = [];
+            nanoGame.sparks = [];
+            nanoGame.tick = 0;
+            nanoGame.bot.x = 75;
+            nanoGame.bot.y = (canvas.height || 390) / 2;
 
-            updateGameHUD();
-            document.getElementById('game-overlay').classList.add('hidden');
-            showToast("Mission démarrée ! Éliminez les cellules tumorales.", "🚀");
+            refreshGameHUD();
+            document.getElementById('game-start-screen').classList.add('hidden');
+            notifyUser("Mission lancée ! Éliminez les cellules tumorales.", "🚀");
         }
 
-        function endGame() {
-            game.running = false;
-            const overlay = document.getElementById('game-overlay');
-            overlay.classList.remove('hidden');
-            document.getElementById('overlay-badge').textContent = "🩺";
-            document.getElementById('overlay-title').textContent = `Mission Terminée • Score : ${game.score}`;
-            document.getElementById('overlay-subtitle').innerHTML = `
-                Vous avez atteint le <strong>Niveau ${game.level}</strong> et neutralisé <strong>${Math.floor(game.score / 100)}</strong> cellules tumorales.<br>
-                Cliquez ci-dessous pour relancer le protocole thérapeutique !
+        function finishNanoGame() {
+            nanoGame.active = false;
+            const screen = document.getElementById('game-start-screen');
+            screen.classList.remove('hidden');
+            document.getElementById('game-screen-icon').textContent = "🏆";
+            document.getElementById('game-screen-title').textContent = `Mission Terminée • Score : ${nanoGame.score}`;
+            document.getElementById('game-screen-desc').innerHTML = `
+                Bravo ! Vous avez atteint le <strong>Niveau ${nanoGame.level}</strong> et neutralisé <strong>${Math.floor(nanoGame.score / 100)}</strong> cellules tumorales.
             `;
         }
 
-        /* =====================================================================
-           7. INTERACTIVE FRENCH QUIZ
-           ===================================================================== */
-        const quizQuestions = [
+        /* ---------------------------------------------------------------------
+           6. QUIZ FINAL
+           --------------------------------------------------------------------- */
+        const finalQuestions = [
             {
-                q: "Quelle est l'échelle de taille moyenne d'un nanorobot médical ?",
-                options: [
-                    "Entre 1 et 100 nanomètres (nm)",
-                    "Entre 1 et 10 millimètres (mm)",
-                    "Environ 5 centimètres"
-                ],
-                correct: 0,
-                exp: "Exact ! 1 nanomètre équivaut à un milliardième de mètre, ce qui permet au nanorobot de circuler dans les plus fins vaisseaux sanguins."
+                q: "Quelle est la taille caractéristique d'un nanorobot médical ?",
+                opts: ["Entre 1 et 100 nanomètres (nm)", "Entre 1 et 5 centimètres", "Environ 1 millimètre"],
+                ans: 0,
+                exp: "Exact ! 1 nanomètre correspond à un milliardième de mètre, ce qui permet de circuler au niveau cellulaire."
             },
             {
-                q: "Quel est l'avantage principal des nanorobots dans le traitement du cancer ?",
-                options: [
-                    "Ils remplacent totalement le système immunitaire",
-                    "Ils ciblent uniquement les cellules tumorales sans détruire les cellules saines",
-                    "Ils augmentent la température globale du corps"
+                q: "Quel avantage majeur offre le traitement ciblé par nanorobots contre le cancer ?",
+                opts: [
+                    "Il agit sur tout le corps en même temps",
+                    "Il libère le médicament uniquement sur la tumeur en épargnant les cellules saines",
+                    "Il remplace tous les vaccins"
                 ],
-                correct: 1,
-                exp: "Bravo ! Grâce à leurs biocapteurs moléculaires, ils libèrent la chimiothérapie directement sur la tumeur, réduisant drastiquement les effets secondaires."
+                ans: 1,
+                exp: "Parfait ! Les biocapteurs reconnaissent la signature chimique des cellules cancéreuses pour une action ultra-précise."
             },
             {
-                q: "Comment un nanorobot reconnaît-il une cellule malade dans le sang ?",
-                options: [
-                    "Grâce à une caméra vidéo classique",
-                    "Par des biocapteurs moléculaires qui détectent des marqueurs chimiques spécifiques",
-                    "Par la couleur des globules rouges"
+                q: "Comment un nanorobot peut-il être guidé sans batterie lourde à l'intérieur du corps ?",
+                opts: [
+                    "Par un câble électrique",
+                    "Par un champ magnétique externe ou des flagelles biomimétiques",
+                    "Par la gravité uniquement"
                 ],
-                correct: 1,
-                exp: "Parfait ! Les biocapteurs (anticorps ou séquences d'ADN) réagissent aux protéines spécifiques exprimées par les cellules malades."
+                ans: 1,
+                exp: "Très bien ! Le guidage magnétique externe et la propulsion biomimétique évitent d'embarquer des batteries volumineuses."
             },
             {
-                q: "Dans le cas du diabète, que libère un nanorobot intelligent lors d'un pic de glucose ?",
-                options: [
-                    "De l'oxygène pur",
-                    "De l'insuline en quantité exactement ajustée",
-                    "Des globules blancs"
+                q: "Quel défi scientifique reste crucial avant la généralisation des nanorobots ?",
+                opts: [
+                    "Assurer leur biocompatibilité et leur élimination naturelle par l'organisme",
+                    "Les rendre visibles à l'œil nu",
+                    "Augmenter leur taille"
                 ],
-                correct: 1,
-                exp: "Tout à fait ! Il agit comme un pancréas artificiel microscopique en libérant la dose précise d'insuline nécessaire."
-            },
-            {
-                q: "Quel est l'un des principaux défis scientifiques actuels pour la nanomédecine ?",
-                options: [
-                    "Assurer la biocompatibilité et l'élimination naturelle par l'organisme",
-                    "Rendre les nanorobots visibles à l'œil nu",
-                    "Augmenter leur poids"
-                ],
-                correct: 0,
-                exp: "Excellent ! Les chercheurs travaillent sur des matériaux biodégradables pour éviter tout rejet immunitaire ou accumulation dans l'organisme."
+                ans: 0,
+                exp: "Excellent ! La biocompatibilité et la biodégradabilité garantissent l'absence de rejet immunitaire ou de toxicité."
             }
         ];
 
-        let qIndex = 0;
-        let qScore = 0;
-        let qAnswered = false;
+        let qIdx = 0;
+        let qPts = 0;
+        let qLocked = false;
 
-        function renderQuizQuestion() {
-            qAnswered = false;
-            const item = quizQuestions[qIndex];
-            document.getElementById('quiz-progress').textContent = `Question ${qIndex + 1} / ${quizQuestions.length}`;
-            document.getElementById('quiz-score-badge').textContent = `Score : ${qScore}`;
-            document.getElementById('quiz-question').textContent = item.q;
-            document.getElementById('quiz-feedback').classList.add('hidden');
-            document.getElementById('quiz-next-btn').classList.add('hidden');
+        function renderQuiz() {
+            qLocked = false;
+            const item = finalQuestions[qIdx];
+            document.getElementById('q-step').textContent = `Question ${qIdx + 1} / ${finalQuestions.length}`;
+            document.getElementById('q-points').textContent = `Score : ${qPts}`;
+            document.getElementById('q-text').textContent = item.q;
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-next').classList.add('hidden');
 
-            const optionsBox = document.getElementById('quiz-options');
-            optionsBox.innerHTML = '';
-
-            item.options.forEach((opt, idx) => {
-                const btn = document.createElement('button');
-                btn.className = "w-full text-left p-4 rounded-2xl bg-navy-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm sm:text-base font-medium transition-all flex items-center gap-3";
-                btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 font-mono text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span> <span>${opt}</span>`;
-                btn.onclick = () => checkQuizAnswer(idx, btn);
-                optionsBox.appendChild(btn);
+            const box = document.getElementById('q-choices');
+            box.innerHTML = '';
+            item.opts.forEach((opt, idx) => {
+                const b = document.createElement('button');
+                b.className = "w-full text-left p-4 rounded-2xl bg-lab-950/85 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm sm:text-base font-medium transition-all flex items-center gap-3";
+                b.innerHTML = `<span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 font-mono text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+                b.onclick = () => selectQuizOpt(idx, b);
+                box.appendChild(b);
             });
         }
 
-        function checkQuizAnswer(selectedIdx, btnEl) {
-            if (qAnswered) return;
-            qAnswered = true;
-            const item = quizQuestions[qIndex];
-            const fb = document.getElementById('quiz-feedback');
-            const allBtns = document.getElementById('quiz-options').children;
+        function selectQuizOpt(idx, btn) {
+            if (qLocked) return;
+            qLocked = true;
+            const item = finalQuestions[qIdx];
+            const fb = document.getElementById('q-feedback');
+            const btns = document.getElementById('q-choices').children;
 
-            if (selectedIdx === item.correct) {
-                qScore++;
-                btnEl.className = "w-full text-left p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-white text-sm sm:text-base font-semibold flex items-center gap-3";
+            if (idx === item.ans) {
+                qPts++;
+                btn.className = "w-full text-left p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-white text-sm sm:text-base font-semibold flex items-center gap-3";
                 fb.className = "mt-5 p-4 rounded-2xl text-sm bg-emerald-500/15 border border-emerald-400/40 text-emerald-200";
                 fb.innerHTML = `✅ <strong>Bonne réponse !</strong> ${item.exp}`;
             } else {
-                btnEl.className = "w-full text-left p-4 rounded-2xl bg-rose-500/20 border-2 border-rose-400 text-white text-sm sm:text-base font-semibold flex items-center gap-3";
-                allBtns[item.correct].className = "w-full text-left p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-sm sm:text-base font-semibold flex items-center gap-3";
+                btn.className = "w-full text-left p-4 rounded-2xl bg-rose-500/20 border-2 border-rose-400 text-white text-sm sm:text-base font-semibold flex items-center gap-3";
+                btns[item.ans].className = "w-full text-left p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-sm sm:text-base font-semibold flex items-center gap-3";
                 fb.className = "mt-5 p-4 rounded-2xl text-sm bg-rose-500/15 border border-rose-400/40 text-rose-200";
                 fb.innerHTML = `❌ <strong>Réponse incorrecte.</strong> ${item.exp}`;
             }
 
-            document.getElementById('quiz-score-badge').textContent = `Score : ${qScore}`;
+            document.getElementById('q-points').textContent = `Score : ${qPts}`;
             fb.classList.remove('hidden');
-            const nextBtn = document.getElementById('quiz-next-btn');
-            nextBtn.textContent = qIndex < quizQuestions.length - 1 ? "Question suivante →" : "Voir le résultat final 🏆";
+            const nextBtn = document.getElementById('q-next');
+            nextBtn.textContent = qIdx < finalQuestions.length - 1 ? "Question suivante →" : "Voir le bilan final 🎓";
             nextBtn.classList.remove('hidden');
         }
 
-        function nextQuizQuestion() {
-            qIndex++;
-            if (qIndex < quizQuestions.length) {
-                renderQuizQuestion();
+        function advanceQuiz() {
+            qIdx++;
+            if (qIdx < finalQuestions.length) {
+                renderQuiz();
             } else {
-                const container = document.getElementById('quiz-container');
-                container.innerHTML = `
+                document.getElementById('quiz-box').innerHTML = `
                     <div class="text-center py-6 space-y-4">
                         <div class="text-5xl">🎓</div>
-                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Évaluation Terminée !</h3>
-                        <p class="text-lg text-cyan-300 font-semibold">Votre score final : ${qScore} / ${quizQuestions.length}</p>
-                        <p class="text-slate-300 text-sm max-w-md mx-auto">
-                            Merci d'avoir exploré ce projet sur <strong>Les Nanorobots Médicaux</strong> réalisé par <strong>Marwa</strong> sous la direction de <strong>Prof. BENSAID</strong>.
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Félicitations ! Visite Terminée</h3>
+                        <p class="text-lg text-cyan-300 font-bold">Score final : ${qPts} / ${finalQuestions.length}</p>
+                        <p class="text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
+                            Merci Madame BENSAID pour votre attention. Projet interactif conçu et réalisé par <strong>Marwa Bekkaoui</strong>.
                         </p>
-                        <button onclick="restartQuiz()" class="btn-cyber px-6 py-3 rounded-xl text-sm mt-2">
-                            ↻ Recommencer le Quiz
+                        <button onclick="qIdx=0; qPts=0; location.reload();" class="btn-primary-glow px-6 py-3 rounded-xl text-sm mt-2">
+                            ↻ Recommencer la visite
                         </button>
                     </div>
                 `;
             }
         }
 
-        function restartQuiz() {
-            qIndex = 0;
-            qScore = 0;
-            location.hash = "#quiz";
-            location.reload();
-        }
-
-        /* =====================================================================
-           8. INITIALIZE ALL MODULES ON WINDOW LOAD
-           ===================================================================== */
-        window.onload = function() {
-            initHeroCanvas();
-            initSimCanvas();
-            initGame();
-            renderQuizQuestion();
+        /* ---------------------------------------------------------------------
+           7. INITIALISATION AU CHARGEMENT DE LA PAGE
+           --------------------------------------------------------------------- */
+        window.onload = function () {
+            init3DNanobot();
+            setupVideoLoader();
+            setupNanoGame();
+            renderQuiz();
         };
     </script>
 </body>
